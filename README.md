@@ -1,0 +1,19 @@
+# github-achievements-card
+
+See how close you are to your next GitHub achievement, then find a real issue you can fix to get there.
+
+> **Status:** early development. The card, the issue finder and the repo responsiveness score arrive in the next releases.
+
+## What it will do
+
+- **Achievements progress card.** An SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, and which one-time badges you have likely earned.
+- **"Is this issue still free?" finder.** A page that lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet.
+- **Repo responsiveness score.** For each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
+
+It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
+
+## License
+
+[MIT](LICENSE)
+
+This project is not affiliated with or endorsed by GitHub.
