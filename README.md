@@ -12,6 +12,17 @@ See how close you are to your next GitHub achievement, then find a real issue yo
 
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
 
+## Run it locally
+
+You need Node.js 24.
+
+```powershell
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
+
 ## License
 
 [MIT](LICENSE)
