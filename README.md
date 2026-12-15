@@ -25,6 +25,10 @@ npm run dev
 
 Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
 
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style.
+
 ## License
 
 [MIT](LICENSE)
