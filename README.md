@@ -1,5 +1,7 @@
 # github-achievements-card
 
+[![CI](https://github.com/Talal-88/github-achievements-card/actions/workflows/ci.yml/badge.svg)](https://github.com/Talal-88/github-achievements-card/actions/workflows/ci.yml)
+
 See how close you are to your next GitHub achievement, then find a real issue you can fix to get there.
 
 > **Status:** early development. The card, the issue finder and the repo responsiveness score arrive in the next releases.
