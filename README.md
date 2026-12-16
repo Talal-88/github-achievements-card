@@ -25,13 +25,21 @@ npm run dev
 
 Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
 
+To see anyone's progress toward Pull Shark, Starstruck and Galaxy Brain from the command line, put a read-only token in `.env` ([.env.example](.env.example) explains how) and run:
+
+```powershell
+npm run badges -- octocat
+```
+
+[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are.
+
 ## Deployment
 
 The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. Pull requests get their own preview deployment. The live health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
 
 ## Contributing
 
-Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style.
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style, and the [decision records](docs/adr/README.md) explain the main design choices.
 
 ## License
 

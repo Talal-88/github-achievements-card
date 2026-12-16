@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+The app reads badge progress from GitHub's GraphQL API. There is no card yet: `npm run badges -- <login>` prints the progress in the terminal.
+
+### Added
+
+- GraphQL client for GitHub. It reports four kinds of errors (not found, rate limited, bad credentials and upstream), stops calling GitHub while fewer than 500 points are left in the hour, and waits as long as GitHub asks after a rate limit.
+- Tier rules for Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire in `src/badges/rules.ts`, with their source, and progress toward the next tier.
+- One query for the counts behind Pull Shark, Starstruck and Galaxy Brain. It reads public data only.
+- `npm run badges -- <login>`, which prints a user's progress, and `docs/badges.md`, which explains how each badge is counted.
+- `npm run record-fixtures`, which saves real GitHub responses so tests run offline. A test that calls the network fails.
+- Decision records in `docs/adr`: why the app uses only GitHub's API, and how it stays within the rate limit.
+
 ## [0.1.0] - 2026-12-16
 
 Phase 1: project setup. The app runs on Vercel with a health check, and CI checks every pull request.
@@ -19,5 +32,6 @@ Phase 1: project setup. The app runs on Vercel with a health check, and CI check
 - Contributing guide, bug and feature issue templates, and a pull request template.
 - Deployment on Vercel, with the live health check at https://github-achievements-card.vercel.app/health.
 
-[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Talal-88/github-achievements-card/releases/tag/v0.1.0
