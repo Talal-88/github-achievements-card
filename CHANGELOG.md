@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+The app serves the card. `/api/card?user=<login>` answers with an SVG of a user's progress toward Pull Shark, Starstruck and Galaxy Brain, ready for a profile README.
+
+### Added
+
+- `GET /api/card?user=<login>&theme=light|dark`, which draws the card. Each badge gets the tier reached, a bar toward the next tier and how many more it needs. The username and theme are checked before anything reaches GitHub.
+- Light and dark themes. The README snippet uses `<picture>`, so readers see the one that matches their GitHub theme.
+- An error card that says what went wrong, such as an unknown user or a rate limit, in place of a broken image.
+- Cache headers. Vercel's CDN keeps a card for 6 hours and serves it for up to 24 more while it fetches a fresh one. Browsers and GitHub's image proxy keep it for 1 hour. Error cards stay on the CDN for 5 minutes.
+- A title and a description in the SVG, so screen readers can read the whole card. Text in both themes has a contrast ratio of at least 4.5:1, bars and icons at least 3:1, and a test checks them.
+- `docs/card.md`, which explains the options, the caching and the error cards.
+
+### Changed
+
+- `npm run badges` prints the same tier names and progress text as the card.
+
 ## [0.2.0] - 2026-12-16
 
 The app reads badge progress from GitHub's GraphQL API. There is no card yet: `npm run badges -- <login>` prints the progress in the terminal.
@@ -32,6 +49,7 @@ Phase 1: project setup. The app runs on Vercel with a health check, and CI check
 - Contributing guide, bug and feature issue templates, and a pull request template.
 - Deployment on Vercel, with the live health check at https://github-achievements-card.vercel.app/health.
 
-[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Talal-88/github-achievements-card/releases/tag/v0.1.0
