@@ -22,7 +22,7 @@ On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`. Then open 
 
 - `npm run format` fixes formatting.
 - `npm run coverage` shows test coverage.
-- Tests must not call the network. Recorded GitHub responses go in `test/fixtures`.
+- Tests must not call the network. Code that talks to GitHub takes `fetch` as a parameter and tests pass a fake one (see `test/helpers/fetch.ts`). A real network call fails the test. Recorded GitHub responses go in `test/fixtures`.
 
 ## Branches, commits and pull requests
 
