@@ -25,6 +25,10 @@ npm run dev
 
 Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
 
+## Deployment
+
+The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. Pull requests get their own preview deployment. The live health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
+
 ## Contributing
 
 Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style.
