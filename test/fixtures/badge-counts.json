@@ -2,17 +2,611 @@
   "recordedAt": "2026-12-16",
   "variables": {
     "login": "Talal-88",
-    "mergedPullRequests": "is:pr is:merged is:public author:Talal-88"
+    "mergedPullRequests": "is:pr is:merged is:public author:Talal-88 sort:created-desc"
   },
   "status": 200,
   "body": {
     "data": {
       "user": {
         "login": "Talal-88",
-        "topRepository": { "nodes": [{ "nameWithOwner": "Talal-88/sanad", "stargazerCount": 1 }] },
+        "topRepository": {
+          "nodes": [{ "nameWithOwner": "Talal-88/github-achievements-card", "stargazerCount": 1 }]
+        },
         "acceptedAnswers": { "totalCount": 0 }
       },
-      "mergedPullRequests": { "issueCount": 58 },
+      "mergedPullRequests": {
+        "issueCount": 60,
+        "nodes": [
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The card is a fixed-size SVG built from template strings, so nothing depends on measuring text. Each badge gets a line icon drawn for this project, a bar toward the next tier and a line such as \"58 merged pull requests, 70 more for Silver\". A title and a description say the same for screen readers.\n\nAll text goes through escapeXml, which also drops characters that XML does not allow, so no value can break the image. Badge units now have a singular form, and npm run badges prints the same wording as the card. A test helper checks that every card is well-formed XML, and the snapshot in test/__snapshots__ is a real SVG file."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The dark colors are close to GitHub's dark theme, so the card fits a README that is read in dark mode. isThemeName checks a theme name from a request without matching inherited object keys such as toString.\n\nA test works out the WCAG contrast ratios of both themes: text has at least 4.5:1 with the background, and bars and icons at least 3:1 with what is behind them."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "When the card cannot show progress, for example for an unknown user or during a rate limit, it can still answer with a valid SVG that says why. A README then shows the reason, not a broken image. The error card uses the same frame and themes as the card, tells screen readers the reason too, and cuts a message that would not fit on one line."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "GET /api/card?user=<login>&theme=light|dark gets the counts with one GraphQL query and answers with the card. The username and theme are checked before anything reaches GitHub. The client is made once from GITHUB_TOKEN, so every request shares what it knows about the rate limit.\n\nEvery answer is an SVG with status 200, with an error card when something goes wrong, because Vercel's CDN does not cache 400, 429 or 5xx responses. The CDN keeps a card for 6 hours and serves it for up to 24 more while it fetches a fresh one. That timing goes in Vercel-CDN-Cache-Control, because Vercel strips s-maxage from Cache-Control. Browsers and GitHub's image proxy keep a card for 1 hour and check error cards again on every view.\n\nThe README shows the live card and a snippet for profile READMEs. docs/card.md explains the options, the caching and the error cards."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Adds the changelog entry and sets the version to 0.3.0 in package.json, the lockfile and src/version.ts, so /health reports it after the deploy."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "…imit reserve\n\nEvery feature reads GitHub data through one client, so errors and rate limits are handled in one place. It sends each query with the token, a user agent and a 10 second timeout, and turns failures into four kinds: not_found, rate_limited, bad_credentials and upstream.\n\nIt reads the remaining points from the rate limit headers and stops calling GitHub while fewer than 500 remain, until the window resets. After a rate limit it waits as long as GitHub asks before calling again. fetch is passed in, and a test setup makes any real network call fail."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "GitHub does not publish how much each achievement tier needs, so the counts come from a community list and live in one file, src/badges/rules.ts, with the source link. Tests check that every badge has four growing tiers.\n\ntierProgress turns a count into the tier reached, the next tier, how many more are needed and a fraction for the progress bar."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "…esponses\n\nOne GraphQL request gets the counts behind Pull Shark, Starstruck and Galaxy Brain. It asks only for public data, even if the token could read more, and the login must look like a GitHub username before it goes into the search query.\n\nnpm run record-fixtures runs the query with the token in .env and saves GitHub's responses in test/fixtures, including the error for an unknown login, so tests use real responses offline. The query cost 1 point of the 5,000 an hour when it was recorded on 2026-12-16, and a test checks that cost."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "fetchBadgeCounts turns one API request into the user's merged public pull requests, the stars on their most-starred public repository and their accepted discussion answers. badgeProgress compares those counts with the tiers. A login that cannot be a GitHub username is refused before any request.\n\nnpm run badges -- <login> prints the progress from the real API. docs/badges.md explains how each badge is counted and how exact the counts are."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "0001 explains why the app reads only GitHub's API: GitHub has no achievements API, and its Acceptable Use Policies do not cover scraping for a public card. 0002 explains how the app stays within 5,000 points an hour: one 1-point query per card, CDN caching, a reserve of 500 points and waiting whenever GitHub says to."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Adds the changelog entry and sets the version to 0.2.0 in package.json, the lockfile and src/version.ts, so /health reports it after the deploy."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The app runs on Vercel at github-achievements-card.vercel.app and deploys every push to main, while pull requests get preview deployments. The README now links the live health check."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Phase 1: project setup. Adds the changelog and sets the version to 0.1.0 in package.json, the lockfile and src/version.ts."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The app runs on Vercel at github-achievements-card.vercel.app and deploys every push to main, while pull requests get preview deployments. The README now links the live health check."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "TypeScript 6.0 in strict mode with Node ESM (NodeNext), ESLint with type-aware typescript-eslint rules, Prettier for formatting and Vitest with V8 coverage. TypeScript stays on 6.0 because typescript-eslint does not support 7.0 yet. npm run check runs all of them."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "GET /health answers with the status and the app version and is never cached. Unknown routes get a JSON 404, and unexpected errors get a generic JSON 500 while the real error is logged. npm run dev serves the same app on Node with tsx watch and reads .env when it exists. Hono stays on 4.13 for now: version 5 is a week old and Vercel's Hono guide was written for 4."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "GitHub Actions runs npm ci, ESLint, the Prettier check, tsc and Vitest with coverage on Node 24 for every pull request and every push to main. There is no separate build step, because Vercel builds each deployment itself. The README shows the CI badge."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "…mplate\n\nCONTRIBUTING.md covers the setup on Windows, macOS and Linux, the checks, the branch and commit style, and the ground rules, including that the tool never writes to GitHub. Bug and feature templates and a pull request template keep reports and changes consistent."
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "Two ligature cases in the Arabic Vision document came out with letters in the\nwrong order. A zero-width alef between a plain lam and the wider lam-alef glyph\nwas attached to the plain lam (\"الالمركزية\"), and the one glyph that draws\n\"الله\" emits its last three letters first, which were moved one at a time\n(\"هلال\").\n\nThe alef now goes with the wider lam, and a run of zero-width letters at the\nright edge of the next letter moves after it as a group, reversed. Re-extracting\nboth documents changes 28 words, all to the correct form (such as \"للأراضي\",\n\"اللازم\", \"الملائمة\"); the English text is unchanged.\n\nCloses #51"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Three ranks in the Arabic indicator tables read backwards: \"140/4\" where the\nEnglish edition has \"4/140\", and likewise \"92/51\" and \"209/67\". The PDF sets a\npair joined by a slash, with no spaces, right to left, and extraction kept the\nleft-to-right order of the page. This caused the one wrong figure in the\nanswer evaluation.\n\nIn a right-to-left line, a slash between two numbers now ends the digit run,\nso the numbers keep their right-to-left order and only their digits flip.\nLatin runs with a slash keep their order. All 36 number pairs in the Arabic\ntables now match the English edition.\n\nCloses #52"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Some pages keep text that is drawn and then covered, so it is invisible but\nstill in the text layer. English page 16 has an Arabic paragraph under its\nteal panel, which the evaluation retrieved and cited for an English question.\nArabic page 8 opens with an old heading under a white box that gives the\nauthor an earlier title, 13 Arabic pages have an old footer under a white box,\nand Arabic page 21 has an older copy of its table under the current one.\n\nsanad.hidden finds a span hidden when an opaque fill with straight edges,\ndrawn after it in the page's sequence, covers its box, and so does every clip\nin force. Curved shapes and faded or blended groups hide nothing, so doubtful\ntext is kept. Where a visible copy sits at the same place, only as many\ncharacters go as were hidden. Re-extracting both documents only deletes text,\nall of it from these places.\n\nCloses #53"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Only a reply that started with NOT_FOUND counted as not found. In the\nevaluation, one reply (q48) was a sentence followed by NOT_FOUND on its own\nline; it was shown with the raw marker and counted as an uncited answer.\n\nA reply that ends with the marker now counts as not found too. The answer\nstreams, so the text before the marker has already been sent: the answerer\nholds back any end that may still become the marker, and when the reply does\nend with it, emits a new Withdrawn event before the not-found message. The\nCLI marks the text above as withdrawn, the API sends a `withdrawn` event, and\nthe web app clears the text. The marker itself is never shown.\n\nCloses #54"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The README now opens with a screenshot of an Arabic question answered\nfrom both editions, and a quick start that goes from git clone to a\ncited answer and the web app in PowerShell commands. A Mermaid diagram\nunder \"The approach\" shows ingestion and answering, and a second\nscreenshot in the web app section shows an Arabic passage cited for an\nEnglish question.\n\nThe quick start was followed on a fresh clone of this branch: download,\ningest, index, doctor, ask, npm ci, build and serve all worked, and the\nchunks matched the main checkout byte for byte. It found two gaps that\nare now fixed: indexing needs `uv sync --extra embed`, and doctor warns\nabout Tesseract, which neither document needs because every kept page\nhas a text layer.\n\nCloses #56\nCloses #57"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Rebuilt the index from the fixed extraction (116 chunks, from 117) and\nran the retrieval and answer evaluations again with the default\nsettings. The version 0.7.0 results move to eval/results/0.7.0/, and\nthe README shows both versions side by side.\n\nRetrieval barely moved: dense search still put an answering page in the\ntop 8 for 95% of the answerable questions. hit@1 fell from 70% to 68%,\none question, whose old first hit was the Arabic text hidden on English\npage 16. The Arabic retrieval gap is unchanged, so the fixed errors do\nnot explain it.\n\nAnswers: the security rank (q13) is now right, so 29 of 30 figure\nquestions state the expected figures, against 28. One question the\ndocuments do not answer (u03, the cost of the vision) got an answer\nbuilt from the public spending target, so 9 of 10 got the not-found\nreply, against 10. The other counts are unchanged. 43 of 70 answers came\nout word for word the same; the hand check stays a record of 0.7.0.\n\nCloses #55"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "Seventy questions over the two Vision 2040 documents: 60 they answer, half\nasked in Arabic and half in English, and 10 they do not. Each answerable\nquestion lists the pages that answer it in both editions, and the 30 figure\nquestions list the numbers a correct answer states.\n\n`sanad eval questions` checks the set against the ingested text. It found\nthat the 2040 current account target on Arabic page 31 is extracted as\n\"%.5 -1\", which the README now lists with the other garbled cell.\n\nRefs #44"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "`sanad eval retrieval` searches every question once with dense, sparse and\nBM25, fuses the rankings in all seven combinations, and reports hit@1, @5,\n@8 and MRR@10 for the first passage from an answering page: from either\nedition, from the edition in the question's language, and from the other.\nIt writes every question's ranks to eval/results/retrieval.json.\n\nOn the 60 answerable questions, dense search alone is the only setting\nthat finds the other-language edition (77% in the top 8, against at most\n18% with a keyword method), while BM25 finds the same-language page more\noften. The best dense score does not separate the questions the documents\ncannot answer, so no score cut-off is added. The Retriever now exposes\neach method's ranking so the combinations share one search.\n\nRefs #45"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Add `sanad eval answers`, which asks every question through the model with\nthe current settings and checks each answer: whether it cites a passage from\nan answering page, states the expected figures, says not found only when the\ndocuments do not answer, and is written in the question's language. Results\nare appended to a JSONL file per run as they are checked, so a long run can\nbe resumed, and the command prints a summary with time per answer and prompt\nlength.\n\nInclude the results of a full run with the default settings, and the method\nfor a hand check of a fixed sample of answers in eval/faithfulness.md.\n\nRefs #46"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Add the results of the answer run with the default settings to the README:\nthe automatic checks, what went wrong (three retrieval misses, one misread\nArabic rank, one reply that mixed a sentence with NOT_FOUND), and timings with\nthe slow stretch that was not explained. Record the sentence-by-sentence hand\ncheck of the fixed sample in eval/faithfulness.md.\n\nList the extraction faults the evaluation turned up under known limitations:\nswapped lam-alef letters, Arabic ranks written in two orders, and a hidden\nArabic paragraph on English page 16. Replace the smoke-test framing in the\nstatus line and the answering section with links to the evaluation.\n\nRefs #48"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Run the answer evaluation with dense + BM25 and five passages, the setting\nretrieval suggested, and compare it with the default in the README. It did\nbetter on three questions and worse on one, with prompts 30% shorter, but\ncited the other-language edition in 1 answer against 40, because keyword\nmethods favour passages in the question's language.\n\nKeep dense search with eight passages as the default, since documents that\nexist in one language only are the case Sanad is built for, and document the\nalternative for corpora whose documents exist in both languages. No score\ncut-off for not-found is added, as the retrieval results showed none that\nseparates the questions.\n\nRefs #47"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The Vision indicator tables store their text column by column, so a\nvalue ended up far from the indicator it measures and the model paired\nthem wrongly. Lines now keep their position on the page, and\nsanad.tables finds tables from the boxes drawn behind their column\nheaders and row names, then rewrites each row as one line that names\nthe column of every value. Cells set across several columns name all\nof them. Boxes about as tall as they are wide (the national priorities\ndiagram) are not taken for a table.\n\nExtraction also reads text drawn twice in the same place once, and\nsplits a PDF line where four font sizes of space separate its\ncharacters, as when two table cells share a baseline.\n\nOn both Vision documents this finds exactly the 24 indicator tables\n(pages 21 to 43) with all 136 rows, and nothing else.\n\nRefs #38"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Heading paths in the Vision documents were often wrong, and the index\nfilter dropped whole pages of English text set in 11 pt (the Royal\nDirectives, the vision statement, parts of the introduction and the\nclosing chapter) because that size counted as heading-sized against\nthe 9 pt body.\n\nThe section chunker now measures the body size of each page, joins\nthe lines of a multi-line heading by their position, reads a heading\nstored after its text first, treats headings repeated on three or more\npages as labels, counts sizes within 2 pt as one level, joins a title\npage into one heading that starts a new part, and drops running\nfooters found in the page margins even with a page number set in.\nA heading that is the running footer is taken as the document's name.\n\nMeasured on both Vision documents: every chunk on the priority pages\nnames its priority (37 of 37 Arabic, 42 of 42 English, from 9 of 39\nand 32 of 56), no chunk holds the running footer, and the text found\nin no chunk fell from 6,385 to 25 characters in English and from 873\nto 71 in Arabic.\n\nRefs #39"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "After re-ingesting and re-indexing, the private-sector question that\ngave a wrong 40% was asked again, with three questions that need a\nfigure from an indicator table. The three figures now match the table\nrows (91.6%, does not exceed 60%, 32.8 and above 51.98). The private\nsector answer gives no figure, but two of its four sentences say what\nthe cited passages do not, which is added to the limitations.\n\nThe package description now names Oman Vision 2040, and the status\nline and roadmap say what works and what is left.\n\nRefs #40"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Two figures still gave wrong heading paths. On English page 10 the\ntarget \"Value > 51.98 or Top 20 Countries\" ends with a bold line that\nstarts with a number, so \"20 Countries\" was taken for a numbered\nheading, and the percentages after it joined it. On Arabic page 14\nthe four steps of a diagram, set large and bold, are stored before\nthe page's paragraph but drawn under it, and they headed the rest of\nthe introduction.\n\nA numbered line that finishes the phrase of the line set just above\nit is no longer a heading, and a heading drawn under all the text\nthat follows it on its page, in its column, is read as text. Every\nchunk of the introduction, conclusion and SDG pages now names its\nsection (10 of 10 Arabic, 11 of 11 English), and no other heading\nchanged.\n\nRefs #39"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The index keeps the chunks it was built from until `sanad index` runs\nagain, and nothing said so after a new `sanad ingest`. Version 0.6\nchanges the chunks, so an index built by 0.5 would keep serving the\nflattened tables without a word.\n\n`sanad index` now records a SHA-256 fingerprint of the chunks in\nindex.json. `sanad search`, `sanad ask` and `sanad serve` warn when it\nno longer matches the ingested chunks, or when the index predates the\nfingerprint, and `sanad doctor` reports the state of the index. The\nREADME says to re-index after every ingest and after upgrading.\n\nRefs #41"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The app loads the embedding model, the index and the LLM client once at\nstartup and shares them between requests, with retrieval behind a lock.\n/api/health reports the models, the indexed chunks, the documents and\nwhether Ollama has the model, so the UI can say what is missing.\n/api/documents/{id} serves a listed source PDF inline, so a citation\ncan open its page; ids not in the source list are not found. Tests\nbuild the app with the fake embedder and the scripted model.\n\nRefs #31, #33"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "POST /api/ask streams the sources with their passage text, the model's\nthinking, the answer as it is written, and a final done event with the\noutcome, the cited numbers and timings. Failures end the stream with\nan error event. One answer is generated at a time; a second request\ngets a busy error. The pipeline runs in worker threads, and when the\nclient disconnects it is closed, which ends the request to Ollama. A\ntest over a real socket checks that a disconnect frees the slot: before\nthe cancel-shielded close, the cancellation skipped the release and the\nserver stayed busy.\n\nRefs #32"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The web app in web/ uses React, Vite and strict TypeScript, with ESLint,\nPrettier and Vitest. Its API client posts a question and reads the\nserver-sent events from the response body, because EventSource cannot\nsend a POST; a small parser buffers network chunks until each event is\ncomplete. Server, HTTP and network failures all arrive as error events.\nThe page shows the index and model from /api/health. A CI job runs the\nweb checks and a production build.\n\nRefs #34"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Each question becomes a turn whose state follows the server's events:\nsearching, reading the passages, thinking, writing, then done, error or\nstopped. The state changes are one pure function, tested on its own.\nThe answer streams in as it is written, right to left for an Arabic\nquestion. Enter asks, Shift+Enter adds a line, Stop aborts the request,\nand example questions in both languages start an empty page. A stream\nthat closes without a result is shown as an error rather than hanging.\n\nRefs #34"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Each [n] in an answer is a button. Below the answer, the cited sources\nare listed by document title, pages and the end of the heading, and the\npassages searched but not cited sit behind a disclosure. Clicking a\ncitation opens its passage, written right to left when it comes from\nthe Arabic document, with a link that opens the PDF at the cited page.\nA number with no matching source stays plain text.\n\nRefs #34"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "While the model reads the passages, the slowest step on a CPU, the\npage counts the seconds and says why it takes a while. A finished\nanswer shows its time, model and passage count. An answer without\ncitations or one cut off at the length limit gets a warning, and a\nnot-found answer is set apart. After an error or a stop the question\ncan be asked again. A banner says when the server or Ollama is not\nready, and is refreshed after a model failure or on request.\n\nRefs #34"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Stopping a question in the page and asking again at once was refused\nas busy. While Ollama reads the prompt, which takes a minute or more on\na CPU, it sends nothing, not even response headers, so the worker\nthread stayed blocked and the server waited for the first token before\nit closed the pipeline and freed the slot.\n\nThe step waiting on the model is now abandoned when the client goes\naway, and the model is told to stop: OllamaLLM.cancel() shuts down the\nreply's socket, which ends the blocked read at once and makes Ollama\nstop. The socket comes from httpcore's trace extension, with a new\nconnection per reply. A cancel that arrives before the reply starts\nends it as soon as it does, and the slot is freed only after the\npipeline has closed and the model has been resumed.\n\nRefs #32"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "sanad serve loads the embedding model, the index and the Ollama client\nonce, then runs the API with uvicorn on 127.0.0.1:8000 (--host and\n--port change it). The built page in web/dist (SANAD_WEB_DIR) is served\nat /, after the API routes. A missing index or embedder stops it with\nthe usual message; a missing web build or an Ollama that is not ready\nonly warns, as the page reports the latter itself.\n\nThe README explains how to build and run the page, how to work on it\nwith Vite's dev server, how the web app works, and what one session on\na CPU measured.\n\nCloses #35"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "The client streams /api/chat and returns answer text and thinking as\nseparate pieces, then token counts and timings. It never sends \"think\":\nthe qwen3:4b build always reasons, and turning thinking off only mixes\nthe reasoning into the answer. A context size is always sent because\nOllama silently cuts prompts that do not fit. A scripted fake model\nkeeps tests and CI free of Ollama.\n\nRefs #24"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Questions are classed as Arabic or English by counting letters. The\nretrieved passages become numbered sources, in rank order, up to a\ncharacter budget, and the model is told to use only them, cite each\nsentence as [n], answer in the question's language, and reply\nNOT_FOUND when the sources do not answer. Page numbers and document ids\nstay out of the prompt so the model cites numbers, not its own format.\n\nRefs #25"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Citation markers in any common form ([1, 3], [2-4], Arabic-Indic\ndigits, the Arabic comma) are rewritten as [1][3], and numbers that\npoint to no source are dropped. A streaming filter applies the same\ncleaning while the answer arrives, holding back only a marker that has\nnot closed yet.\n\nRefs #26"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The pipeline retrieves passages, builds the prompt, streams the reply\nand checks its citations, emitting the sources, the model's thinking\nand the cleaned answer as events. Every answer is marked answered,\nuncited or not_found. A NOT_FOUND reply, or no passages at all, gives a\nplain message in the question's language, and a reply cut off while\nthe model was still thinking says which setting to raise.\n\nRefs #27"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The command streams the answer as the model writes it, then lists the\ncited sources with their document, pages and heading, and a line of\ntimings and token counts. It shows that the model is thinking, or its\nreasoning with --show-thinking, warns when an answer cites nothing, and\nchecks Ollama before the embedding model spends half a minute loading.\n\nRefs #28"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Ollama's qwen3:4b tag is now the reasoning-only Qwen3-4B-Thinking-2507.\nOn the first real question it read the prompt in 54 s, then spent all\n2,048 output tokens reasoning and wrote no answer after 392 s. The\ndefault is now qwen3:4b-instruct, the same model without the reasoning\nstep, and SANAD_LLM_THINK switches reasoning for models that can.\n\nSources in the prompt and in `sanad ask` show only the last two heading\nlevels. Full paths were a fifth of the source text; trimming them cut\nthat question's prompt from 2,088 to 1,853 tokens.\n\nThe README records a hand-checked smoke test on eight questions, with\ntimings, and its limitations, including a wrong figure taken from a\ntable that extraction flattened.\n\nRefs #27, #28"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "With Tesseract installed, OCR of the Vision 2040 cover and partners' logo\npages produced chunks of noise. Sources can now list skip_pages, which\nare never extracted, and ingest reports them.\n\nRefs #21"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Remove the Labour Law and the two NU handbooks; university policies move\nto a separate project. Sanad now indexes the Arabic and English Vision\n2040 documents. Update the README, project description and search\nexamples, with timings and smoke-test results re-measured on the new\ncorpus.\n\nCloses #21"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "Embedders return a dense vector and a sparse token-weight vector per text.\nThe fake embedder hashes normalised tokens so tests and CI need no model\ndownload.\n\nRefs #14"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Run the BGE-M3 encoder and its sparse head with transformers, pooling the\nhighest positive weight per token. The model libraries are an optional\n'embed' extra so CI keeps using the fake embedder.\n\nCloses #14"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Embedded Qdrant keeps each chunk as payload with named dense and sparse\nvectors. Builds go to a temporary folder and are swapped in when complete,\nand index.json records the embedder so a mismatched model is rejected.\n\nCloses #15"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Query the named dense and sparse vectors of the Qdrant collection and\nreturn ranked chunks with their citation metadata.\n\nCloses #16"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Score chunks with BM25 over folded tokens, stripping attached Arabic\narticles and prepositions so one word form matches its prefixed forms.\nHeadings are now indexed and embedded together with the chunk text.\n\nCloses #17"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "Combine dense, sparse and BM25 rankings by summing 1/(k + rank) with\nk = 60, keeping each method's rank for explanations. A Retriever runs all\nthree searches over the index and returns the fused top results.\n\nRefs #18"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "sanad index embeds the ingested chunks and builds the Qdrant index with\na progress bar and timing. sanad search prints fused results with their\ncitation, heading and the rank each method gave them. Document the\nembed extra and how retrieval works.\n\nCloses #18"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "A real BGE-M3 run showed that sparse and BM25 cannot match English\nquestions to Arabic articles and outvote dense search in RRF, pushing\ncorrect articles from first place to 13th-18th on eight hand-checked\nqueries. Search methods are now a setting and a --method option, with\ndense only as the default. Document indexing and query timings.\n\nRefs #18"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…loader" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "…fonts" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "…ia from the real stack\n\nEnd-to-end: a customer joins on a phone, staff calls them and the ticket page and display board follow live without a reload; Arabic switches the page to right-to-left; the admin analytics load; staff pages need a login. They run in CI against the Docker stack. The Media workflow takes the README screenshots and a side-by-side demo GIF (staff screen and phone) from the seeded stack.\n\nRefs #67, refs #68"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "The README now leads with the demo, screenshots, features, how it works, the measured results and a five-command quick start. docs/SETUP.md covers tools, Docker, local development, every setting, using a real phone, Web Push, tests and troubleshooting.\n\nRefs #69"
+                  }
+                },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "… capture" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                {
+                  "commit": {
+                    "messageBody": "Produced by the Media workflow (run 48970940626) from the Docker stack with the seeded demo data.\n\nCloses #68"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "…art wait estimates\n\nGenerates realistic days (hourly Poisson arrivals, log-normal service times, no-shows) for an M/G/c line per service and replays them through the production estimate from backend/app/services/eta.py. Reports mean absolute error, bias and the improvement for three scenarios: wrong admin defaults, right defaults (control) and a service that slows down. Seeded, so every run gives the same numbers.\n\nRefs #61"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "… a lighthouse script\n\nLocust customers join once and poll their ticket while two staff users keep calling, serving and completing. The probe opens one ticket socket per customer and times each call-next update on every socket. The Lighthouse script stores a real ticket token in the page's localStorage over the DevTools protocol, then audits the ticket page on a simulated phone and reports the median of several runs.\n\nRefs #62"
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "…ry pull request\n\nThe Evaluation workflow runs the concurrency proof ten times, backend and frontend coverage, the simulator, Locust at 100, 500 and 1,000 users, the latency probe at 250 to 2,000 sockets and Lighthouse, each on a fresh stack, and uploads the results with the runner's hardware.\n\nRefs #63"
+                  }
+                },
+                { "commit": { "messageBody": "…dd a 750-user level" } },
+                {
+                  "commit": {
+                    "messageBody": "Concurrency, load test, real-time latency, ETA accuracy, coverage and Lighthouse from Evaluation run 48963311517, with the method, hardware, date, the saturation point of the default two-worker setup and the commands to measure again.\n\nCloses #64"
+                  }
+                }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "Customer pages, home and not found follow the chosen language with Arabic plurals and the page direction; the display board shows both languages; staff and admin tools stay English and left to right."
+                  }
+                },
+                {
+                  "commit": {
+                    "messageBody": "…ustomers\n\nAdmins get totals, tickets per day, busy hours, per service and staff tables, and the daily CSV. Customers can turn on push notifications for their ticket; a service worker shows them with the page closed."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                {
+                  "commit": {
+                    "messageBody": "…alerts\n\nEstimated wait now blends recent real service times with the admin default. Admins get a summary, a weekday and hour heatmap, staff performance and a daily CSV. Customers can get near and called alerts as push notifications, sent once by the worker that made the change."
+                  }
+                },
+                { "commit": { "messageBody": "…to push" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "… staff, qr posters and the audit log" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…t log" } },
+                { "commit": { "messageBody": "…odes and audit paging" } },
+                { "commit": { "messageBody": "…e fake redis clock at zero" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "… connecting for staff" } },
+                { "commit": { "messageBody": "…dpoint" } }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…staff route" } },
+                { "commit": { "messageBody": "…ue and shortcuts" } },
+                { "commit": { "messageBody": "" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "…he staff queue" } }] } },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "… page tests" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "…first connect" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "…ansfer" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…evice" } },
+                { "commit": { "messageBody": "" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "… deprecations" } }] } },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "…resync" } },
+                { "commit": { "messageBody": "…two workers" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "… websocket tests" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "…/sub" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…et views" } },
+                { "commit": { "messageBody": "…isplay board" } }
+              ]
+            }
+          },
+          { "commits": { "nodes": [{ "commit": { "messageBody": "" } }] } },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "… account" } }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…and more time" } },
+                { "commit": { "messageBody": "" } },
+                { "commit": { "messageBody": "…he api" } }
+              ]
+            }
+          },
+          {
+            "commits": {
+              "nodes": [
+                { "commit": { "messageBody": "…safe call next" } },
+                { "commit": { "messageBody": "…1000 tickets" } }
+              ]
+            }
+          }
+        ]
+      },
       "rateLimit": { "cost": 1 }
     }
   }

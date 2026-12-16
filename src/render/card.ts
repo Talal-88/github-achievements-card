@@ -32,8 +32,8 @@ const ERROR_TITLE = 'Could not show achievement progress';
 export function renderCard(data: CardData, theme: Theme = THEMES.light): string {
   const height = HEADER_HEIGHT + data.badges.length * ROW_HEIGHT + 8;
   const description = data.badges
-    .map(({ badge, progress }) => {
-      return `${badge.name}: ${tierLabel(progress)}, ${progressDetail(badge, progress)}.`;
+    .map(({ badge, progress, estimate }) => {
+      return `${badge.name}: ${tierLabel(progress)}, ${progressDetail(badge, progress, estimate)}.`;
     })
     .join(' ');
   return svg({
@@ -70,7 +70,11 @@ export function renderErrorCard(message: string, theme: Theme = THEMES.light): s
   });
 }
 
-function renderRow({ badge, progress }: BadgeProgress, top: number, theme: Theme): string {
+function renderRow(
+  { badge, progress, estimate }: BadgeProgress,
+  top: number,
+  theme: Theme,
+): string {
   const iconX = PADDING + ICON_SIZE / 2;
   const iconY = top + 18;
   const barY = top + 24;
@@ -90,7 +94,7 @@ function renderRow({ badge, progress }: BadgeProgress, top: number, theme: Theme
     );
   }
   lines.push(
-    `<text class="detail" x="${TEXT_X}" y="${top + 50}">${escapeXml(progressDetail(badge, progress))}</text>`,
+    `<text class="detail" x="${TEXT_X}" y="${top + 50}">${escapeXml(progressDetail(badge, progress, estimate))}</text>`,
   );
   return lines.join('\n');
 }

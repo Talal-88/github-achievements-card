@@ -4,7 +4,7 @@ GitHub has no API for achievements, so the app counts the activity each badge re
 
 ## Pull Shark, Starstruck and Galaxy Brain
 
-One GraphQL request gets all three counts. It cost 1 point of the 5,000 points an hour that a token gets, measured on 2026-12-16 with `npm run record-fixtures`.
+One GraphQL request gets every count on the card, Pair Extraordinaire's included. It cost 1 point of the 5,000 points an hour that a token gets, measured on 2026-12-16 with `npm run record-fixtures`.
 
 | Badge        | GitHub rewards                                    | The app counts                                                                   | Tiers              | How exact                                                                                    |
 | ------------ | ------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
@@ -13,6 +13,17 @@ One GraphQL request gets all three counts. It cost 1 point of the 5,000 points a
 | Galaxy Brain | Answers that were accepted in discussions         | Your discussion comments that were marked as the answer                          | 2, 8, 16, 32       | Public repositories only. If GitHub also counts private ones, the real number can be higher. |
 
 The four tiers are the plain badge, then Bronze, Silver and Gold, which GitHub shows as x2, x3 and x4.
+
+## Pair Extraordinaire (an estimate)
+
+GitHub gives Pair Extraordinaire for co-authored commits in merged pull requests. A commit names a co-author with a `Co-authored-by: Name <email>` line at the end of its message. [Community reports](https://github.com/orgs/community/discussions/20481) say that once the pull request is merged, both the commit's author and the co-author get credit, as long as the email belongs to a GitHub account. The tiers count pull requests: 1, 10, 24 and 48.
+
+The app takes the 50 merged public pull requests you opened most recently, from the same search as Pull Shark, and counts the ones with at least one commit that has that line. It reads the first 100 commits of each pull request.
+
+The card marks this count with `~`, because the real number can be higher or lower:
+
+- It misses pull requests older than those 50, and pull requests that someone else opened where you are only the co-author.
+- It can't tell whether a co-author's email belongs to a GitHub account, so it can count a pull request that GitHub doesn't.
 
 ## Where the tier numbers come from
 
@@ -28,4 +39,4 @@ npm run badges -- <github-login>
 
 ## Coming next
 
-Pair Extraordinaire, Quickdraw, YOLO and Public Sponsor come in v0.4.0. Pair Extraordinaire will be an estimate, and the one-time badges will show as "likely earned" or "not found".
+Quickdraw, YOLO and Public Sponsor come next. They will show as "likely earned" or "not found".

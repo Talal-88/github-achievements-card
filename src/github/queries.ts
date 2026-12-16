@@ -8,7 +8,16 @@ import { assertValidLogin } from '../lib/validate.js';
  * `rateLimit { cost }`, so scripts/record-fixtures.ts can report what it costs.
  */
 
-/** The counts behind Pull Shark, Starstruck and Galaxy Brain, in one request. */
+/**
+ * How many of the user's latest merged pull requests the Pair Extraordinaire estimate reads. With
+ * this many, the whole query still costs 1 point.
+ */
+export const CO_AUTHOR_SAMPLE = 50;
+
+/**
+ * The counts behind Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, in one request.
+ * The merged pull request search also brings the commit messages of the latest ones, newest first.
+ */
 export const BADGE_COUNTS_QUERY = `
   query BadgeCounts($login: String!, $mergedPullRequests: String!) {
     user(login: $login) {
@@ -29,8 +38,19 @@ export const BADGE_COUNTS_QUERY = `
         totalCount
       }
     }
-    mergedPullRequests: search(type: ISSUE, query: $mergedPullRequests) {
+    mergedPullRequests: search(type: ISSUE, query: $mergedPullRequests, first: ${CO_AUTHOR_SAMPLE}) {
       issueCount
+      nodes {
+        ... on PullRequest {
+          commits(first: 100) {
+            nodes {
+              commit {
+                messageBody
+              }
+            }
+          }
+        }
+      }
     }
     rateLimit {
       cost
@@ -38,13 +58,19 @@ export const BADGE_COUNTS_QUERY = `
   }
 `;
 
+/** A merged pull request with the message bodies of its first 100 commits. */
+export interface CommitMessages {
+  // Optional because a search result that is not a pull request comes back as an empty object.
+  commits?: { nodes: { commit: { messageBody: string } }[] };
+}
+
 export interface BadgeCountsData {
   user: {
     login: string;
     topRepository: { nodes: { nameWithOwner: string; stargazerCount: number }[] };
     acceptedAnswers: { totalCount: number };
   } | null;
-  mergedPullRequests: { issueCount: number };
+  mergedPullRequests: { issueCount: number; nodes: CommitMessages[] };
   rateLimit: { cost: number } | null;
 }
 
@@ -60,5 +86,8 @@ export type BadgeCountsVariables = {
  */
 export function badgeCountsVariables(login: string): BadgeCountsVariables {
   assertValidLogin(login);
-  return { login, mergedPullRequests: `is:pr is:merged is:public author:${login}` };
+  return {
+    login,
+    mergedPullRequests: `is:pr is:merged is:public author:${login} sort:created-desc`,
+  };
 }

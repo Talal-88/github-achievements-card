@@ -4,13 +4,14 @@ import { renderCard, renderErrorCard, type CardData } from '../src/render/card.j
 import { THEMES } from '../src/render/themes.js';
 import { assertWellFormedXml } from './helpers/xml.js';
 
-/** One badge at Bronze, one not earned yet and one at the highest tier. */
+/** One badge at Bronze, one not earned yet, one at the highest tier and one estimate. */
 const counts: BadgeCounts = {
   login: 'octocat',
   mergedPullRequests: 58,
   topRepositoryStars: 1,
   topRepository: 'octocat/hello-world',
   acceptedAnswers: 40,
+  coAuthoredPullRequests: 3,
 };
 const card: CardData = { login: counts.login, badges: badgeProgress(counts) };
 
@@ -52,7 +53,8 @@ describe('renderCard', () => {
     expect(svg).toContain(
       '<desc id="card-desc">Pull Shark: Bronze, 58 merged pull requests, 70 more for Silver. ' +
         'Starstruck: Not earned yet, 1 star, 15 more to earn it. ' +
-        'Galaxy Brain: Gold, 40 accepted answers, the highest tier.</desc>',
+        'Galaxy Brain: Gold, 40 accepted answers, the highest tier. ' +
+        'Pair Extraordinaire: Earned, ~3 co-authored merged pull requests, 7 more for Bronze.</desc>',
     );
   });
 
@@ -66,7 +68,16 @@ describe('renderCard', () => {
       [24.5, bar],
       [392, track],
       [392, barDone],
+      [392, track],
+      [117.6, bar],
     ]);
+  });
+
+  it('marks an estimated count with "~"', () => {
+    const svg = renderCard(card);
+
+    expect(svg).toContain('>~3 co-authored merged pull requests, 7 more for Bronze</text>');
+    expect(svg).toContain('>58 merged pull requests, 70 more for Silver</text>');
   });
 
   it('leaves the bar empty for a count of zero', () => {

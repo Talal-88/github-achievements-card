@@ -34,7 +34,7 @@ The card links to this project, and you can change or remove the link. It update
 
 ## Features
 
-- **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck and Galaxy Brain. Pair Extraordinaire and the one-time badges come next.
+- **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire. The one-time badges come next.
 - **"Is this issue still free?" finder (planned):** a page that lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet.
 - **Repo responsiveness score (planned):** for each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
 

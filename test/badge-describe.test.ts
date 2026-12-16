@@ -37,4 +37,16 @@ describe('tierLabel and progressDetail', () => {
 
     expect(progressDetail(starstruck, progress)).toBe('3,000 stars, 1,096 more for Gold');
   });
+
+  it('marks an estimated count with "~"', () => {
+    const pair = TIERED_BADGES['pair-extraordinaire'];
+    const progress = tierProgress(3, pair.tiers);
+
+    expect(progressDetail(pair, progress, true)).toBe(
+      '~3 co-authored merged pull requests, 7 more for Bronze',
+    );
+    expect(progressDetail(pair, progress)).toBe(
+      '3 co-authored merged pull requests, 7 more for Bronze',
+    );
+  });
 });

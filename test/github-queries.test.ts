@@ -4,6 +4,7 @@ import { GitHubError } from '../src/github/errors.js';
 import {
   BADGE_COUNTS_QUERY,
   badgeCountsVariables,
+  CO_AUTHOR_SAMPLE,
   type BadgeCountsData,
 } from '../src/github/queries.js';
 import { fakeFetch } from './helpers/fetch.js';
@@ -22,7 +23,7 @@ describe('the badge counts query', () => {
     expect(BADGE_COUNTS_QUERY).toContain('privacy: PUBLIC');
     expect(badgeCountsVariables('octocat')).toEqual({
       login: 'octocat',
-      mergedPullRequests: 'is:pr is:merged is:public author:octocat',
+      mergedPullRequests: 'is:pr is:merged is:public author:octocat sort:created-desc',
     });
   });
 
@@ -42,6 +43,12 @@ describe('the badge counts query', () => {
     expect(Number.isSafeInteger(data.mergedPullRequests.issueCount)).toBe(true);
     expect(Number.isSafeInteger(data.user?.acceptedAnswers.totalCount)).toBe(true);
     expect(data.user?.topRepository.nodes.length).toBeLessThanOrEqual(1);
+    expect(data.mergedPullRequests.nodes.length).toBeLessThanOrEqual(CO_AUTHOR_SAMPLE);
+    for (const pullRequest of data.mergedPullRequests.nodes) {
+      for (const { commit } of pullRequest.commits?.nodes ?? []) {
+        expect(typeof commit.messageBody).toBe('string');
+      }
+    }
   });
 
   it('costs 1 point of the rate limit, as recorded', async () => {
