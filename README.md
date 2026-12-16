@@ -4,28 +4,52 @@
 
 See how close you are to your next GitHub achievement, then find a real issue you can fix to get there.
 
-> **Status:** early development. The card, the issue finder and the repo responsiveness score arrive in the next releases.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-achievements-card.vercel.app/api/card?user=Talal-88&theme=dark">
+  <img alt="GitHub achievement progress for Talal-88" src="https://github-achievements-card.vercel.app/api/card?user=Talal-88">
+</picture>
 
-## What it will do
+> **Status:** the card works. The issue finder and the repo responsiveness score arrive in the next releases.
 
-- **Achievements progress card.** An SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, and which one-time badges you have likely earned.
-- **"Is this issue still free?" finder.** A page that lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet.
-- **Repo responsiveness score.** For each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
+## Add the card to your profile
+
+Put this in your profile README and replace `YOUR-USERNAME` in all three places. People who read GitHub in a dark theme see the dark card.
+
+```html
+<a href="https://github.com/Talal-88/github-achievements-card">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://github-achievements-card.vercel.app/api/card?user=YOUR-USERNAME&theme=dark"
+    />
+    <img
+      alt="GitHub achievement progress for YOUR-USERNAME"
+      src="https://github-achievements-card.vercel.app/api/card?user=YOUR-USERNAME"
+    />
+  </picture>
+</a>
+```
+
+The card links to this project, and you can change or remove the link. It updates every few hours. [docs/card.md](docs/card.md) explains the options, the caching and the error cards.
+
+## Features
+
+- **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck and Galaxy Brain. Pair Extraordinaire and the one-time badges come next.
+- **"Is this issue still free?" finder (planned):** a page that lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet.
+- **Repo responsiveness score (planned):** for each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
 
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
 
 ## Run it locally
 
-You need Node.js 24.
+You need Node.js 24 and a read-only GitHub token in `.env` ([.env.example](.env.example) explains how).
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
-
-To see anyone's progress toward Pull Shark, Starstruck and Galaxy Brain from the command line, put a read-only token in `.env` ([.env.example](.env.example) explains how) and run:
+Then open http://localhost:3000/api/card?user=octocat to see a card. To print the same progress in the terminal, run:
 
 ```powershell
 npm run badges -- octocat
@@ -35,7 +59,7 @@ npm run badges -- octocat
 
 ## Deployment
 
-The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. Pull requests get their own preview deployment. The live health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
+The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. Pull requests get their own preview deployment. The app reads its token from the `GITHUB_TOKEN` environment variable. The live health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
 
 ## Contributing
 

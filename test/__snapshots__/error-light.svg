@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="84" viewBox="0 0 480 84" role="img" aria-labelledby="card-title card-desc">
+<title id="card-title">Could not show achievement progress</title>
+<desc id="card-desc">No GitHub user is called octocat-404.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
+.title { font-size: 18px; font-weight: 600; }
+.subtitle { font-size: 13px; fill: #59636e; }
+.name { font-size: 14px; font-weight: 600; }
+.tier { font-size: 12px; font-weight: 600; }
+.pending { font-weight: 400; fill: #59636e; }
+.detail { font-size: 12px; fill: #59636e; }
+</style>
+<rect x="0.5" y="0.5" width="479" height="83" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
+<text class="title" x="24" y="36">Could not show achievement progress</text>
+<text class="subtitle" x="24" y="60">No GitHub user is called octocat-404.</text>
+</svg>
