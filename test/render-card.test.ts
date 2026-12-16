@@ -27,8 +27,21 @@ describe('renderCard', () => {
     await expect(renderCard(card)).toMatchFileSnapshot('__snapshots__/card-light.svg');
   });
 
-  it('is well-formed XML', () => {
-    expect(() => assertWellFormedXml(renderCard(card))).not.toThrow();
+  it('draws the dark card', async () => {
+    await expect(renderCard(card, THEMES.dark)).toMatchFileSnapshot('__snapshots__/card-dark.svg');
+  });
+
+  it.each(Object.keys(THEMES))('is well-formed XML in the %s theme', (name) => {
+    const theme = THEMES[name as keyof typeof THEMES];
+
+    expect(() => assertWellFormedXml(renderCard(card, theme))).not.toThrow();
+  });
+
+  it('uses the colors of the theme it is given', () => {
+    const svg = renderCard(card, THEMES.dark);
+
+    expect(svg).toContain(`fill="${THEMES.dark.background}"`);
+    expect(svg).not.toContain(THEMES.light.background);
   });
 
   it('gives screen readers a title and a description of every badge', () => {
