@@ -24,6 +24,10 @@ On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`. Then open 
 - `npm run coverage` shows test coverage.
 - Tests must not call the network. Code that talks to GitHub takes `fetch` as a parameter and tests pass a fake one (see `test/helpers/fetch.ts`). A real network call fails the test. Recorded GitHub responses go in `test/fixtures`.
 
+## Badge rules
+
+GitHub does not publish how many merged pull requests, stars or answers each achievement tier needs. The app takes the counts from a [community list](https://github.com/Schweinepriester/github-profile-achievements) and keeps them in one file, `src/badges/rules.ts`. If GitHub awards a tier at a different count, a pull request that updates that file is welcome.
+
 ## Branches, commits and pull requests
 
 - Branch from `main` and name the branch after the change: `feat/...`, `fix/...` or `docs/...`.
