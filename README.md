@@ -1,5 +1,7 @@
 # github-achievements-card
 
+[![CI](https://github.com/Talal-88/github-achievements-card/actions/workflows/ci.yml/badge.svg)](https://github.com/Talal-88/github-achievements-card/actions/workflows/ci.yml)
+
 See how close you are to your next GitHub achievement, then find a real issue you can fix to get there.
 
 > **Status:** early development. The card, the issue finder and the repo responsiveness score arrive in the next releases.
@@ -11,6 +13,21 @@ See how close you are to your next GitHub achievement, then find a real issue yo
 - **Repo responsiveness score.** For each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
 
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
+
+## Run it locally
+
+You need Node.js 24.
+
+```powershell
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000/health. It answers with `"status": "ok"` and the app version.
+
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style.
 
 ## License
 
