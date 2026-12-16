@@ -39,7 +39,7 @@ The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. P
 
 ## Contributing
 
-Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style.
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the checks and the commit style, and the [decision records](docs/adr/README.md) explain the main design choices.
 
 ## License
 
