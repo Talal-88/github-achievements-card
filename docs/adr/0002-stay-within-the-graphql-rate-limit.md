@@ -23,7 +23,7 @@ The app uses one token for every visitor. Every request that misses the cache sp
 Use option 4:
 
 - **Cheap queries.** A card needs one request. The badge counts query costs 1 point, measured on 2026-12-16 with `npm run record-fixtures`, and a test checks the recorded cost. Every new query is measured before it is used. In a trial run on the same day, reading the co-authors of 50 merged pull requests through `Commit.authors` cost 51 points, while reading the same commits' messages cost 1 point. So Pair Extraordinaire will use the messages.
-- **CDN caching.** From v0.3.0, Vercel's CDN keeps each response as long as its `Cache-Control` header says. A card is kept for 6 hours, then for up to 24 more hours while a fresh one is fetched in the background. An error is kept for 5 minutes.
+- **CDN caching.** From v0.3.0, Vercel's CDN keeps each response as long as its `Vercel-CDN-Cache-Control` header says. A card is kept for 6 hours, then for up to 24 more hours while a fresh one is fetched in the background. An error is kept for 5 minutes.
 - **A reserve.** The client reads the remaining points from the rate limit headers of every response. While fewer than 500 are left, it stops calling GitHub until the hour resets. Those requests get a "try again later" answer, and cached responses keep working.
 - **Waiting when told to.** After a rate limit, the client sends nothing more until the wait GitHub's docs advise has passed. That wait is the `retry-after` time if it is set, the reset time when no points are left, or one minute otherwise. It never retries within a request.
 - **A 10-second timeout**, which is GitHub's own limit for a query.

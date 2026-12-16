@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createGitHubClient, GITHUB_GRAPHQL_URL, type GitHubClient } from '../src/github/client.js';
+import {
+  clientFromEnv,
+  createGitHubClient,
+  GITHUB_GRAPHQL_URL,
+  type GitHubClient,
+} from '../src/github/client.js';
 import { GitHubError } from '../src/github/errors.js';
 import { VERSION } from '../src/version.js';
 import { fakeFetch, jsonResponse } from './helpers/fetch.js';
@@ -279,5 +284,23 @@ describe('createGitHubClient', () => {
     expect(error.message).toBe(
       "GitHub reported an error: Field 'nope' doesn't exist on type 'Query'",
     );
+  });
+});
+
+describe('clientFromEnv', () => {
+  it.each([
+    ['no token is set', {}],
+    ['the token is blank', { GITHUB_TOKEN: '  ' }],
+  ])('gives no client when %s', (_, env) => {
+    expect(clientFromEnv(env)()).toBeNull();
+  });
+
+  it('makes one client from GITHUB_TOKEN and shares it', () => {
+    const github = clientFromEnv({ GITHUB_TOKEN: TOKEN });
+
+    const first = github();
+
+    expect(first).not.toBeNull();
+    expect(github()).toBe(first);
   });
 });

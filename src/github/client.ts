@@ -184,6 +184,23 @@ export function createGitHubClient(options: GitHubClientOptions): GitHubClient {
   return { query, rateLimit: () => latest };
 }
 
+/**
+ * The app's GitHub client, made on first use from GITHUB_TOKEN. Every request shares it, so the
+ * rate limit that one request sees protects the next. It is null when no token is set.
+ */
+export function clientFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): () => GitHubClient | null {
+  let client: GitHubClient | null | undefined;
+  return () => {
+    if (client === undefined) {
+      const token = env.GITHUB_TOKEN?.trim();
+      client = token ? createGitHubClient({ token }) : null;
+    }
+    return client;
+  };
+}
+
 /** Reads GitHub's rate limit headers, or returns null when they are missing. */
 function readRateLimit(headers: Headers): RateLimit | null {
   const limit = wholeNumber(headers.get('x-ratelimit-limit'));

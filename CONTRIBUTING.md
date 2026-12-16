@@ -23,6 +23,7 @@ On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`. Then open 
 - `npm run format` fixes formatting.
 - `npm run coverage` shows test coverage.
 - Tests must not call the network. Code that talks to GitHub takes `fetch` as a parameter and tests pass a fake one (see `test/helpers/fetch.ts`). A real network call fails the test. Recorded GitHub responses go in `test/fixtures`.
+- The card's look is checked against SVG snapshots in `test/__snapshots__`. If you change it on purpose, run `npx vitest run -u`, open the changed `.svg` files in a browser to check them, and commit them with your change.
 
 ## Test fixtures
 
