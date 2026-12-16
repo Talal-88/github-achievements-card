@@ -2,7 +2,7 @@ import type { BadgeProgress } from '../badges/compute.js';
 import { progressDetail, tierLabel } from '../badges/describe.js';
 import { BADGE_ICONS } from './icons.js';
 import { THEMES, type Theme } from './themes.js';
-import { escapeXml } from './xml.js';
+import { escapeXml, truncate } from './xml.js';
 
 /** What the card shows: whose progress it is, and the progress toward each badge. */
 export interface CardData {
@@ -21,6 +21,9 @@ const TEXT_X = PADDING + ICON_SIZE + 12;
 const BAR_WIDTH = WIDTH - TEXT_X - PADDING;
 const BAR_HEIGHT = 8;
 const FONTS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
+/** About as many characters as fit on one line of the error card. */
+const MAX_MESSAGE_LENGTH = 64;
+const ERROR_TITLE = 'Could not show achievement progress';
 
 /**
  * Renders the card as a standalone SVG. Its layout is fixed, so nothing depends on measuring
@@ -44,6 +47,25 @@ export function renderCard(data: CardData, theme: Theme = THEMES.light): string 
       ...data.badges.map((row, index) => {
         return renderRow(row, HEADER_HEIGHT + index * ROW_HEIGHT, theme);
       }),
+    ],
+  });
+}
+
+/**
+ * Renders a card that says why the progress cannot be shown, such as an unknown user or a rate
+ * limit. It is a valid image, so a README shows the reason instead of a broken image. A message
+ * longer than one line is cut short.
+ */
+export function renderErrorCard(message: string, theme: Theme = THEMES.light): string {
+  const shown = truncate(message, MAX_MESSAGE_LENGTH);
+  return svg({
+    height: 84,
+    title: ERROR_TITLE,
+    description: shown,
+    theme,
+    body: [
+      `<text class="title" x="${PADDING}" y="36">${ERROR_TITLE}</text>`,
+      `<text class="subtitle" x="${PADDING}" y="60">${escapeXml(shown)}</text>`,
     ],
   });
 }

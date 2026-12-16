@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { badgeProgress, type BadgeCounts } from '../src/badges/compute.js';
-import { renderCard, type CardData } from '../src/render/card.js';
+import { renderCard, renderErrorCard, type CardData } from '../src/render/card.js';
 import { THEMES } from '../src/render/themes.js';
 import { assertWellFormedXml } from './helpers/xml.js';
 
@@ -91,5 +91,40 @@ describe('renderCard', () => {
     const svg = renderCard({ ...card, badges: card.badges.slice(0, 1) });
 
     expect(svg).toContain('width="480" height="140" viewBox="0 0 480 140"');
+  });
+});
+
+describe('renderErrorCard', () => {
+  const message = 'No GitHub user is called octocat-404.';
+
+  it('draws the error card', async () => {
+    await expect(renderErrorCard(message)).toMatchFileSnapshot('__snapshots__/error-light.svg');
+  });
+
+  it.each(Object.keys(THEMES))('is well-formed XML in the %s theme', (name) => {
+    const theme = THEMES[name as keyof typeof THEMES];
+
+    expect(() => assertWellFormedXml(renderErrorCard(message, theme))).not.toThrow();
+  });
+
+  it('tells screen readers what went wrong', () => {
+    const svg = renderErrorCard(message);
+
+    expect(svg).toContain('<title id="card-title">Could not show achievement progress</title>');
+    expect(svg).toContain(`<desc id="card-desc">${message}</desc>`);
+  });
+
+  it('escapes the message', () => {
+    const svg = renderErrorCard('"<b>" & more is not a valid GitHub username.');
+
+    expect(svg).toContain('&quot;&lt;b&gt;&quot; &amp; more is not a valid GitHub username.');
+    expect(() => assertWellFormedXml(svg)).not.toThrow();
+  });
+
+  it('cuts a message that does not fit on one line', () => {
+    const svg = renderErrorCard('x'.repeat(100));
+
+    expect(svg).toContain(`>${'x'.repeat(63)}…</text>`);
+    expect(svg).not.toContain('x'.repeat(64));
   });
 });
