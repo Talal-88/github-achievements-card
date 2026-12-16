@@ -14,14 +14,20 @@ export type TierName = (typeof TIER_NAMES)[number];
 export type TieredBadgeId = 'pull-shark' | 'starstruck' | 'galaxy-brain' | 'pair-extraordinaire';
 export type OnceBadgeId = 'quickdraw' | 'yolo' | 'public-sponsor';
 
+/** A noun for what a badge counts: one form for a count of 1, another for any other count. */
+export interface Unit {
+  one: string;
+  other: string;
+}
+
 /** A badge with four tiers, earned by reaching a count. */
 export interface TieredBadge {
   id: TieredBadgeId;
   name: string;
   /** What GitHub rewards, in a few words. */
   description: string;
-  /** What the count measures, in the plural. */
-  unit: string;
+  /** What the count measures. */
+  unit: Unit;
   /** The count each tier needs: Default, Bronze, Silver and Gold. */
   tiers: readonly [number, number, number, number];
 }
@@ -39,28 +45,31 @@ export const TIERED_BADGES: Readonly<Record<TieredBadgeId, TieredBadge>> = {
     id: 'pull-shark',
     name: 'Pull Shark',
     description: 'Opened pull requests that were merged',
-    unit: 'merged pull requests',
+    unit: { one: 'merged pull request', other: 'merged pull requests' },
     tiers: [2, 16, 128, 1024],
   },
   starstruck: {
     id: 'starstruck',
     name: 'Starstruck',
     description: 'Created a repository that many people starred',
-    unit: 'stars',
+    unit: { one: 'star', other: 'stars' },
     tiers: [16, 128, 512, 4096],
   },
   'galaxy-brain': {
     id: 'galaxy-brain',
     name: 'Galaxy Brain',
     description: 'Gave answers that were accepted in discussions',
-    unit: 'accepted answers',
+    unit: { one: 'accepted answer', other: 'accepted answers' },
     tiers: [2, 8, 16, 32],
   },
   'pair-extraordinaire': {
     id: 'pair-extraordinaire',
     name: 'Pair Extraordinaire',
     description: 'Co-authored commits in merged pull requests',
-    unit: 'co-authored merged pull requests',
+    unit: {
+      one: 'co-authored merged pull request',
+      other: 'co-authored merged pull requests',
+    },
     tiers: [1, 10, 24, 48],
   },
 };

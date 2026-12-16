@@ -6,6 +6,7 @@
  * It needs GITHUB_TOKEN in .env, as .env.example explains.
  */
 import { badgeProgress, fetchBadgeCounts } from '../src/badges/compute.js';
+import { progressDetail, tierLabel } from '../src/badges/describe.js';
 import { createGitHubClient } from '../src/github/client.js';
 import { GitHubError } from '../src/github/errors.js';
 import { isValidLogin } from '../src/lib/validate.js';
@@ -27,16 +28,8 @@ try {
   const counts = await fetchBadgeCounts(client, login);
   console.log(`Badge progress for ${counts.login}\n`);
   for (const { badge, progress } of badgeProgress(counts)) {
-    const amount =
-      progress.next === null
-        ? `${progress.count} ${badge.unit}`
-        : `${progress.count} / ${progress.next.target} ${badge.unit}`;
-    const reached = progress.tier === null ? 'no tier yet' : `${progress.tier} reached`;
-    const next =
-      progress.next === null
-        ? 'that is the top tier'
-        : `${progress.next.remaining} more for ${progress.next.tier}`;
-    console.log(`${badge.name.padEnd(14)} ${amount.padEnd(32)} ${reached}, ${next}`);
+    const tier = tierLabel(progress).padEnd(15);
+    console.log(`${badge.name.padEnd(14)} ${tier} ${progressDetail(badge, progress)}`);
   }
   if (counts.topRepository !== null) {
     console.log(`\nStarstruck counts the stars on ${counts.topRepository}.`);

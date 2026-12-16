@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { badgeProgress, type BadgeCounts } from '../src/badges/compute.js';
+import { renderCard, type CardData } from '../src/render/card.js';
+import { THEMES } from '../src/render/themes.js';
+import { assertWellFormedXml } from './helpers/xml.js';
+
+/** One badge at Bronze, one not earned yet and one at the highest tier. */
+const counts: BadgeCounts = {
+  login: 'octocat',
+  mergedPullRequests: 58,
+  topRepositoryStars: 1,
+  topRepository: 'octocat/hello-world',
+  acceptedAnswers: 40,
+};
+const card: CardData = { login: counts.login, badges: badgeProgress(counts) };
+
+/** The width and color of every progress bar rectangle, track and fill, in order. */
+function bars(svg: string): [number, string | undefined][] {
+  const rects = svg.matchAll(
+    /<rect x="64" y="\d+" width="([\d.]+)" height="8" rx="4" fill="(#\w+)"/g,
+  );
+  return [...rects].map(([, width, fill]) => [Number(width), fill]);
+}
+
+describe('renderCard', () => {
+  it('draws the light card', async () => {
+    await expect(renderCard(card)).toMatchFileSnapshot('__snapshots__/card-light.svg');
+  });
+
+  it('is well-formed XML', () => {
+    expect(() => assertWellFormedXml(renderCard(card))).not.toThrow();
+  });
+
+  it('gives screen readers a title and a description of every badge', () => {
+    const svg = renderCard(card);
+
+    expect(svg).toContain('role="img" aria-labelledby="card-title card-desc"');
+    expect(svg).toContain('<title id="card-title">GitHub achievement progress for octocat</title>');
+    expect(svg).toContain(
+      '<desc id="card-desc">Pull Shark: Bronze, 58 merged pull requests, 70 more for Silver. ' +
+        'Starstruck: Not earned yet, 1 star, 15 more to earn it. ' +
+        'Galaxy Brain: Gold, 40 accepted answers, the highest tier.</desc>',
+    );
+  });
+
+  it('fills each bar as far as the count is toward the next tier', () => {
+    const { track, bar, barDone } = THEMES.light;
+
+    expect(bars(renderCard(card))).toEqual([
+      [392, track],
+      [177.6, bar],
+      [392, track],
+      [24.5, bar],
+      [392, track],
+      [392, barDone],
+    ]);
+  });
+
+  it('leaves the bar empty for a count of zero', () => {
+    const none = badgeProgress({ ...counts, mergedPullRequests: 0, acceptedAnswers: 0 });
+
+    const svg = renderCard({ login: 'octocat', badges: [none[0], none[2]].filter((row) => !!row) });
+
+    expect(bars(svg)).toEqual([
+      [392, THEMES.light.track],
+      [392, THEMES.light.track],
+    ]);
+  });
+
+  it('escapes the text it shows', () => {
+    const svg = renderCard({ ...card, login: 'a<b>&"c' });
+
+    expect(svg).toContain('a&lt;b&gt;&amp;&quot;c');
+    expect(() => assertWellFormedXml(svg)).not.toThrow();
+  });
+
+  it('grows with the number of badges', () => {
+    const svg = renderCard({ ...card, badges: card.badges.slice(0, 1) });
+
+    expect(svg).toContain('width="480" height="140" viewBox="0 0 480 140"');
+  });
+});
