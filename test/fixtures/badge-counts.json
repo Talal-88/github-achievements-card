@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-16",
+  "variables": {
+    "login": "Talal-88",
+    "mergedPullRequests": "is:pr is:merged is:public author:Talal-88"
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "user": {
+        "login": "Talal-88",
+        "topRepository": { "nodes": [{ "nameWithOwner": "Talal-88/sanad", "stargazerCount": 1 }] },
+        "acceptedAnswers": { "totalCount": 0 }
+      },
+      "mergedPullRequests": { "issueCount": 58 },
+      "rateLimit": { "cost": 1 }
+    }
+  }
+}

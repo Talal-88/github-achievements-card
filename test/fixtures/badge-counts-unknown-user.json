@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-16",
+  "variables": {
+    "login": "no-such-user-for-fixtures",
+    "mergedPullRequests": "is:pr is:merged is:public author:no-such-user-for-fixtures"
+  },
+  "status": 200,
+  "body": {
+    "data": { "user": null, "mergedPullRequests": { "issueCount": 0 }, "rateLimit": { "cost": 1 } },
+    "errors": [
+      {
+        "type": "NOT_FOUND",
+        "path": ["user"],
+        "locations": [{ "line": 3, "column": 5 }],
+        "message": "Could not resolve to a User with the login of 'no-such-user-for-fixtures'."
+      }
+    ]
+  }
+}

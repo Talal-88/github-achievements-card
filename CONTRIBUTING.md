@@ -24,6 +24,16 @@ On macOS or Linux, use `cp .env.example .env` instead of `Copy-Item`. Then open 
 - `npm run coverage` shows test coverage.
 - Tests must not call the network. Code that talks to GitHub takes `fetch` as a parameter and tests pass a fake one (see `test/helpers/fetch.ts`). A real network call fails the test. Recorded GitHub responses go in `test/fixtures`.
 
+## Test fixtures
+
+The tests run against real GitHub responses saved in `test/fixtures`, so they need no token. To record them again, put your own token in `.env` and run:
+
+```powershell
+npm run record-fixtures -- <your-github-login>
+```
+
+The script prints what each query cost. Check the diff before you commit: fixtures must hold only public data about your own account. Replace anyone else's login, and never commit a token.
+
 ## Badge rules
 
 GitHub does not publish how many merged pull requests, stars or answers each achievement tier needs. The app takes the counts from a [community list](https://github.com/Schweinepriester/github-profile-achievements) and keeps them in one file, `src/badges/rules.ts`. If GitHub awards a tier at a different count, a pull request that updates that file is welcome.
