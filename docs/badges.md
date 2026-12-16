@@ -2,9 +2,9 @@
 
 GitHub has no API for achievements, so the app counts the activity each badge rewards, using GitHub's GraphQL API and public data only. Then it compares each count with the tiers in [`src/badges/rules.ts`](../src/badges/rules.ts).
 
-## Pull Shark, Starstruck and Galaxy Brain
+One GraphQL request gets everything the card shows. It cost 1 point of the 5,000 points an hour that a token gets, measured on 2026-12-16 with `npm run record-fixtures`.
 
-One GraphQL request gets every count on the card, Pair Extraordinaire's included. It cost 1 point of the 5,000 points an hour that a token gets, measured on 2026-12-16 with `npm run record-fixtures`.
+## Pull Shark, Starstruck and Galaxy Brain
 
 | Badge        | GitHub rewards                                    | The app counts                                                                   | Tiers              | How exact                                                                                    |
 | ------------ | ------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
@@ -25,6 +25,22 @@ The card marks this count with `~`, because the real number can be higher or low
 - It misses pull requests older than those 50, and pull requests that someone else opened where you are only the co-author.
 - It can't tell whether a co-author's email belongs to a GitHub account, so it can count a pull request that GitHub doesn't.
 
+## Quickdraw, YOLO and Public Sponsor
+
+These badges have no tiers, and GitHub doesn't say exactly what earns them. The app looks in your recent public activity for what people report earns each one. The card says "Likely earned" when it finds it and "Not found" when it doesn't. "Not found" doesn't mean you don't have the badge, because the app reads only part of your history.
+
+| Badge          | The app looks for                                                                                                     | It reads                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Quickdraw      | An issue or pull request you opened that was closed within 5 minutes, without a merge                                 | Your 100 latest closed issues and your 100 latest pull requests closed without a merge |
+| YOLO           | A pull request you opened and merged yourself after asking a person or a team for a review, before anyone reviewed it | Your 50 latest merged pull requests that have no review                                |
+| Public Sponsor | A public sponsorship through GitHub Sponsors, current or past                                                         | Up to 100 of your sponsorships                                                         |
+
+Where the rules come from:
+
+- **Quickdraw:** in a check on a real account, an issue closed within 5 minutes earned the badge, but a pull request merged 2.5 minutes after it was opened did not. So merges don't count. The app doesn't check who closed the issue, so one that someone else closed counts too.
+- **YOLO:** [community reports](https://github.com/orgs/community/discussions/39281) say merging your own pull request isn't enough. You have to ask someone for a review, then merge before they review it. The app doesn't count a review asked from a bot.
+- **Public Sponsor:** only public sponsorships count, so the card can't give away a private one.
+
 ## Where the tier numbers come from
 
 GitHub does not publish them. The app takes them from a [community list](https://github.com/Schweinepriester/github-profile-achievements) that records what people see on their profiles, and keeps them in one file so they are easy to change. If GitHub awards a tier at a different count, please open an issue.
@@ -36,7 +52,3 @@ With a token in `.env` ([.env.example](../.env.example) explains how), run:
 ```powershell
 npm run badges -- <github-login>
 ```
-
-## Coming next
-
-Quickdraw, YOLO and Public Sponsor come next. They will show as "likely earned" or "not found".

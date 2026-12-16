@@ -3,9 +3,10 @@ import { assertValidLogin } from '../lib/validate.js';
 /*
  * The GraphQL queries the app sends to GitHub, and the shape of the data they return.
  *
- * Every query asks only for public data, even when the token could read more: repositories are
- * filtered with `privacy: PUBLIC` and searches include `is:public`. Each query also asks for
- * `rateLimit { cost }`, so scripts/record-fixtures.ts can report what it costs.
+ * Every query uses only public data, even when the token could read more: repositories are
+ * filtered with `privacy: PUBLIC`, searches include `is:public`, and only sponsorships whose
+ * privacy level is PUBLIC count. Each query also asks for `rateLimit { cost }`, so
+ * scripts/record-fixtures.ts can report what it costs.
  */
 
 /**
@@ -15,11 +16,26 @@ import { assertValidLogin } from '../lib/validate.js';
 export const CO_AUTHOR_SAMPLE = 50;
 
 /**
- * The counts behind Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, in one request.
- * The merged pull request search also brings the commit messages of the latest ones, newest first.
+ * How many of the user's latest closed issues, and of their latest pull requests closed without a
+ * merge, Quickdraw reads.
+ */
+export const QUICKDRAW_SAMPLE = 100;
+
+/** How many of the user's latest merged pull requests without a review YOLO reads. */
+export const YOLO_SAMPLE = 50;
+
+/**
+ * Everything the card shows, in one request: the counts behind the tiered badges, and signs of
+ * the one-time badges. Each search brings the user's latest results first.
  */
 export const BADGE_COUNTS_QUERY = `
-  query BadgeCounts($login: String!, $mergedPullRequests: String!) {
+  query BadgeCounts(
+    $login: String!
+    $mergedPullRequests: String!
+    $closedIssues: String!
+    $closedPullRequests: String!
+    $mergedWithoutReview: String!
+  ) {
     user(login: $login) {
       login
       topRepository: repositories(
@@ -37,6 +53,11 @@ export const BADGE_COUNTS_QUERY = `
       acceptedAnswers: repositoryDiscussionComments(onlyAnswers: true) {
         totalCount
       }
+      sponsorships: sponsorshipsAsSponsor(first: 100, activeOnly: false) {
+        nodes {
+          privacyLevel
+        }
+      }
     }
     mergedPullRequests: search(type: ISSUE, query: $mergedPullRequests, first: ${CO_AUTHOR_SAMPLE}) {
       issueCount
@@ -52,16 +73,64 @@ export const BADGE_COUNTS_QUERY = `
         }
       }
     }
+    closedIssues: search(type: ISSUE, query: $closedIssues, first: ${QUICKDRAW_SAMPLE}) {
+      nodes {
+        ... on Issue {
+          createdAt
+          closedAt
+        }
+      }
+    }
+    closedPullRequests: search(type: ISSUE, query: $closedPullRequests, first: ${QUICKDRAW_SAMPLE}) {
+      nodes {
+        ... on PullRequest {
+          createdAt
+          closedAt
+        }
+      }
+    }
+    mergedWithoutReview: search(type: ISSUE, query: $mergedWithoutReview, first: ${YOLO_SAMPLE}) {
+      nodes {
+        ... on PullRequest {
+          mergedBy {
+            login
+          }
+          reviewRequests: timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT], first: 10) {
+            nodes {
+              ... on ReviewRequestedEvent {
+                requestedReviewer {
+                  __typename
+                }
+              }
+            }
+          }
+        }
+      }
+    }
     rateLimit {
       cost
     }
   }
 `;
 
+// The search result types below have optional fields because a result of another type comes back
+// as an empty object.
+
 /** A merged pull request with the message bodies of its first 100 commits. */
 export interface CommitMessages {
-  // Optional because a search result that is not a pull request comes back as an empty object.
   commits?: { nodes: { commit: { messageBody: string } }[] };
+}
+
+/** An issue or pull request with when it was opened and when it was closed. */
+export interface OpenedAndClosed {
+  createdAt?: string;
+  closedAt?: string | null;
+}
+
+/** A merged pull request with who merged it and whom a review was asked from. */
+export interface MergeAndReviewRequests {
+  mergedBy?: { login: string } | null;
+  reviewRequests?: { nodes: { requestedReviewer?: { __typename: string } | null }[] };
 }
 
 export interface BadgeCountsData {
@@ -69,8 +138,12 @@ export interface BadgeCountsData {
     login: string;
     topRepository: { nodes: { nameWithOwner: string; stargazerCount: number }[] };
     acceptedAnswers: { totalCount: number };
+    sponsorships: { nodes: { privacyLevel: string }[] };
   } | null;
   mergedPullRequests: { issueCount: number; nodes: CommitMessages[] };
+  closedIssues: { nodes: OpenedAndClosed[] };
+  closedPullRequests: { nodes: OpenedAndClosed[] };
+  mergedWithoutReview: { nodes: MergeAndReviewRequests[] };
   rateLimit: { cost: number } | null;
 }
 
@@ -78,16 +151,26 @@ export interface BadgeCountsData {
 export type BadgeCountsVariables = {
   login: string;
   mergedPullRequests: string;
+  closedIssues: string;
+  closedPullRequests: string;
+  mergedWithoutReview: string;
 };
 
 /**
- * The variables for BADGE_COUNTS_QUERY. The login goes into a search query, so anything that is
+ * The variables for BADGE_COUNTS_QUERY. The login goes into search queries, so anything that is
  * not a GitHub username is refused with a TypeError.
+ *
+ * Every search says is:issue or is:pr. With a fine-grained token, a search that says neither finds
+ * nothing, so closed issues and closed pull requests are searched apart.
  */
 export function badgeCountsVariables(login: string): BadgeCountsVariables {
   assertValidLogin(login);
+  const latestOfUser = `is:public author:${login} sort:created-desc`;
   return {
     login,
-    mergedPullRequests: `is:pr is:merged is:public author:${login} sort:created-desc`,
+    mergedPullRequests: `is:pr is:merged ${latestOfUser}`,
+    closedIssues: `is:issue is:closed ${latestOfUser}`,
+    closedPullRequests: `is:pr is:closed is:unmerged ${latestOfUser}`,
+    mergedWithoutReview: `is:pr is:merged review:none ${latestOfUser}`,
   };
 }

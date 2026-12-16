@@ -14,6 +14,11 @@ export function tierLabel(progress: TierProgress): string {
   return progress.tier === 'Default' ? 'Earned' : progress.tier;
 }
 
+/** Whether a one-time badge was likely earned, in words. */
+export function onceLabel(likelyEarned: boolean): string {
+  return likelyEarned ? 'Likely earned' : 'Not found';
+}
+
 /**
  * The count and what the next tier needs, such as "58 merged pull requests, 70 more for Silver".
  * An estimated count starts with "~".

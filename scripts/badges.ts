@@ -5,8 +5,8 @@
  *
  * It needs GITHUB_TOKEN in .env, as .env.example explains.
  */
-import { badgeProgress, fetchBadgeCounts } from '../src/badges/compute.js';
-import { progressDetail, tierLabel } from '../src/badges/describe.js';
+import { badgeProgress, fetchBadgeCounts, onceBadgeStatus } from '../src/badges/compute.js';
+import { onceLabel, progressDetail, tierLabel } from '../src/badges/describe.js';
 import { createGitHubClient } from '../src/github/client.js';
 import { GitHubError } from '../src/github/errors.js';
 import { CO_AUTHOR_SAMPLE } from '../src/github/queries.js';
@@ -32,6 +32,11 @@ try {
     const tier = tierLabel(progress).padEnd(15);
     console.log(`${badge.name.padEnd(20)} ${tier} ${progressDetail(badge, progress, estimate)}`);
   }
+  for (const { badge, likelyEarned } of onceBadgeStatus(counts)) {
+    console.log(
+      `${badge.name.padEnd(20)} ${onceLabel(likelyEarned).padEnd(15)} ${badge.description}`,
+    );
+  }
   console.log('');
   if (counts.topRepository !== null) {
     console.log(`Starstruck counts the stars on ${counts.topRepository}.`);
@@ -39,6 +44,7 @@ try {
   console.log(
     `Pair Extraordinaire (~) is an estimate from the latest ${CO_AUTHOR_SAMPLE} merged pull requests.`,
   );
+  console.log('Quickdraw, YOLO and Public Sponsor are read from recent public activity only.');
   const rateLimit = client.rateLimit();
   if (rateLimit !== null) {
     console.log(`GitHub API points left this hour: ${rateLimit.remaining} of ${rateLimit.limit}.`);

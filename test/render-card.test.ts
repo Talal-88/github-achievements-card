@@ -12,6 +12,7 @@ const counts: BadgeCounts = {
   topRepository: 'octocat/hello-world',
   acceptedAnswers: 40,
   coAuthoredPullRequests: 3,
+  likelyEarned: { quickdraw: true, yolo: false, 'public-sponsor': false },
 };
 const card: CardData = { login: counts.login, badges: badgeProgress(counts) };
 
