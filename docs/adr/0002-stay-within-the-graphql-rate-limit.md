@@ -22,7 +22,7 @@ The app uses one token for every visitor. Every request that misses the cache sp
 
 Use option 4:
 
-- **Cheap queries.** A card needs one request. The badge counts query costs 1 point, measured on 2026-12-16 with `npm run record-fixtures`, and a test checks the recorded cost. Every new query is measured before it is used. In a trial run on the same day, reading the co-authors of 50 merged pull requests through `Commit.authors` cost 51 points, while reading the same commits' messages cost 1 point. So Pair Extraordinaire will use the messages.
+- **Cheap queries.** A card needs one request. The badge counts query costs 1 point, measured on 2026-12-16 with `npm run record-fixtures`, and a test checks the recorded cost. Every new query is measured before it is used. In a trial run on the same day, reading the co-authors of 50 merged pull requests through `Commit.authors` cost 51 points, while reading the same commits' messages cost 1 point. So Pair Extraordinaire uses the messages. From v0.4.0 the same query also looks for the one-time badges and still costs 1 point. A list of issues needs two requests: the user's languages cost 1 point and the searches 2 points, measured on 2026-12-17.
 - **CDN caching.** From v0.3.0, Vercel's CDN keeps each response as long as its `Vercel-CDN-Cache-Control` header says. A card is kept for 6 hours, then for up to 24 more hours while a fresh one is fetched in the background. An error is kept for 5 minutes.
 - **A reserve.** The client reads the remaining points from the rate limit headers of every response. While fewer than 500 are left, it stops calling GitHub until the hour resets. Those requests get a "try again later" answer, and cached responses keep working.
 - **Waiting when told to.** After a rate limit, the client sends nothing more until the wait GitHub's docs advise has passed. That wait is the `retry-after` time if it is set, the reset time when no points are left, or one minute otherwise. It never retries within a request.
@@ -30,7 +30,7 @@ Use option 4:
 
 ## Consequences
 
-- With 1 point per card and 500 points kept in reserve, one token can serve at most 4,500 card requests an hour that miss the cache.
+- With 1 point per card and 500 points kept in reserve, one token can serve at most 4,500 card requests an hour that miss the cache, or about 1,500 lists of issues.
 - Each running copy of the app tracks the limit on its own, and the token owner's other tools spend the same points. The reserve leaves room for what one copy cannot see.
 - A card can be several hours old, and up to 30 hours old in the worst case. That is fine for counts that change slowly.
 - People who self-host use their own token, and so their own limit.

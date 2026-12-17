@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+The card shows every badge, and a first version of the issue finder answers as JSON.
+
+### Added
+
+- Pair Extraordinaire on the card: an estimate, marked with `~`, from the co-authored commits in the user's 50 latest merged pull requests.
+- Quickdraw, YOLO and Public Sponsor on the card, as "Likely earned" or "Not found", from signs in recent public activity. `docs/badges.md` explains each rule and where it comes from.
+- `GET /api/issues?user=<login>&lang=&limit=`, which lists open `good first issue` and `help wanted` issues in the user's top 3 languages. It leaves out issues that are assigned, have an open pull request, sit in an archived or quiet repository, or were claimed in a recent comment. `docs/finder.md` explains the search, the checks, the answer and the errors.
+
+### Changed
+
+- The badge query also reads commit messages, closed issues and pull requests, review requests and sponsorships. It still costs 1 point.
+- Only public sponsorships count, so the card can't give away a private one.
+
 ## [0.3.0] - 2026-12-16
 
 The app serves the card. `/api/card?user=<login>` answers with an SVG of a user's progress toward Pull Shark, Starstruck and Galaxy Brain, ready for a profile README.
