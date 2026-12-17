@@ -1,7 +1,15 @@
 import type { ErrorHandler, NotFoundHandler } from 'hono';
 
 /** The error codes the API answers with. More are added as features arrive. */
-export type ErrorCode = 'not_found' | 'internal_error';
+export type ErrorCode =
+  | 'not_found'
+  | 'internal_error'
+  | 'invalid_username'
+  | 'invalid_language'
+  | 'invalid_limit'
+  | 'user_not_found'
+  | 'rate_limited'
+  | 'upstream_error';
 
 /** Every error response has this shape, so clients can rely on it. */
 export interface ErrorBody {

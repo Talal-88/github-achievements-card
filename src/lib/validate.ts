@@ -18,3 +18,15 @@ export function assertValidLogin(value: string): void {
     throw new TypeError(`"${value}" is not a valid GitHub username.`);
   }
 }
+
+/**
+ * GitHub language names, such as "C++", "C#", "Jupyter Notebook" or "Ren'Py": letters, digits,
+ * spaces and a few signs, up to 40 characters. Quotes and backslashes cannot get through, so a
+ * name cannot end the quoted language qualifier it goes into.
+ */
+const LANGUAGE_PATTERN = /^[a-z\d][a-z\d+#.' -]{0,39}$/i;
+
+/** Whether a string can be a GitHub language name. */
+export function isValidLanguage(value: string): boolean {
+  return LANGUAGE_PATTERN.test(value);
+}

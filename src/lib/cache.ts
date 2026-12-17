@@ -20,6 +20,16 @@ export const CARD_CACHE: CachePolicy = {
 };
 
 /**
+ * A list of issues stays fresh on the CDN for 1 hour, and for 3 hours after that the CDN still
+ * serves it while it gets a new one in the background. Issues get claimed quickly, so browsers
+ * check again every time.
+ */
+export const ISSUES_CACHE: CachePolicy = {
+  browser: 'public, max-age=0, must-revalidate',
+  cdn: 'max-age=3600, stale-while-revalidate=10800',
+};
+
+/**
  * An error card stays on the CDN for 5 minutes, so a failing request does not reach GitHub on
  * every view and the error clears soon after the problem does. Browsers and GitHub's image proxy
  * check again every time.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCount, progressDetail, tierLabel } from '../src/badges/describe.js';
+import { formatCount, onceLabel, progressDetail, tierLabel } from '../src/badges/describe.js';
 import { tierProgress } from '../src/badges/progress.js';
 import { TIERED_BADGES } from '../src/badges/rules.js';
 
@@ -36,5 +36,24 @@ describe('tierLabel and progressDetail', () => {
     const progress = tierProgress(3000, starstruck.tiers);
 
     expect(progressDetail(starstruck, progress)).toBe('3,000 stars, 1,096 more for Gold');
+  });
+
+  it('marks an estimated count with "~"', () => {
+    const pair = TIERED_BADGES['pair-extraordinaire'];
+    const progress = tierProgress(3, pair.tiers);
+
+    expect(progressDetail(pair, progress, true)).toBe(
+      '~3 co-authored merged pull requests, 7 more for Bronze',
+    );
+    expect(progressDetail(pair, progress)).toBe(
+      '3 co-authored merged pull requests, 7 more for Bronze',
+    );
+  });
+});
+
+describe('onceLabel', () => {
+  it('says whether a one-time badge was likely earned', () => {
+    expect(onceLabel(true)).toBe('Likely earned');
+    expect(onceLabel(false)).toBe('Not found');
   });
 });

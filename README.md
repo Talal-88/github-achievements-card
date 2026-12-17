@@ -9,7 +9,7 @@ See how close you are to your next GitHub achievement, then find a real issue yo
   <img alt="GitHub achievement progress for Talal-88" src="https://github-achievements-card.vercel.app/api/card?user=Talal-88">
 </picture>
 
-> **Status:** the card works. The issue finder and the repo responsiveness score arrive in the next releases.
+> **Status:** the card and the issue finder's API work. The finder page and the repo responsiveness score arrive in the next releases.
 
 ## Add the card to your profile
 
@@ -34,8 +34,8 @@ The card links to this project, and you can change or remove the link. It update
 
 ## Features
 
-- **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck and Galaxy Brain. Pair Extraordinaire and the one-time badges come next.
-- **"Is this issue still free?" finder (planned):** a page that lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet.
+- **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, and whether you likely earned Quickdraw, YOLO and Public Sponsor.
+- **"Is this issue still free?" finder:** `GET /api/issues?user=<you>` lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet, as JSON. A page for it comes next.
 - **Repo responsiveness score (planned):** for each issue, how quickly the maintainers reply to outside pull requests and how many of them they merge.
 
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
@@ -55,7 +55,9 @@ Then open http://localhost:3000/api/card?user=octocat to see a card. To print th
 npm run badges -- octocat
 ```
 
-[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are.
+To list free issues in your languages, open http://localhost:3000/api/issues?user=octocat.
+
+[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out.
 
 ## Deployment
 

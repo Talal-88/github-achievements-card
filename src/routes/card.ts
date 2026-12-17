@@ -1,10 +1,10 @@
 import { Hono, type Context } from 'hono';
-import { badgeProgress, fetchBadgeCounts } from '../badges/compute.js';
+import { fetchBadgeCounts } from '../badges/compute.js';
 import type { GitHubClient } from '../github/client.js';
 import { GitHubError } from '../github/errors.js';
 import { CARD_CACHE, ERROR_CACHE, type CachePolicy } from '../lib/cache.js';
 import { isValidLogin } from '../lib/validate.js';
-import { renderCard, renderErrorCard } from '../render/card.js';
+import { cardData, renderCard, renderErrorCard } from '../render/card.js';
 import { isThemeName, THEMES } from '../render/themes.js';
 import { truncate } from '../render/xml.js';
 
@@ -47,7 +47,7 @@ export function card(github: () => GitHubClient | null): Hono {
         return fail(UNAVAILABLE);
       }
       const counts = await fetchBadgeCounts(client, user);
-      const svg = renderCard({ login: counts.login, badges: badgeProgress(counts) }, theme);
+      const svg = renderCard(cardData(counts), theme);
       return image(c, svg, CARD_CACHE);
     } catch (error) {
       return fail(messageFor(error, user));

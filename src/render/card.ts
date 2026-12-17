@@ -1,13 +1,22 @@
-import type { BadgeProgress } from '../badges/compute.js';
-import { progressDetail, tierLabel } from '../badges/describe.js';
-import { BADGE_ICONS } from './icons.js';
+import {
+  badgeProgress,
+  onceBadgeStatus,
+  type BadgeCounts,
+  type BadgeProgress,
+  type OnceBadgeStatus,
+} from '../badges/compute.js';
+import { onceLabel, progressDetail, tierLabel } from '../badges/describe.js';
+import { BADGE_ICONS, type IconId } from './icons.js';
 import { THEMES, type Theme } from './themes.js';
 import { escapeXml, truncate } from './xml.js';
 
-/** What the card shows: whose progress it is, and the progress toward each badge. */
+/** What the card shows: whose progress it is, and how far they are with each badge. */
 export interface CardData {
   login: string;
+  /** The tiered badges, one row each. */
   badges: readonly BadgeProgress[];
+  /** The one-time badges, side by side below the rows. Empty to leave them out. */
+  onceBadges: readonly OnceBadgeStatus[];
 }
 
 const WIDTH = 480;
@@ -20,22 +29,39 @@ const ICON_SIZE = 28;
 const TEXT_X = PADDING + ICON_SIZE + 12;
 const BAR_WIDTH = WIDTH - TEXT_X - PADDING;
 const BAR_HEIGHT = 8;
+/** The height of the one-time badges, below the rows. */
+const ONCE_HEIGHT = 60;
+/** Three one-time badges side by side fill the width inside the padding. */
+const ONCE_COLUMN_WIDTH = (WIDTH - 2 * PADDING) / 3;
 const FONTS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 /** About as many characters as fit on one line of the error card. */
 const MAX_MESSAGE_LENGTH = 64;
 const ERROR_TITLE = 'Could not show achievement progress';
+
+/** The card for a user's counts: every tiered badge, then every one-time badge. */
+export function cardData(counts: BadgeCounts): CardData {
+  return {
+    login: counts.login,
+    badges: badgeProgress(counts),
+    onceBadges: onceBadgeStatus(counts),
+  };
+}
 
 /**
  * Renders the card as a standalone SVG. Its layout is fixed, so nothing depends on measuring
  * text. Screen readers read the title and the description, which say what the card shows.
  */
 export function renderCard(data: CardData, theme: Theme = THEMES.light): string {
-  const height = HEADER_HEIGHT + data.badges.length * ROW_HEIGHT + 8;
-  const description = data.badges
-    .map(({ badge, progress }) => {
-      return `${badge.name}: ${tierLabel(progress)}, ${progressDetail(badge, progress)}.`;
-    })
-    .join(' ');
+  const onceTop = HEADER_HEIGHT + data.badges.length * ROW_HEIGHT;
+  const height = onceTop + (data.onceBadges.length > 0 ? ONCE_HEIGHT : 0) + 8;
+  const description = [
+    ...data.badges.map(({ badge, progress, estimate }) => {
+      return `${badge.name}: ${tierLabel(progress)}, ${progressDetail(badge, progress, estimate)}.`;
+    }),
+    ...data.onceBadges.map(({ badge, likelyEarned }) => {
+      return `${badge.name}: ${onceLabel(likelyEarned)}.`;
+    }),
+  ].join(' ');
   return svg({
     height,
     title: `GitHub achievement progress for ${data.login}`,
@@ -47,6 +73,7 @@ export function renderCard(data: CardData, theme: Theme = THEMES.light): string 
       ...data.badges.map((row, index) => {
         return renderRow(row, HEADER_HEIGHT + index * ROW_HEIGHT, theme);
       }),
+      ...renderOnceBadges(data.onceBadges, onceTop, theme),
     ],
   });
 }
@@ -70,7 +97,11 @@ export function renderErrorCard(message: string, theme: Theme = THEMES.light): s
   });
 }
 
-function renderRow({ badge, progress }: BadgeProgress, top: number, theme: Theme): string {
+function renderRow(
+  { badge, progress, estimate }: BadgeProgress,
+  top: number,
+  theme: Theme,
+): string {
   const iconX = PADDING + ICON_SIZE / 2;
   const iconY = top + 18;
   const barY = top + 24;
@@ -78,8 +109,7 @@ function renderRow({ badge, progress }: BadgeProgress, top: number, theme: Theme
   const barColor = progress.next === null ? theme.barDone : theme.bar;
   const tierClass = progress.tier === null ? 'tier pending' : 'tier';
   const lines = [
-    `<circle cx="${iconX}" cy="${iconY}" r="${ICON_SIZE / 2}" fill="${theme.iconBackground}" stroke="${theme.border}"/>`,
-    `<g transform="translate(${iconX - 8} ${iconY - 8})" fill="none" stroke="${theme.icon}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${BADGE_ICONS[badge.id]}</g>`,
+    renderIcon(badge.id, iconX, iconY, theme.icon, theme),
     `<text class="name" x="${TEXT_X}" y="${top + 16}">${escapeXml(badge.name)}</text>`,
     `<text class="${tierClass}" x="${WIDTH - PADDING}" y="${top + 16}" text-anchor="end">${escapeXml(tierLabel(progress))}</text>`,
     `<rect x="${TEXT_X}" y="${barY}" width="${BAR_WIDTH}" height="${BAR_HEIGHT}" rx="${BAR_HEIGHT / 2}" fill="${theme.track}"/>`,
@@ -90,9 +120,44 @@ function renderRow({ badge, progress }: BadgeProgress, top: number, theme: Theme
     );
   }
   lines.push(
-    `<text class="detail" x="${TEXT_X}" y="${top + 50}">${escapeXml(progressDetail(badge, progress))}</text>`,
+    `<text class="detail" x="${TEXT_X}" y="${top + 50}">${escapeXml(progressDetail(badge, progress, estimate))}</text>`,
   );
   return lines.join('\n');
+}
+
+/**
+ * The one-time badges side by side, below a line. Each has its icon, its name and whether it was
+ * likely earned. The icon of a likely earned badge takes the color of a finished bar.
+ */
+function renderOnceBadges(
+  statuses: readonly OnceBadgeStatus[],
+  top: number,
+  theme: Theme,
+): string[] {
+  if (statuses.length === 0) {
+    return [];
+  }
+  const line = `<line x1="${PADDING}" y1="${top + 0.5}" x2="${WIDTH - PADDING}" y2="${top + 0.5}" stroke="${theme.border}"/>`;
+  const columns = statuses.map(({ badge, likelyEarned }, index) => {
+    const left = PADDING + index * ONCE_COLUMN_WIDTH;
+    const textX = left + ICON_SIZE + 12;
+    const iconColor = likelyEarned ? theme.barDone : theme.icon;
+    const statusClass = likelyEarned ? 'tier' : 'tier pending';
+    return [
+      renderIcon(badge.id, left + ICON_SIZE / 2, top + 34, iconColor, theme),
+      `<text class="name" x="${textX}" y="${top + 30}">${escapeXml(badge.name)}</text>`,
+      `<text class="${statusClass}" x="${textX}" y="${top + 46}">${onceLabel(likelyEarned)}</text>`,
+    ].join('\n');
+  });
+  return [line, ...columns];
+}
+
+/** A badge's icon in a circle centered on (x, y), with its lines in the given color. */
+function renderIcon(id: IconId, x: number, y: number, color: string, theme: Theme): string {
+  return [
+    `<circle cx="${x}" cy="${y}" r="${ICON_SIZE / 2}" fill="${theme.iconBackground}" stroke="${theme.border}"/>`,
+    `<g transform="translate(${x - 8} ${y - 8})" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${BADGE_ICONS[id]}</g>`,
+  ].join('\n');
 }
 
 interface SvgParts {

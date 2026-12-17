@@ -1,6 +1,6 @@
 {
   "name": "github-achievements-card",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "An SVG card that shows your progress toward the next GitHub achievement, and a finder for open issues nobody has claimed yet.",
   "license": "MIT",

@@ -26,6 +26,7 @@ describe.each(Object.entries(THEMES))('the %s theme', (_, theme) => {
     expect(contrast(theme.bar, theme.track)).toBeGreaterThanOrEqual(3);
     expect(contrast(theme.barDone, theme.track)).toBeGreaterThanOrEqual(3);
     expect(contrast(theme.icon, theme.iconBackground)).toBeGreaterThanOrEqual(3);
+    expect(contrast(theme.barDone, theme.iconBackground)).toBeGreaterThanOrEqual(3);
   });
 });
 

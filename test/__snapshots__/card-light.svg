@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="268" viewBox="0 0 480 268" role="img" aria-labelledby="card-title card-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="392" viewBox="0 0 480 392" role="img" aria-labelledby="card-title card-desc">
 <title id="card-title">GitHub achievement progress for octocat</title>
-<desc id="card-desc">Pull Shark: Bronze, 58 merged pull requests, 70 more for Silver. Starstruck: Not earned yet, 1 star, 15 more to earn it. Galaxy Brain: Gold, 40 accepted answers, the highest tier.</desc>
+<desc id="card-desc">Pull Shark: Bronze, 58 merged pull requests, 70 more for Silver. Starstruck: Not earned yet, 1 star, 15 more to earn it. Galaxy Brain: Gold, 40 accepted answers, the highest tier. Pair Extraordinaire: Earned, ~3 co-authored merged pull requests, 7 more for Bronze. Quickdraw: Likely earned. YOLO: Not found. Public Sponsor: Not found.</desc>
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
 .title { font-size: 18px; font-weight: 600; }
@@ -10,7 +10,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 .pending { font-weight: 400; fill: #59636e; }
 .detail { font-size: 12px; fill: #59636e; }
 </style>
-<rect x="0.5" y="0.5" width="479" height="267" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="0.5" y="0.5" width="479" height="391" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
 <text class="title" x="24" y="36">octocat</text>
 <text class="subtitle" x="24" y="56">GitHub achievement progress</text>
 <circle cx="38" cy="86" r="14" fill="#f6f8fa" stroke="#d1d9e0"/>
@@ -34,4 +34,24 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="64" y="220" width="392" height="8" rx="4" fill="#e6eaef"/>
 <rect x="64" y="220" width="392" height="8" rx="4" fill="#9a6700"/>
 <text class="detail" x="64" y="246">40 accepted answers, the highest tier</text>
+<circle cx="38" cy="278" r="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<g transform="translate(30 270)" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.25" r="2"/><circle cx="11" cy="5.25" r="2"/><path d="M1.75 13.25c0-2.25 1.65-3.75 3.75-3.75s3.75 1.5 3.75 3.75M9.75 9.6c.4-.07.82-.1 1.25-.1 2.1 0 3.75 1.5 3.75 3.75"/></g>
+<text class="name" x="64" y="276">Pair Extraordinaire</text>
+<text class="tier" x="456" y="276" text-anchor="end">Earned</text>
+<rect x="64" y="284" width="392" height="8" rx="4" fill="#e6eaef"/>
+<rect x="64" y="284" width="117.6" height="8" rx="4" fill="#0969da"/>
+<text class="detail" x="64" y="310">~3 co-authored merged pull requests, 7 more for Bronze</text>
+<line x1="24" y1="324.5" x2="456" y2="324.5" stroke="#d1d9e0"/>
+<circle cx="38" cy="358" r="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<g transform="translate(30 350)" fill="none" stroke="#9a6700" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9.25" r="5.25"/><path d="M6.5 1.75h3M8 1.75V4M8 9.25V6.5M11.75 5.5l1-1"/></g>
+<text class="name" x="64" y="354">Quickdraw</text>
+<text class="tier" x="64" y="370">Likely earned</text>
+<circle cx="182" cy="358" r="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<g transform="translate(174 350)" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.75L3.75 9h4l-1 5.25L12.25 7h-4z"/></g>
+<text class="name" x="208" y="354">YOLO</text>
+<text class="tier pending" x="208" y="370">Not found</text>
+<circle cx="326" cy="358" r="14" fill="#f6f8fa" stroke="#d1d9e0"/>
+<g transform="translate(318 350)" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5S2 10 2 5.9a3.15 3.15 0 0 1 6-1.5 3.15 3.15 0 0 1 6 1.5C14 10 8 13.5 8 13.5z"/></g>
+<text class="name" x="352" y="354">Public Sponsor</text>
+<text class="tier pending" x="352" y="370">Not found</text>
 </svg>

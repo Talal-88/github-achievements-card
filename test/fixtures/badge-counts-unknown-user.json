@@ -2,16 +2,26 @@
   "recordedAt": "2026-12-16",
   "variables": {
     "login": "no-such-user-for-fixtures",
-    "mergedPullRequests": "is:pr is:merged is:public author:no-such-user-for-fixtures"
+    "mergedPullRequests": "is:pr is:merged is:public author:no-such-user-for-fixtures sort:created-desc",
+    "closedIssues": "is:issue is:closed is:public author:no-such-user-for-fixtures sort:created-desc",
+    "closedPullRequests": "is:pr is:closed is:unmerged is:public author:no-such-user-for-fixtures sort:created-desc",
+    "mergedWithoutReview": "is:pr is:merged review:none is:public author:no-such-user-for-fixtures sort:created-desc"
   },
   "status": 200,
   "body": {
-    "data": { "user": null, "mergedPullRequests": { "issueCount": 0 }, "rateLimit": { "cost": 1 } },
+    "data": {
+      "user": null,
+      "mergedPullRequests": { "issueCount": 0, "nodes": [] },
+      "closedIssues": { "nodes": [] },
+      "closedPullRequests": { "nodes": [] },
+      "mergedWithoutReview": { "nodes": [] },
+      "rateLimit": { "cost": 1 }
+    },
     "errors": [
       {
         "type": "NOT_FOUND",
         "path": ["user"],
-        "locations": [{ "line": 3, "column": 5 }],
+        "locations": [{ "line": 9, "column": 5 }],
         "message": "Could not resolve to a User with the login of 'no-such-user-for-fixtures'."
       }
     ]
