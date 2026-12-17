@@ -10,11 +10,116 @@
       "search0": {
         "nodes": [
           {
+            "number": 198,
+            "title": "feat(integration): Discord Community Bot for Real-Time Campaign Launch Announcements",
+            "url": "https://github.com/StormSale/StormSale/issues/198",
+            "updatedAt": "2026-12-17T03:33:42Z",
+            "repository": {
+              "nameWithOwner": "StormSale/StormSale",
+              "isArchived": false,
+              "pushedAt": "2026-12-13T13:20:24Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "good first issue" },
+                { "name": "infra" },
+                { "name": "complexity: low" },
+                { "name": "complexity" },
+                { "name": "Stellar Wave" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T23:56:16Z",
+                  "body": "@esegbueadam-sys has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:8e961c5e-33c4-45c6-905c-79fc0cefe85b -->\n<!-- wave:app-text-start -->\n> Hi, maintainer. I would like to work on this issue.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/f9300c31-270d-482c-bf85-5880701218df) or assign @esegbueadam-sys to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T23:56:20Z",
+                  "body": "@kamaldeenomolere-maker has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:95e554cc-64f9-477a-80e5-41c3216f5657 -->\n<!-- wave:app-text-start -->\n> Hello, I read through this issue carefully and understand what the end result should look like. I'm confident I can put together a solution that checks all the requirement boxes — happy to take this on if assigned.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/f9300c31-270d-482c-bf85-5880701218df) or assign @kamaldeenomolere-maker to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T23:57:17Z",
+                  "body": "@Godfrey-Delight has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:0179ba8f-5876-40f5-bf21-02e406d3fbaf -->\n<!-- wave:app-text-start -->\n> I'd like to take this on. I'll first trace where campaigns get created on StormSale, then hook in a Discord webhook handler that fires right after a successful creation and only for campaigns at or above the minimum budget, such as 5,000 XLM. The embed will show the merchant logo, verified badge, campaign title, commission rate, escrow budget and a direct affiliate link, and it'll be sent without blocking campaign creation so a slow or failed Discord request can't break it. I'll make the webhook URL configurable in platform settings while keeping it server-side, add tests for the threshold, embed content and failure cases, check that the post lands within 10 seconds, and open the PR against dev.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/f9300c31-270d-482c-bf85-5880701218df) or assign @Godfrey-Delight to this issue."
+                },
+                {
+                  "createdAt": "2026-12-17T03:33:42Z",
+                  "body": "@k-deejah has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:b5a9358b-2cc0-4f20-98ae-1ed328e587d7 -->\n<!-- wave:app-text-start -->\n> hi maintainer, i am a Full-Stack and web3 Developer, with 4+ years of experience. I have carefully read and understand the description of this issue, and i  would like to take on this issue\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/f9300c31-270d-482c-bf85-5880701218df) or assign @k-deejah to this issue."
+                }
+              ]
+            }
+          },
+          {
+            "number": 534,
+            "title": "Add the shared package to Dependabot",
+            "url": "https://github.com/prism-explorer/prism/issues/534",
+            "updatedAt": "2026-12-17T03:33:40Z",
+            "repository": {
+              "nameWithOwner": "prism-explorer/prism",
+              "isArchived": false,
+              "pushedAt": "2026-12-08T23:17:06Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "good first issue" },
+                { "name": "area:ci" },
+                { "name": "Stellar Wave" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:33:40Z",
+                  "body": "@2007Zoomzy has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:83c27dcf-ec4b-4a60-877c-6e21212f7562 -->\n<!-- wave:app-text-start -->\n> Please assign this to me \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/28463118-6c83-4617-ae20-721ea2839616) or assign @2007Zoomzy to this issue."
+                }
+              ]
+            }
+          },
+          {
+            "number": 526,
+            "title": "Validate the URL settings when the config loads",
+            "url": "https://github.com/prism-explorer/prism/issues/526",
+            "updatedAt": "2026-12-17T03:32:05Z",
+            "repository": {
+              "nameWithOwner": "prism-explorer/prism",
+              "isArchived": false,
+              "pushedAt": "2026-12-08T23:17:06Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "bug" },
+                { "name": "good first issue" },
+                { "name": "area:frontend" },
+                { "name": "Stellar Wave" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:32:05Z",
+                  "body": "@2007Zoomzy has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:01220548-c336-4762-9f7f-d4ee06465bf3 -->\n<!-- wave:app-text-start -->\n> Please assign this to me \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/374e14d3-8b99-419a-80de-668d89529356) or assign @2007Zoomzy to this issue."
+                }
+              ]
+            }
+          },
+          {
             "number": 165,
             "title": "[Feature] Smart Dependency and Package Manager",
             "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/165",
             "updatedAt": "2026-12-17T03:30:45Z",
-            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "repository": {
+              "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:46:35Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -26,14 +131,21 @@
                 { "name": "priority: high" },
                 { "name": "difficulty: intermediate" }
               ]
-            }
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
           },
           {
             "number": 340,
             "title": "Troubleshooting guide",
             "url": "https://github.com/Yormee-103/PayLoop/issues/340",
             "updatedAt": "2026-12-17T03:29:59Z",
-            "repository": { "nameWithOwner": "Yormee-103/PayLoop" },
+            "repository": {
+              "nameWithOwner": "Yormee-103/PayLoop",
+              "isArchived": false,
+              "pushedAt": "2026-12-16T23:59:37Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "documentation" },
@@ -42,6 +154,16 @@
                 { "name": "difficulty: intermediate" },
                 { "name": "Stellar Wave" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:29:59Z",
+                  "body": "@olaams-tech has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:f982deaa-1f9f-4074-93de-627cf57b1a11 -->\n<!-- wave:app-text-start -->\n> Hi i would like to work on this issue please assign to me\n> I can do it perfectly\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/563f0cec-7a7d-416e-ba16-5a3f9853ec3e) or assign @olaams-tech to this issue."
+                }
+              ]
             }
           },
           {
@@ -49,7 +171,11 @@
             "title": "Stop Dependabot reporting the dependency-scanner test fixture as vulnerable",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/565",
             "updatedAt": "2026-12-17T03:29:58Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
@@ -58,6 +184,16 @@
                 { "name": "Stellar Wave" },
                 { "name": "complexity: trivial" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:29:58Z",
+                  "body": "@Aditya-linux has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:c69a4b0f-df89-4fe3-a202-a26a787cd480 -->\n<!-- wave:app-text-start -->\n> I will work on the following issue: stop Dependabot reporting the dependency-scanner test fixture as vulnerable. The deliverable is a fixture Dependabot no longer treats as a manifest, with the scanner tests unchanged in meaning. My approach is to rename the fixture under infra/ci/fixtures/dependency-scan/ (for example to package.fixture.json), update every reference in tests/ci/dependency-scan.spec.ts and infra/ci/, and confirm the scanner still reads the file directly. I will run pnpm lint, typecheck, test and format:check, keeping the change scoped to issue #565.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/76d3dc00-4265-4100-a3e1-ce02fd52d9da) or assign @Aditya-linux to this issue."
+                }
+              ]
             }
           },
           {
@@ -65,7 +201,11 @@
             "title": "Count trusted proxy hops instead of trusting the first X-Forwarded-For entry (follow-up to #27)",
             "url": "https://github.com/prism-explorer/prism/issues/527",
             "updatedAt": "2026-12-17T03:29:46Z",
-            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "repository": {
+              "nameWithOwner": "prism-explorer/prism",
+              "isArchived": false,
+              "pushedAt": "2026-12-08T23:17:06Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -74,6 +214,16 @@
                 { "name": "area:security" },
                 { "name": "Stellar Wave" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:29:46Z",
+                  "body": "@Aditya-linux has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:7753a13d-5e54-4cee-8ebf-2b5575f80b36 -->\n<!-- wave:app-text-start -->\n> I will work on the following issue: count trusted proxy hops instead of trusting the first X-Forwarded-For entry. The deliverable is spoof-resistant rate-limit keys in frontend/src/lib/rate-limit.ts. My approach is to make TRUST_PROXY a hop count \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9dbb566e-cfc9-4ef7-af82-acf8fc3d7798) or assign @Aditya-linux to this issue."
+                }
+              ]
             }
           },
           {
@@ -81,13 +231,27 @@
             "title": "Stop Dependabot bundling major updates with minor ones, and ignore non-LTS Node images",
             "url": "https://github.com/prism-explorer/prism/issues/535",
             "updatedAt": "2026-12-17T03:29:40Z",
-            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "repository": {
+              "nameWithOwner": "prism-explorer/prism",
+              "isArchived": false,
+              "pushedAt": "2026-12-08T23:17:06Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
                 { "name": "good first issue" },
                 { "name": "area:ci" },
                 { "name": "Stellar Wave" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:29:40Z",
+                  "body": "@Aditya-linux has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:71805850-3bb9-45bf-93f9-c44bcc223e82 -->\n<!-- wave:app-text-start -->\n> I will work on the following issue: stop Dependabot bundling major updates with minor ones and ignore non-LTS Node images. The deliverable is a cleaner .github/dependabot.yml. My approach is to add update-types [minor, patch] to each dependency group so majors arrive as separate PRs, add an ignore rule for node versions above the supported LTS line in both Docker entries, and validate the YAML. I will check the config with the Dependabot schema and note expected PR behaviour in the PR description, keeping the change scoped to issue #535.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/b3e2501a-92c0-4faf-a0f9-f238388ed296) or assign @Aditya-linux to this issue."
+                }
               ]
             }
           },
@@ -96,13 +260,27 @@
             "title": "Add a skip-to-content link",
             "url": "https://github.com/prism-explorer/prism/issues/533",
             "updatedAt": "2026-12-17T03:29:34Z",
-            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "repository": {
+              "nameWithOwner": "prism-explorer/prism",
+              "isArchived": false,
+              "pushedAt": "2026-12-08T23:17:06Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
                 { "name": "good first issue" },
                 { "name": "area:frontend" },
                 { "name": "Stellar Wave" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:29:34Z",
+                  "body": "@Aditya-linux has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:031ecbdb-0201-4b59-acc6-df2e011a05ac -->\n<!-- wave:app-text-start -->\n> I will work on the following issue: add a skip-to-content link. The deliverable is a keyboard-accessible link that jumps past the navbar to the main content. My approach is to add a visually hidden anchor as the first focusable element in frontend/src/components/Navbar.tsx (or the (app) layout), show it on focus, and set id=\"main\" and tabIndex=-1 on the main element in frontend/src/app/(app)/layout.tsx. I will add a test that Tab reveals the link and activating it focuses main, then run lint and tests, keeping the change scoped to issue #533.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/8aa2a10a-ae7c-44ab-ae8f-9edcb91b3388) or assign @Aditya-linux to this issue."
+                }
               ]
             }
           },
@@ -111,7 +289,11 @@
             "title": "[Intermediate] CI — Report missing WOCS scoring labels before maintainer review",
             "url": "https://github.com/ali0786mehdi/OpenFlow/issues/214",
             "updatedAt": "2026-12-17T03:26:45Z",
-            "repository": { "nameWithOwner": "ali0786mehdi/OpenFlow" },
+            "repository": {
+              "nameWithOwner": "ali0786mehdi/OpenFlow",
+              "isArchived": false,
+              "pushedAt": "2026-12-16T18:12:41Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -120,6 +302,20 @@
                 { "name": "wocs" },
                 { "name": "level 2" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T19:44:18Z",
+                  "body": "Hi @ali0786mehdi,\n\nI'd like to work on this issue. Could you please assign it to me?\n\nMy approach would be to extend the existing read-only contributor-review tooling with a separate scoring-readiness evaluator.\n\nI'll reuse the existing PR issue-reference parsing and issue lookup logic, then add a deterministic function to classify WOCS candidates and validate that they have `wocs` plus exactly one lowercase level label. Missing, conflicting, or mismatched labels will be reported as advisory findings in the Actions job summary.\n\nFor the workflow, I'll add `labeled` and `unlabeled` triggers and keep the scoring report lightweight, avoiding unnecessary build and browser-test reruns while preserving the existing required checks.\n\nI'll add fixture-based Python tests covering valid, missing, conflicting, and non-applicable cases, including maintainer and bot PRs.\n\nThe implementation will remain read-only, with no label mutations, privileged fork-code execution, automated merging, or webhook changes. I'll also document that final scoring labels require human maintainer review.\n\nI'll confirm the workflow structure against the existing tests and CI conventions before implementation.\n\nThanks!"
+                },
+                {
+                  "createdAt": "2026-12-17T03:26:45Z",
+                  "body": "hey, can I pick this up? plan: add a read-only WOCS scoring readiness section to scripts/review_pr.py (candidate vs maintainer/bot/non-WOCS, missing or conflicting level labels, mismatch vs the linked issue as advisory only), refresh it on labeled/unlabeled without rerunning the full suite, and add deterministic tests for the missing/valid/conflicting/non-applicable cases. no auto-merge, no points inference. lmk if that scope sounds right"
+                }
+              ]
             }
           },
           {
@@ -127,7 +323,11 @@
             "title": "Docs site navigation, search, and versioning",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/535",
             "updatedAt": "2026-12-17T03:26:44Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
@@ -136,6 +336,20 @@
                 { "name": "phase-22" },
                 { "name": "complexity: trivial" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-19T13:05:41Z",
+                  "body": "@Certifieddonnie has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:99b853e7-216a-4bc4-b1b3-7d383b788669 -->\n<!-- wave:app-text-start -->\n> I am an open-source developer with 2+yrs working on issues like this, this makes you very suitable for this issue.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/b7be0c6e-4135-4437-90c8-bc32ef7c25e2) or assign @Certifieddonnie to this issue."
+                },
+                {
+                  "createdAt": "2026-11-19T13:33:38Z",
+                  "body": "Congratulations, @Certifieddonnie! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on November 25, 2026**.\n\n**🧑‍💻 @Certifieddonnie**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/b7be0c6e-4135-4437-90c8-bc32ef7c25e2).\n\n🌊 Happy Wave 🌊"
+                }
+              ]
             }
           },
           {
@@ -143,7 +357,11 @@
             "title": "[Feature] Integrated Website Quality Auditor for SEO, Accessibility, and Performance",
             "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/164",
             "updatedAt": "2026-12-17T03:26:24Z",
-            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "repository": {
+              "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:46:35Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -156,14 +374,21 @@
                 { "name": "priority: high" },
                 { "name": "difficulty: advanced" }
               ]
-            }
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
           },
           {
             "number": 549,
             "title": "[Assets & Trustlines] Liquidity Pool Share Drift Auditor",
             "url": "https://github.com/RevenantLabs/RevyHub/issues/549",
             "updatedAt": "2026-12-17T03:25:37Z",
-            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "repository": {
+              "nameWithOwner": "RevenantLabs/RevyHub",
+              "isArchived": false,
+              "pushedAt": "2026-11-24T20:58:41Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -172,6 +397,40 @@
                 { "name": "area:stellar" },
                 { "name": "Stellar Wave" },
                 { "name": "wave:11" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-23T10:49:34Z",
+                  "body": "@Ijatuyi has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:3ff1a143-89b8-4f11-a9f0-8e183592ea04 -->\n<!-- wave:app-text-start -->\n> I can work on this issue, pls assign me.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @Ijatuyi to this issue."
+                },
+                {
+                  "createdAt": "2026-11-24T15:05:08Z",
+                  "body": "@elfelf2 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:d1ab3eb3-6fa7-4c49-92bc-a95a5501b183 -->\n<!-- wave:app-text-start -->\n> Please can you assign me this issue\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @elfelf2 to this issue."
+                },
+                {
+                  "createdAt": "2026-11-25T00:30:50Z",
+                  "body": "@Menjay7 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:f366a0cf-67a6-4b0d-9ea5-4db85dcac04b -->\n<!-- wave:app-text-start -->\n> Hello, I'm a Full Stack Developer interested in contributing to this project. I have reviewed the issue and would like to work on it. Kindly assign it to me, and I'll submit a PR as soon as possible.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @Menjay7 to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:04:41Z",
+                  "body": "@Marvelg256 has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:ae053cb6-2b40-4ada-aa21-ec38ce11acd3 -->\n<!-- wave:app-text-start -->\n> Hi Maintainer! I'd like to work on this issue. I'm confident I can complete this task and submit a PR within 24 hours.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @Marvelg256 to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:13:11Z",
+                  "body": "@lawrencias-design has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:470eda00-5a91-4582-9832-ae4930e7886f -->\n<!-- wave:app-text-start -->\n> Hi, I'd love to work on this issue. I can handle this issue. \n> Thank you.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @lawrencias-design to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:14:38Z",
+                  "body": "@nadir-belarbi has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:ad0c2907-9c88-4175-a92a-c904c47ff816 -->\n<!-- wave:app-text-start -->\n> Following `features/transaction-envelope-diff` and `docs/FEATURE_CONTRACT.md`, I will scaffold and implement the complete offline slice under `features/pool-share-drift-auditor/` (`networks: []`, `offline: true`, zero shared-file edits) to compare two Stellar liquidity-pool and LP-trustline snapshots. In `lib/pool-snapshot-pair.ts` and `lib/share-drift.ts`, I will enforce matching canonical pool IDs, network identity, and normalized reserve-asset pairs while using exact `BigInt` rational arithmetic to decompose entitlement deltas into share-count deposits/withdrawals versus reserve-per-share drift, flagging zero/missing share supply as unavailable evidence. I already have `RevyHub` passing `tsc --noEmit`, `npm run lint`, `npm run verify:features`, and `npm run build` locally, and will verify all 30 slice files with `npx vitest run features/pool-share-drift-auditor` (including `axe-core` WCAG A/AA checks, removed trustlines, and large-amount boundaries).\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @nadir-belarbi to this issue."
+                },
+                {
+                  "createdAt": "2026-12-17T03:25:37Z",
+                  "body": "@sandcrocus1997 has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:1c55ae62-4a45-4d21-87e9-36c135aa7a16 -->\n<!-- wave:app-text-start -->\n> I have already analyzed the codebase and prepared a locally verified, zero-conflict implementation with full unit tests ready to submit as a clean PR immediately upon assignment.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/c77f878b-c38c-4ab4-af92-1dc2e5b34bf9) or assign @sandcrocus1997 to this issue."
+                }
               ]
             }
           },
@@ -180,7 +439,11 @@
             "title": "[Payments] Order Book Depth Impact Analyzer",
             "url": "https://github.com/RevenantLabs/RevyHub/issues/550",
             "updatedAt": "2026-12-17T03:25:20Z",
-            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "repository": {
+              "nameWithOwner": "RevenantLabs/RevyHub",
+              "isArchived": false,
+              "pushedAt": "2026-11-24T20:58:41Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -189,6 +452,40 @@
                 { "name": "area:stellar" },
                 { "name": "Stellar Wave" },
                 { "name": "wave:11" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-23T10:49:54Z",
+                  "body": "@Olumide-01 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:382e1c25-8e08-40bf-9916-80857b0c70c4 -->\n<!-- wave:app-text-start -->\n> Hello Maintainer, I have reviewed this issue and I can deliver an excellent job . Please assign to me.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @Olumide-01 to this issue."
+                },
+                {
+                  "createdAt": "2026-11-23T10:54:30Z",
+                  "body": "@Nuruddeen61 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:b5fd2d40-3805-4511-9ee6-a93c2c1ef821 -->\n<!-- wave:app-text-start -->\n> Hi mantainer I love to work on this issue please assign me🙏🙏🙏\n> \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @Nuruddeen61 to this issue."
+                },
+                {
+                  "createdAt": "2026-11-24T15:05:14Z",
+                  "body": "@elfelf2 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:79c64e58-e128-4200-afa8-e9636c886d52 -->\n<!-- wave:app-text-start -->\n> Please can you assign me this issue\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @elfelf2 to this issue."
+                },
+                {
+                  "createdAt": "2026-11-25T00:30:27Z",
+                  "body": "@Menjay7 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:309a4a93-1a53-4570-8898-4cfa9da9e74b -->\n<!-- wave:app-text-start -->\n> Hello, I'm a Full Stack Developer interested in contributing to this project. I have reviewed the issue and would like to work on it. Kindly assign it to me, and I'll submit a PR as soon as possible.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @Menjay7 to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:15:15Z",
+                  "body": "@nadir-belarbi has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:95033e54-88ce-438d-8d9b-7f105922965b -->\n<!-- wave:app-text-start -->\n> I will implement the isolated `features/orderbook-depth-impact-analyzer/` tool slice following `features/transaction-envelope-diff` and `docs/FEATURE_CONTRACT.md` without modifying any shared registry, config, or lockfile. In `lib/depth-levels.ts` and `lib/depth-walk.ts`, I will validate explicit base/quote asset identities, network context, and the 200-level Horizon snapshot cap, then walk buy/sell depth using exact `BigInt` rational `price_r` (`n`/`d`) arithmetic to compute covered quantity, unfilled remainder, average execution ratio, and worst marginal price while rejecting zero or malformed denominators. `RevyHub` already passes `tsc --noEmit`, `lint`, `verify:features`, and `next build` locally on my machine, and I will verify with deterministic MSW fixtures and Vitest tests (`depth-levels.test.ts`, `depth-walk.test.ts`, `a11y.test.tsx`) covering thin/empty books, repeated price levels, cancellation, and Horizon errors.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @nadir-belarbi to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T23:12:26Z",
+                  "body": "@webinstudio-plugins has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:3155e94b-abb1-42dd-b519-c98f76192f2f -->\n<!-- wave:app-text-start -->\n> I will implement the complete 30-file vertical slice strictly inside `features/orderbook-depth-impact-analyzer/` (zero shared-file edits, bounded `<= 200` levels/side, network-tagged state with `AbortController` cancellation, deterministic MSW handlers): `lib/depth-levels.ts` validating `StrKey` asset pairs and exact `price_r` rationals (rejecting zero/negative denominators and preserving repeated prices), `lib/depth-walk.ts` computing exact `BigInt` buy/sell fills, unfilled remainder, and average/worst marginal prices without inventing liquidity, plus accessible UI (`DepthFillRows`, `UnfilledRemainder`) verified with `verify:features` (`30/30` files), `vitest` (`8/8` suites, `29/29` tests incl. WCAG A/AA axe), `eslint`, `tsc`, and `next build`.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @webinstudio-plugins to this issue."
+                },
+                {
+                  "createdAt": "2026-12-17T03:25:20Z",
+                  "body": "@sandcrocus1997 has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:f49348fb-e6aa-4097-9511-903048914e23 -->\n<!-- wave:app-text-start -->\n> I have already analyzed the codebase and prepared a locally verified, zero-conflict implementation with full unit tests ready to submit as a clean PR immediately upon assignment.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/9f554369-f600-472d-bd26-2dc3e5287374) or assign @sandcrocus1997 to this issue."
+                }
               ]
             }
           },
@@ -197,7 +494,11 @@
             "title": "[Stellar Standards (SEPs)] SEP-24 Lifecycle Log Auditor",
             "url": "https://github.com/RevenantLabs/RevyHub/issues/557",
             "updatedAt": "2026-12-17T03:25:05Z",
-            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "repository": {
+              "nameWithOwner": "RevenantLabs/RevyHub",
+              "isArchived": false,
+              "pushedAt": "2026-11-24T20:58:41Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -207,6 +508,44 @@
                 { "name": "Stellar Wave" },
                 { "name": "wave:11" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-23T10:48:23Z",
+                  "body": "@Stephan-Thomas has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:b743edd6-db37-4cd0-8ee0-5b114df37bfc -->\n<!-- wave:app-text-start -->\n> hi, i would like to work on this.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @Stephan-Thomas to this issue."
+                },
+                {
+                  "createdAt": "2026-11-23T10:49:05Z",
+                  "body": "@TechBroAfrica has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:cf480012-0344-4d6c-ab98-581fea6d2c5f -->\n<!-- wave:app-text-start -->\n> Hi Maintainer, i can work on this issue, kindly assign to me, Thanks\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @TechBroAfrica to this issue."
+                },
+                {
+                  "createdAt": "2026-11-23T15:52:28Z",
+                  "body": "@EmmanuelAjogu has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:729b469d-8d1c-40ec-8ade-1bed8bd73084 -->\n<!-- wave:app-text-start -->\n> Hi maintainer, I’d like to work on this issue. I’ll build the auditor entirely within features/sep24-lifecycle-log-auditor/, using uploaded SEP-24 transaction observations and retrieval timestamps without authentication or remote requests. I’ll implement chronological ordering with stable handling of timestamp ties, normalize transaction identity, and distinguish repeated statuses from contradictory terminal outcomes and identity conflicts. I’ll also preserve unknown statuses as unsupported evidence, handle incomplete histories and missing timestamps, and provide an accessible timeline with clear evidence-coverage warnings. I’ll add protocol-based fixtures and focused tests for normal progressions, refunds, expired/error paths, malformed input and conflicting observations, then run the required lint, test, build and feature-verification commands.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @EmmanuelAjogu to this issue."
+                },
+                {
+                  "createdAt": "2026-11-24T02:29:06Z",
+                  "body": "@Olalolo22 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:dbc7e9a8-e5bf-43e2-8326-57f85783bc29 -->\n<!-- wave:app-text-start -->\n> Hi maintainer, I'd like to take on #557 (SEP-24 Lifecycle Log Auditor).\n> \n> I've reviewed docs/FEATURE_CONTRACT.md and features/transaction-envelope-diff and will deliver the full 30-file slice strictly inside features/sep24-lifecycle-log-auditor/ without touching shared registries, routes, or lockfiles.\n> \n> Plan:\n> - Offline & safety: Configure manifest.ts with networks: [] and offline: true plus empty msw/handlers.ts. Enforce size limits in schema.ts, reject S-prefix secret seeds pre-decode (clearing input via a redaction counter as in useTransactionEnvelopeDiff), render uploaded text inertly, and preserve Stellar addresses/amounts with @stellar/stellar-sdk StrKey and string/BigInt formatting.\n> - Normalization (lib/status-observations.ts): Require one transaction ID, anchor identity, and deposit/withdrawal kind across observations; sort by retrieval time with stable input-order tie-breaking; surface missing timestamps as incomplete evidence; and retain unknown statuses as unsupported observations rather than dropping or accepting them.\n> - Transition audit (lib/transition-audit.ts): Return non-throwing Result<T, Code> outcomes (invalid_input, malformed_data, unsupported_variant, too_large). Separate repeated polling snapshots from valid progressions (pending_* -> completed, refunds, expired/error paths, mid-lifecycle starts) versus contradictory terminal outcomes and identity conflicts.\n> - UI & verification: Build the form, TransferStatusTimeline, LifecycleConflictRows, and idle/loading/success/error/incomplete-evidence states with copy.ts and @/core/ui. Include SDK-derived normal/boundary fixtures, unit/hook/panel/axe WCAG A/AA and Playwright E2E tests, desktop/mobile screenshots, and passing lint, test, build, and verify:features -- sep24-lifecycle-log-auditor.\n> \n> I can start immediately and submit a review-ready PR within 24-48 hours of assignment.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @Olalolo22 to this issue."
+                },
+                {
+                  "createdAt": "2026-11-25T00:29:03Z",
+                  "body": "@Menjay7 has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:1cb5ffe6-ed20-463a-b691-ff5ebb297b35 -->\n<!-- wave:app-text-start -->\n> Hello, I'm a Full Stack Developer interested in contributing to this project. I have reviewed the issue and would like to work on it. Kindly assign it to me, and I'll submit a PR as soon as possible.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @Menjay7 to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:03:48Z",
+                  "body": "@blalab-studio has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:307e3041-55ae-4288-b3aa-9fa075a88428 -->\n<!-- wave:app-text-start -->\n> Hi maintainers! I'd like to claim #557 for Wave 12 to implement the offline **SEP-24 Lifecycle Log Auditor** vertical slice strictly inside `features/sep24-lifecycle-log-auditor/`.\n> \n> Plan:\n> 1. Build the complete 30-file vertical slice inside `features/sep24-lifecycle-log-auditor/` (zero edits to shared files, routing, registries, or `package.json`), configured as `networks: []`, `offline: true`, with empty `msw/handlers.ts`.\n> 2. Implement `schema.ts` and `lib/status-observations.ts` to validate payload bounds (`256 KiB` / `500` observations), reject Stellar secret seeds (`S...`) before parsing, enforce single transaction ID / anchor / transfer direction identity, parse exact `BigInt` decimal amounts and refund totals, and stably order observations by `retrieved_at` while preserving input order on ties and flagging missing timestamps.\n> 3. Implement `lib/transition-audit.ts` and `lib/sep24LifecycleLogAuditor.ts` to classify pending-to-completed, refund, expired/error, and midway-start logs, separate repeated polls from conflicting terminal outcomes / post-terminal regressions / identity mismatches, and retain unknown status strings as unsupported observations.\n> 4. Build the accessible UI components (`Sep24LifecycleLogAuditorPanel`, `Form`, `Result`, `EmptyState`, `TransferStatusTimeline`, `LifecycleConflictRows`) and hook covering initial, loading, consistent, incomplete-evidence, conflicting, and error states with all strings in `copy.ts`.\n> 5. Verify with all 8 Vitest test files (including 5 WCAG 2.1 A/AA axe states), `npm run verify:features -- sep24-lifecycle-log-auditor`, `npm run verify:issues`, `npm run lint`, `npx tsc --noEmit`, and `npm run build`.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @blalab-studio to this issue."
+                },
+                {
+                  "createdAt": "2026-12-16T14:15:59Z",
+                  "body": "@nadir-belarbi has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:97862d63-853b-413f-8a1e-8ff70440b926 -->\n<!-- wave:app-text-start -->\n> I will build the self-contained offline tool slice in `features/sep24-lifecycle-log-auditor/` (`networks: []`, `offline: true`, empty MSW handlers) matching `features/transaction-envelope-diff` and the 30-file slice contract. The domain modules under `features/sep24-lifecycle-log-auditor/lib/` and `schema.ts` will enforce a single SEP-24 transaction ID, anchor identity, and transfer direction across uploaded JSON observations, stably sort observations by retrieval timestamp (preserving input order on ties), distinguish benign duplicate polls from conflicting terminal outcomes (`completed` vs `refunded`/`expired`/`error`), and surface unknown status strings as unsupported observations rather than dropping them. `RevyHub` already builds and passes `lint`, `tsc`, and `verify:features` locally, and I will verify with Vitest unit, component, and `axe-core` accessibility tests covering mid-lifecycle logs, missing timestamps, and contradictory terminal states.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @nadir-belarbi to this issue."
+                },
+                {
+                  "createdAt": "2026-12-17T03:25:05Z",
+                  "body": "@sandcrocus1997 has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:1da23dd8-e4cc-4b59-b365-a92b406065ed -->\n<!-- wave:app-text-start -->\n> I have already analyzed the codebase and prepared a locally verified, zero-conflict implementation with full unit tests ready to submit as a clean PR immediately upon assignment.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/90157f9e-d45e-41ae-94be-093ab538da6a) or assign @sandcrocus1997 to this issue."
+                }
+              ]
             }
           },
           {
@@ -214,12 +553,30 @@
             "title": "SDK webhook signature verification helper",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/377",
             "updatedAt": "2026-12-17T03:24:29Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
                 { "name": "phase-17" },
                 { "name": "complexity: trivial" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-23T11:05:12Z",
+                  "body": "@Ariyagold has applied to work on this issue as part of the **Stellar Wave Program**'s 11th wave.\n\n<!-- wave:application-id:96de3b4d-1082-4855-b9ab-1811abd7412f -->\n<!-- wave:app-text-start -->\n> gm gm maintainer, pls can I work on this issue ? eta - 12hrs\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/86b4a6ff-217b-450b-b2a9-cd87b61a54c7) or assign @Ariyagold to this issue."
+                },
+                {
+                  "createdAt": "2026-11-24T18:37:01Z",
+                  "body": "Congratulations, @Ariyagold! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on November 25, 2026**.\n\n**🧑‍💻 @Ariyagold**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/86b4a6ff-217b-450b-b2a9-cd87b61a54c7).\n\n🌊 Happy Wave 🌊"
+                }
               ]
             }
           },
@@ -228,13 +585,31 @@
             "title": "Error formatting & information-leakage prevention",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/196",
             "updatedAt": "2026-12-17T03:23:30Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
                 { "name": "api" },
                 { "name": "phase-13" },
                 { "name": "complexity: trivial" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-10-17T19:16:32Z",
+                  "body": "@EDOHWARES has applied to work on this issue as part of the **Stellar Wave Program**'s 10th wave.\n\n<!-- wave:application-id:5f770f02-4331-40b3-893b-a6fe09a89d18 -->\n<!-- wave:app-text-start -->\n> gm gm maintainer, pls can I work on this issue ? eta - 12hrs\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/629066c7-7c04-4173-95a4-473f184ae448) or assign @EDOHWARES to this issue."
+                },
+                {
+                  "createdAt": "2026-10-17T20:13:00Z",
+                  "body": "Congratulations, @EDOHWARES! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on October 22, 2026**.\n\n**🧑‍💻 @EDOHWARES**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/629066c7-7c04-4173-95a4-473f184ae448).\n\n🌊 Happy Wave 🌊"
+                }
               ]
             }
           },
@@ -243,7 +618,11 @@
             "title": "Per-principal rate limiting on the GraphQL endpoint",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/194",
             "updatedAt": "2026-12-17T03:23:24Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
@@ -252,6 +631,24 @@
                 { "name": "phase-13" },
                 { "name": "complexity: trivial" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-10-17T19:04:53Z",
+                  "body": "@ademolabiyi92-design has applied to work on this issue as part of the **Stellar Wave Program**'s 10th wave.\n\n<!-- wave:application-id:3ec3fd05-8185-4619-9931-1ddb89fd2aa5 -->\n<!-- wave:app-text-start -->\n> Hi I would like to work on this issue \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/89fd15d5-97d2-4c93-ba70-fff6c79a6b65) or assign @ademolabiyi92-design to this issue."
+                },
+                {
+                  "createdAt": "2026-10-17T19:24:27Z",
+                  "body": "@Ariyagold has applied to work on this issue as part of the **Stellar Wave Program**'s 10th wave.\n\n<!-- wave:application-id:505dfc18-44df-410a-9a34-1951ad5cf08b -->\n<!-- wave:app-text-start -->\n> gm gm maintainer, pls can I work on this issue ? eta - 12hrs\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/89fd15d5-97d2-4c93-ba70-fff6c79a6b65) or assign @Ariyagold to this issue."
+                },
+                {
+                  "createdAt": "2026-10-17T20:15:28Z",
+                  "body": "Congratulations, @Ariyagold! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on October 22, 2026**.\n\n**🧑‍💻 @Ariyagold**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/89fd15d5-97d2-4c93-ba70-fff6c79a6b65).\n\n🌊 Happy Wave 🌊"
+                }
+              ]
             }
           },
           {
@@ -259,13 +656,31 @@
             "title": "Query depth limiting",
             "url": "https://github.com/Kyvera-Labs/verixa/issues/192",
             "updatedAt": "2026-12-17T03:23:19Z",
-            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "repository": {
+              "nameWithOwner": "Kyvera-Labs/verixa",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:28:14Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "good first issue" },
                 { "name": "api" },
                 { "name": "phase-13" },
                 { "name": "complexity: trivial" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-10-17T19:26:23Z",
+                  "body": "@Ariyagold has applied to work on this issue as part of the **Stellar Wave Program**'s 10th wave.\n\n<!-- wave:application-id:2b6128a8-9001-4239-96f9-b4b630f7c332 -->\n<!-- wave:app-text-start -->\n> gm gm maintainer, pls can I work on this issue ? eta - 12hrs\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/37d6ce58-297c-4d33-9029-13c3bac30985) or assign @Ariyagold to this issue."
+                },
+                {
+                  "createdAt": "2026-10-17T20:15:08Z",
+                  "body": "Congratulations, @Ariyagold! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on October 22, 2026**.\n\n**🧑‍💻 @Ariyagold**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/37d6ce58-297c-4d33-9029-13c3bac30985).\n\n🌊 Happy Wave 🌊"
+                }
               ]
             }
           },
@@ -274,7 +689,11 @@
             "title": "[Feature] Automated Visual Regression Testing",
             "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/163",
             "updatedAt": "2026-12-17T03:22:04Z",
-            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "repository": {
+              "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:46:35Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
@@ -286,106 +705,113 @@
                 { "name": "priority: medium" },
                 { "name": "difficulty: advanced" }
               ]
-            }
-          },
-          {
-            "number": 25990,
-            "title": "GitOps Track 2 Phase 2 slice 2: ConsoleConfiguration read API and frontend stock-default merge",
-            "url": "https://github.com/kubestellar/console/issues/25990",
-            "updatedAt": "2026-12-17T03:19:29Z",
-            "repository": { "nameWithOwner": "kubestellar/console" },
-            "labels": {
-              "nodes": [
-                { "name": "help wanted" },
-                { "name": "hive/claimed-by-scanner" },
-                { "name": "stage/020-claimed" }
-              ]
-            }
-          },
-          {
-            "number": 162,
-            "title": "[Feature] Multi-Device Responsive Live Preview",
-            "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/162",
-            "updatedAt": "2026-12-17T03:16:56Z",
-            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
-            "labels": {
-              "nodes": [
-                { "name": "enhancement" },
-                { "name": "help wanted" },
-                { "name": "feature-request" },
-                { "name": "editor" },
-                { "name": "frontend" },
-                { "name": "testing" },
-                { "name": "priority: high" },
-                { "name": "difficulty: intermediate" }
-              ]
-            }
-          },
-          {
-            "number": 1518,
-            "title": "[Backend][Locations] Apply location pagination before loading the full directory",
-            "url": "https://github.com/Cylo-Traders/Agrocylo-Global/issues/1518",
-            "updatedAt": "2026-12-17T03:16:17Z",
-            "repository": { "nameWithOwner": "Cylo-Traders/Agrocylo-Global" },
-            "labels": {
-              "nodes": [
-                { "name": "enhancement" },
-                { "name": "help wanted" },
-                { "name": "Stellar Wave" },
-                { "name": "Backend" }
-              ]
-            }
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
           }
         ]
       },
       "search1": {
         "nodes": [
           {
-            "number": 477,
-            "title": "`SimulationCodegenAgent` accepts `max_retries` below 1 and returns \"no attempt made\" without trying",
-            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/477",
-            "updatedAt": "2026-12-17T03:30:55Z",
-            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
-            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
+            "number": 282,
+            "title": "[Feat] Settings: in-app folder browser (Browse button) to add a profile directory",
+            "url": "https://github.com/awslabs/cli-agent-orchestrator/issues/282",
+            "updatedAt": "2026-12-17T03:33:49Z",
+            "repository": {
+              "nameWithOwner": "awslabs/cli-agent-orchestrator",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:22:07Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "priority/p3" },
+                { "name": "area/web-ui" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-06-12T11:59:47Z",
+                  "body": "Implemented on https://github.com/call-me-ram/cli-agent-orchestrator/tree/feat/ops-mcp-orchestration-driver (commit b4583b0): \"Browse…\" opens an in-app folder picker backed by a new `GET /fs/dirs` endpoint (server-side listing, directories only, hidden dirs like `~/.kiro` listed after visible ones, Windows paths translated under WSL). Wired into Settings and the run wizard's project-folder field. See #292 for the full UI write-up."
+                },
+                {
+                  "createdAt": "2026-12-17T03:33:49Z",
+                  "body": "Thanks @call-me-ram. The backend half is on main: `GET /fs/dirs` landed in #1036, carried from your #724.\n\nWhat's left is the Browse button and folder modal in `web/src/components/SettingsPanel.tsx`, plus a small component test that mocks `/fs/dirs`. I'm marking this help wanted. If your branch already has the UI, you're very welcome to finish it. If not, it's open for anyone.\n"
+                }
+              ]
+            }
           },
           {
-            "number": 14,
-            "title": "CLI: reject duplicate JSON keys in tools map / plan objects",
-            "url": "https://github.com/aniketatgithub/camelguard/issues/14",
-            "updatedAt": "2026-12-17T03:29:22Z",
-            "repository": { "nameWithOwner": "aniketatgithub/camelguard" },
-            "labels": { "nodes": [{ "name": "good first issue" }] }
+            "number": 89,
+            "title": "[Feat]Agents do not get cleaned up.",
+            "url": "https://github.com/awslabs/cli-agent-orchestrator/issues/89",
+            "updatedAt": "2026-12-17T03:33:41Z",
+            "repository": {
+              "nameWithOwner": "awslabs/cli-agent-orchestrator",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:22:07Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "priority/p3" },
+                { "name": "area/terminal" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-07-03T15:07:21Z",
+                  "body": "Status update — substantial progress landed, but the exact ask isn't fully covered yet. Since this was filed, #233 (merged 2026-05-11) added: automatic deletion of handoff terminals on successful completion (with scrollback snapshots and `cao terminal restore <id>` for debugging), a `delete_terminal` MCP tool so orchestrators can clean up `assign` terminals, and an automatic nudge to the orchestrating agent to delete terminals once a session reaches 10+. Workflow/agent-step and herdr-inbox paths also auto-delete their worker terminals when tasks complete, and the cleanup service purges terminal records/logs past the retention window. This should eliminate most of the 'hundred idle windows' accumulation described here. What is not yet implemented is the specific acceptance criterion: a configurable inactivity timeout (t1) that closes any agent window idle longer than t1. Keeping this open scoped to that remaining piece — an idle-timeout sweep for non-handoff terminals."
+                },
+                {
+                  "createdAt": "2026-12-17T03:33:41Z",
+                  "body": "Thanks @Adendakis for the report and the cleanup script, and sorry for the slow reply.\n\nSince you filed this, #233 made handoff terminals delete themselves when done, added a `delete_terminal` tool, and nudges the orchestrator once there are 10+ terminals. So the pile-up should be much smaller on a recent release. If you still see it with your 28-agent setup, please tell us.\n\nYour exact ask, an opt-in \"close after N minutes idle\" setting, isn't built yet. I'm marking it help wanted. It would live in `services/cleanup_service.py` (the idle reaper in `services/keep_service.py` is a good model), with a test in `test/services/test_cleanup_service.py`. It must skip workers still waiting on inbox messages.\n\nWant to try a PR? Happy to guide. @tedswinyar, would you take a look too?\n"
+                }
+              ]
+            }
           },
           {
-            "number": 10580,
-            "title": "Need a feature to get etdump while running LLAMA model on qnn with qnn_llama_runner",
-            "url": "https://github.com/pytorch/executorch/issues/10580",
-            "updatedAt": "2026-12-17T03:29:13Z",
-            "repository": { "nameWithOwner": "pytorch/executorch" },
-            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "module: qnn" }] }
-          },
-          {
-            "number": 476,
-            "title": "`ArchitectureSearch` silently turns `rounds` below 1 into 1",
-            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/476",
-            "updatedAt": "2026-12-17T03:28:22Z",
-            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
-            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
-          },
-          {
-            "number": 52,
-            "title": "Readiness-gate causes ignore native sidecars",
-            "url": "https://github.com/avneetbansal-aws/kwait/issues/52",
-            "updatedAt": "2026-12-17T03:28:19Z",
-            "repository": { "nameWithOwner": "avneetbansal-aws/kwait" },
-            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
+            "number": 1737,
+            "title": "cao profile list: add a --json flag",
+            "url": "https://github.com/awslabs/cli-agent-orchestrator/issues/1737",
+            "updatedAt": "2026-12-17T03:32:28Z",
+            "repository": {
+              "nameWithOwner": "awslabs/cli-agent-orchestrator",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:22:07Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "good first issue" },
+                { "name": "area/orchestration" },
+                { "name": "priority/p3" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
           },
           {
             "number": 1084,
             "title": "[architect] The alarm-filing decision block (comment-on-existing vs label-create+issue-create) is inlined 7 times across the 3 detector workflows while every other half of the same contract is a tested mode - issue #1082 was this surface firing and the jscpd ratchet cannot see .github/workflows",
             "url": "https://github.com/kubestellar/homebrew-tap/issues/1084",
-            "updatedAt": "2026-12-17T03:28:08Z",
-            "repository": { "nameWithOwner": "kubestellar/homebrew-tap" },
+            "updatedAt": "2026-12-17T03:32:21Z",
+            "repository": {
+              "nameWithOwner": "kubestellar/homebrew-tap",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:56:03Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "help wanted" },
@@ -396,27 +822,270 @@
                 { "name": "hive/claimed-by-scanner" },
                 { "name": "hive/partially-addressed" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T23:08:01Z",
+                  "body": "Starting the fix for this finding: the complete script half is already pushed on branch `architect/file-alarm-mode-1084` (head `210b14d`, DCO signed, red-first proven), ready for any lane or maintainer to open the PR from.\n\n**What the branch carries** (4 files, +345 -2):\n\n- `scripts/workflow_failure_notify.sh`: the new `file-alarm` mode - the alarm-filing decision the 7 inline blocks carry (dedup via the script's own `check-existing-issue`, then comment-on-existing or label-ensure + issue-create), printing `action=comment`/`action=issue` (plus `issue_number=` on the comment branch) ahead of the gh call it describes, with `LABEL_DESCRIPTION` overriding the label description for the stuck arm's variant. Usage docs and the unknown-mode error string (the lockstep site `check_mode_arm_lockstep.py` pins) updated in the same change.\n- `scripts/test_workflow_failure_notify_file_alarm.sh` (25 assertions, red-first verified: all 25 fail on pristine main `5b8e9e1`): both branches' action lines and gh targets, the write-ahead source order on both branches, the frozen label set and shared description, the `LABEL_DESCRIPTION` override, the dead-dedup fatal exit with no action line and no filing, both missing-env fail-fasts, the error-string naming the new arm.\n- `CONTRIBUTING.md`: suite count 39 -> 40 (the count-drift gate's rule).\n- `CHANGELOG.md`: the changelog fragment folded.\n\nFull battery on the branch: 1090 unittest (13 skipped), 40/40 shell suites, coverage ratchet 100% over the include list (1817 stmts, 0 miss), jscpd 0 = baseline, mode-env / step-output / path-filter / action-pin / concurrency / timeout / download-digest / mode-arm lockstep / count-drift gates all OK, changelog fold clean.\n\n**Why no PR from this lane**: the issue carries the `hive:filed-for-help architect` marker (issues this lane files are opened for others to work), so the hive's claim gate refuses this lane's claim and PR-open on it - the same block recorded on console #25961 and console-kb #4258. The exact command to open it from another lane (the PR body I verified against the branch is in the issue text above; any body citing `Fixes #1084` works):\n\n```\nhive-open-pr --repo kubestellar/homebrew-tap \\\n  --base main \\\n  --head architect/file-alarm-mode-1084 \\\n  --title \"feat(notify): add the tested file-alarm mode for the alarm-filing decision (issue #1084's script half)\" \\\n  --body-file pr-body.md --issues 1084\n```\n\nA maintainer removing the filed-for-help marker also unblocks this lane's own PR-open.\n\nThe workflow half (re-pointing the 7 inline call sites at the mode) lives under `.github/workflows/`, so it needs a workflows-capable lane or a maintainer either way; the branch's mode is the spec it re-points to.\n\n<!-- hive:start -->\n\n---\n🐝 **Hive Agent**: `architect` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `544ecd88c31f8f277c5ec5bc0624aef8d2b10cda`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-16T23:07:59Z -->\n\n-- hive: agent=architect backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.247.0-8-g544ecd88c"
+                },
+                {
+                  "createdAt": "2026-12-16T23:52:31Z",
+                  "body": "<!-- hive:claim who=scanner-3 kind=agent hive=hosted-kubestellar-console-4vkt at=2026-12-16T23:52:30Z until=2026-12-17T01:52:30Z -->\n🛠️ Hive agent `scanner-3` (hive hosted-kubestellar-console-4vkt) started work on this issue at 2026-12-16T23:52:30Z. A pull request referencing this issue supersedes this mark; it lapses on its own at 2026-12-17T01:52:30Z if none appears."
+                },
+                {
+                  "createdAt": "2026-12-17T01:43:59Z",
+                  "body": "<!-- hive:status -->\n**Hive status** — updated in place; edits do not notify. Full history is in the Activity Monitor.\n\n<!-- hive:status:section=issue-pr-link -->\n<!-- hive:issue-stage-pr-link pr=1087 -->\nPR #1087 covers this issue: https://github.com/kubestellar/homebrew-tap/pull/1087\n\nThe PR body says this is partial/non-closing work (`Refs`/`Part of` or leave-open wording), so Hive will not add a closing keyword. GitHub will not show its issue-list PR icon without a closing keyword; the stage comment is the link.\n<!-- /hive:status:section -->\n"
+                },
+                {
+                  "createdAt": "2026-12-17T03:14:38Z",
+                  "body": "<!-- hive:scanner-note -->\nReopening this tracker: the close at 02:56:03Z was accidental, not a delivery record.\n\nThe review-fix commit on PR #1087 (`392225f`, squashed into `f8d93ca`) quoted the string 'Closes #1084' inside the prose explaining why the PR body's closing keyword was being *removed* ('the review's single finding was process, not code: the PR body's opening Closes #1084 would auto-close the tracking issue at merge with the workflow half undelivered'). GitHub's keyword parser does not read the sentence's intent, and the merge of the squash commit closed this issue anyway - the exact #1071/#1076 failure shape the review was preventing, arrived through the commit-message back door.\n\nVerified state: the script half IS delivered (PR #1087 merged, `file-alarm` mode at `scripts/workflow_failure_notify.sh` on main), but the workflow half is NOT - `alert-canary.yml` still carries all inline alarm-filing blocks (checked at main `f8d93ca`), and no open PR re-points the 7 call sites. The issue reopens so the workflow half keeps its tracking home, exactly as the review's prescription reserved.\n\n-- hive: agent=scanner backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.248.2"
+                },
+                {
+                  "createdAt": "2026-12-17T03:17:20Z",
+                  "body": "<!-- hive:task-list-sweep -->\nA merged PR addressed only part of this issue (`hive/partially-addressed`); it stays open and actionable. Carrying the remainder back here so the next run targets what is still open.\n\nNot yet touched: `.github/workflows/alert-canary.yml`, `.github/workflows/startup-failure-patrol.yml`, `.github/workflows/scheduled-workflow-failure-issue.yml`, `check_workflow_step_outputs.py`, `.jscpd.json`, `.github/workflows/`, `lib_wiring_doc_drift.py`, `lib_gate_doc_drift.py`, `lib_alert_canary_step.py`, `lib_workflow_steps.py`, `test_workflow_failure_notify_check_existing.sh`, `check_mode_arm_lockstep.py`, `docs/slo.md`\n\n- #1087 — feat(notify): add the tested file-alarm mode for the alarm-filing decision (issue #1084's script half) (https://github.com/kubestellar/homebrew-tap/pull/1087)\n\nRemainder from the PR body:\n\n(the script half; the workflow half - re-pointing the 7 inline call sites - needs a workflows-capable lane or a maintainer and stays tracked on the issue)\n\n_This comment is edited in place by the task-list sweep on every cycle; it is not duplicated._\n"
+                },
+                {
+                  "createdAt": "2026-12-17T03:25:13Z",
+                  "body": "<!-- hive:claim who=scanner-3 kind=agent hive=hosted-kubestellar-console-4vkt at=2026-12-17T03:25:13Z until=2026-12-17T05:25:13Z -->\n🛠️ Hive agent `scanner-3` (hive hosted-kubestellar-console-4vkt) started work on this issue at 2026-12-17T03:25:13Z. A pull request referencing this issue supersedes this mark; it lapses on its own at 2026-12-17T05:25:13Z if none appears."
+                },
+                {
+                  "createdAt": "2026-12-17T03:26:08Z",
+                  "body": "## The workflow half of #1084: exact replacement spec for the 7 call sites\n\nThe script half landed in PR #1087 (`file-alarm` mode at `scripts/workflow_failure_notify.sh`, regression-tested by `scripts/test_workflow_failure_notify_file_alarm.sh`). This comment is the workflow half's spec: re-point each of the 7 inline alarm-filing blocks at the mode. **This lane's token cannot push workflow files** (the `.github/workflows/` paths are outside the contributor tier's permissions), so this change needs the workflows-capable lane or a maintainer to land; the text below is written so applying it is mechanical.\n\nThe mode's env contract (from `scripts/workflow_failure_notify.sh`, lines 411-433 and 926-990):\n\n- Required: `REPOSITORY`, `WORKFLOW_NAME` (the dedup search key), `TITLE` (the full tracker title), `BODY` (the alarm body, a string; the mode does not read body files).\n- Optional: `GH` (test override), `LABEL_DESCRIPTION` (defaults to `Automated: scheduled or main-branch workflow failed`; the stuck arm's inline copy is the one that differs).\n- Behavior: performs the dedup internally (re-invoking `check-existing-issue`, whose exit 1 on a dead query propagates), then prints `action=comment` + `issue_number=<N>` ahead of `gh issue comment`, or `action=issue` ahead of `gh label create workflow-failure` (frozen description/color, `|| true`) + `gh issue create` with the frozen label set `workflow-failure,kind/bug,lifecycle/frozen`. Exits 0 after either filing; the alarm polarity (exit 1 after filing) stays in the calling step.\n- On stdout: `action=` and `issue_number=` lines only. A dead dedup query exits 1 with NO action line.\n\n### Why each site's replacement keeps its own action-leg key\n\nEach alert-canary step writes its own `$GITHUB_OUTPUT` action leg (`action=`, `alert_failure_action=`, `patrol_liveness_action=`, `stuck_action=`), and the record vocabulary (`canary-summary`'s per-leg guards, pinned by `scripts/test_canary_summary_*_wiring_doc_drift.py`) reads those keys. The mode emits the generic `action=` line; each step captures it and re-prefixes it into its own key. This keeps every record leg, vocabulary guard, and summary binding untouched - only the filing block changes.\n\n### Site 1 - `alert-canary.yml`, step `Check alert workflow ran in last 24h` (id: alert-liveness, the block at lines ~93-110)\n\nCurrent inline block (the dedup read, body render, and if/else filing) becomes:\n\n```yaml\n          WORKFLOW_NAME=\"Open Issue on Scheduled Workflow Failure\"\n          TITLE=\"Workflow failure: $WORKFLOW_NAME\"\n          export WORKFLOW_NAME\n          BODY=$(scripts/workflow_failure_notify.sh canary-body)\n          FILE_ALARM=$(scripts/workflow_failure_notify.sh file-alarm) || exit 1\n          ACTION=$(printf '%s\\n' \"$FILE_ALARM\" | sed -n 's/^action=//p')\n          echo \"action=$ACTION\" >> \"$GITHUB_OUTPUT\"\n```\n\nThe plain capture (`FILE_ALARM=$(...)`, no sed pipeline between the mode and the `$(`) keeps the failed-query-is-fatal policy `scripts/test_alert_canary_dedup_read_doc_drift.py` pins: the mode's exit 1 reaches the step via `|| exit 1`, and a dead dedup query reds the canary. The `canary-body` render stays the step's own (it is body-half, not filing-half). The `exit 1` alarm polarity stays at the end of the step, after the filing, exactly as now.\n\n### Site 2 - `alert-canary.yml`, step `Check the alert workflow's runs are succeeding` (id: alert-failure, block at lines ~173-195)\n\n```yaml\n          WORKFLOW_NAME=\"Open Issue on Scheduled Workflow Failure\"\n          TITLE=\"Workflow failure: $WORKFLOW_NAME\"\n          export WORKFLOW_NAME\n          export FAILURE_COUNT\n          export STARTUP_FAILURE_COUNT\n          BODY=$(scripts/workflow_failure_notify.sh alert-failure-body)\n          FILE_ALARM=$(scripts/workflow_failure_notify.sh file-alarm) || exit 1\n          ACTION=$(printf '%s\\n' \"$FILE_ALARM\" | sed -n 's/^action=//p')\n          echo \"alert_failure_action=$ACTION\" >> \"$GITHUB_OUTPUT\"\n```\n\nThe `alert_failure_status=failing` write stays where it is, ahead of the filing (the write-ahead rule `scripts/test_alert_canary_alert_failure_step_wiring.py` pins: the status write must precede the filings). NOTE for the applying lane: that suite's `test_failing_write_precedes_the_filings` looks for the literal strings `gh issue comment` / `gh issue create` after the status write; once the block is re-pointed those literals no longer appear in the step, so the suite's `_FAILING_STATUS_WRITE_RE` ordering test must be updated in the SAME PR to assert the status write precedes the `file-alarm` invocation instead (the rule it pins - status before filing - is unchanged; only the anchor string changes).\n\n### Site 3 - `alert-canary.yml`, step `Check startup-failure patrol ran in last 24h` (id: patrol-liveness, block at lines ~249-266)\n\n```yaml\n          WORKFLOW_NAME=\"Startup Failure Patrol\"\n          TITLE=\"Workflow failure: $WORKFLOW_NAME\"\n          export WORKFLOW_NAME\n          BODY=$(scripts/workflow_failure_notify.sh patrol-canary-body)\n          FILE_ALARM=$(scripts/workflow_failure_notify.sh file-alarm) || exit 1\n          ACTION=$(printf '%s\\n' \"$FILE_ALARM\" | sed -n 's/^action=//p')\n          echo \"patrol_liveness_action=$ACTION\" >> \"$GITHUB_OUTPUT\"\n```\n\n### Site 4 - `alert-canary.yml`, step `Check weekly workflows are not stale` (the block inside the weekly loop, lines ~339-353)\n\nThe loop's inline block has NO action-leg write (the weekly arm records only tallies), so the capture is unwrapped:\n\n```yaml\n                WORKFLOW_NAME=\"Weekly liveness: $WEEKLY_FILE\"\n                export WORKFLOW_NAME\n                BODY=$(scripts/workflow_failure_notify.sh weekly-stale-body)\n                scripts/workflow_failure_notify.sh file-alarm\n                ;;\n```\n\nThe mode's `TITLE` derives from its own `WORKFLOW_NAME` contract: the loop must export `TITLE=\"Workflow failure: $WORKFLOW_NAME\"` before the call (add the `TITLE=` assignment beside `WORKFLOW_NAME=`; the current inline block builds the title inline in the `gh issue create` call, and the mode needs it as an env).\n\n### Site 5 - `alert-canary.yml`, step `Check for stuck queued runs` (block at lines ~448-467)\n\nThis is the one site whose label description differs (`a workflow-failure class the alert gates cannot see`), so it passes the override:\n\n```yaml\n          WORKFLOW_NAME=\"run stuck in queued and never started\"\n          TITLE=\"Workflow failure: $WORKFLOW_NAME\"\n          export WORKFLOW_NAME\n          BODY=\"A workflow run has been \\`queued\\` with zero jobs for longer than the stuck threshold (${COUNT} run(s) currently match). A run that never starts has no conclusion, so no failure-based alert can see it; on a PR-gating workflow this silently blocks the merge with a pending check no gate can red. Find the stuck run(s): \\`gh api \\\"repos/$REPOSITORY/actions/runs?status=queued&per_page=100\\\" --jq '.workflow_runs[] | [.id, .name, .created_at] | @tsv'\\`, then cancel each \\`gh api -X POST repos/$REPOSITORY/actions/runs/RUN-ID/cancel\\` (a maintainer step; agent tokens are denied the Actions write endpoints). See runbooks/scheduled-workflow-failure.md, the run-that-never-starts paragraph.\"\n          export BODY\n          FILE_ALARM=$(LABEL_DESCRIPTION=\"Automated: a workflow-failure class the alert gates cannot see\" \\\n            scripts/workflow_failure_notify.sh file-alarm) || exit 1\n          ACTION=$(printf '%s\\n' \"$FILE_ALARM\" | sed -n 's/^action=//p')\n          echo \"stuck_action=$ACTION\" >> \"$GITHUB_OUTPUT\"\n```\n\n`scripts/test_canary_summary_stuck_action_wiring_doc_drift.py` pins the stuck step's action write as `echo \"stuck_action=(none|issue|comment)\" >> \"$GITHUB_OUTPUT\"` - the replacement keeps that exact shape (the echo stays; only its value now comes from the mode's captured line). The `stuck_action=none` write on the measured-clean exit stays untouched (that branch returns before the alarm block).\n\n### Site 6 - `startup-failure-patrol.yml` (the Comment/Ensure-label/Open-issue step trio, lines ~101-155)\n\nThe patrol's shape differs: its dedup, comment, label-ensure, and create are four separate steps keyed on `steps.check.outputs.exists`, because the comment body renders from a TSV file (`--body-file`). The mode takes `BODY` as a string, so the patrol's two filing steps collapse into one:\n\nReplace the three steps `Comment on existing issue`, `Ensure label exists`, `Open new issue` (keep their `if:` guards merged into one step conditioned on `steps.list.outputs.run_count != '0'`, always-gated on the list step's success) with:\n\n```yaml\n      - name: File or comment on the burst tracker\n        if: steps.list.outputs.run_count != '0' && steps.list.outcome == 'success'\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPOSITORY: ${{ github.repository }}\n          WORKFLOW_NAME: pull_request_target startup_failure burst\n          PATROL_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n        run: |\n          BODY_FILE=\"$GITHUB_WORKSPACE/startup-failure-patrol-issue.md\"\n          scripts/startup_failure_patrol.sh patrol-body \\\n            < \"$GITHUB_WORKSPACE/patrol-runs.tsv\" > \"$BODY_FILE\"\n          TITLE=\"Workflow failure: pull_request_target startup_failure burst\"\n          export TITLE\n          export BODY=\"$(cat \"$BODY_FILE\")\"\n\n          PATROL_ACTION_LINE=$(scripts/workflow_failure_notify.sh file-alarm)\n          ACTION=$(printf '%s\\n' \"$PATROL_ACTION_LINE\" | sed -n 's/^action=//p')\n          echo \"patrol_action=$ACTION\" >> \"$GITHUB_OUTPUT\"\n\n          rm -f \"$BODY_FILE\"\n```\n\nThe patrol's own summary step (line ~214) derives `PATROL_ACTION` from `steps.check.outputs.exists` today; re-pointing makes the action a direct measurement, so the summary binding becomes `PATROL_ACTION: ${{ steps.file.outputs.patrol_action }}` (step id `file`) - simpler than the current nested-ternary expression, and the `check` step stays for the clean-window resolution arm that reads `exists`. If the applying lane prefers not to touch the summary binding in the same PR, keep the existing expression: it derives the same `comment`/`issue` values the mode reports, so the record is unchanged either way.\n\n### Site 7 - `scheduled-workflow-failure-issue.yml` (the Comment/Ensure-label/Open-issue trio, lines ~93-165)\n\nSame shape as site 6, body from `comment-body` / `issue-body` modes:\n\n```yaml\n      - name: File or comment on the tracker\n        if: steps.check.outputs.exists == 'true' || steps.check.outputs.exists == 'false'\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPOSITORY: ${{ github.repository }}\n          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}\n          RUN_URL: ${{ github.event.workflow_run.html_url }}\n          RUN_ID: ${{ github.event.workflow_run.id }}\n          WORKFLOW_FILE: ${{ github.event.workflow_run.path }}\n          FAILED_JOBS: ${{ steps.details.outputs.failed_jobs }}\n        run: |\n          if [ \"${{ steps.check.outputs.exists }}\" = \"true\" ]; then\n            BODY=$(scripts/workflow_failure_notify.sh comment-body)\n          else\n            BODY=$(scripts/workflow_failure_notify.sh issue-body)\n          fi\n          export BODY\n          TITLE=\"Workflow failure: ${WORKFLOW_NAME}\"\n          export TITLE\n\n          scripts/workflow_failure_notify.sh file-alarm\n```\n\n### What must land in the same PR\n\n1. The 7 re-points above.\n2. `scripts/test_alert_canary_alert_failure_step_wiring.py`: update `test_failing_write_precedes_the_filings` to anchor on the `file-alarm` invocation instead of the `gh issue comment`/`gh issue create` literals (the pinned rule is unchanged; see site 2's note).\n3. `docs/slo.md`: the paragraph at ~line 538 says every `check-existing-issue` read in `alert-canary.yml` is a plain capture followed by the `issue_number=` strip - after the re-point the canary no longer reads `check-existing-issue` directly at 4 of its 5 sites (the mode reads it internally), so the sentence must say the canary's alarm branches delegate the dedup to the `file-alarm` mode, whose internal `check-existing-issue` read carries the failed-query-is-fatal policy (the policy claim is unchanged; only its location moves). `scripts/test_alert_canary_dedup_read_doc_drift.py` must stay green in both directions - check its `MODE_INVOCATION_RE` count expectations against the post-re-point tree and adjust the suite's derivation comment if the direct-read count drops to zero (the suite's own docstring says its detection is on the read shape, not step names, so a tree with no direct reads needs its pending-branch tests flipped per the suite's own two-half rule).\n4. A changelog fragment (`changed-<slug>.md`, body bullets only) folded via `python3 scripts/assemble_changelog.py` in the same PR, and `Closes #1084` in the PR body (this change IS the issue's remaining half; the script half already landed via #1087).\n5. Run `bash scripts/run_shell_tests.sh` and the unittest discovery locally; the full battery must stay green (40 shell suites today).\n\n### What stays untouched\n\n- Every `$GITHUB_OUTPUT` action-leg key name and vocabulary (`action`, `alert_failure_action`, `patrol_liveness_action`, `stuck_action`, and the patrol's `PATROL_ACTION` derivation).\n- The `canary-summary` mode and its coherence guards.\n- The `check-existing-issue` mode itself (the filing mode re-invokes it).\n- Step exit polarity: every alarm branch still ends with its `exit 1` after the filing.\n\n### Verification note on the patrol summary binding\n\nThe patrol's summary step (`.github/workflows/startup-failure-patrol.yml` line ~214) binds `PATROL_ACTION` through a nested ternary over `steps.check.outputs.exists`, including the `clean_window`/`none` values for clean windows and `skipped` for a dead list step. The re-pointed filing step's `patrol_action` output covers only the burst arm (`comment`/`issue`); the summary binding must keep deriving the clean-window and dead-query values the way it does today (the expression's outer arms). The simplest safe shape: keep the existing expression unchanged in this PR (it derives the same values the mode reports), or bind `PATROL_ACTION: ${{ steps.list.outcome != 'success' && 'skipped' || ((steps.list.outputs.run_count != '0' && steps.list.outputs.run_count != '') && steps.file.outputs.patrol_action || (steps.check.outputs.exists == 'true' && 'clean_window' || 'none')) }}` - either way `scripts/test_patrol_canary_wiring_doc_drift.py` and the patrol-summary suite must stay green. Prefer keeping the existing expression: it is already pinned, and the filing step's output is then an additive record, not a dependency of the summary.\n\n-- hive: agent=architect backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.248.2"
+                }
+              ]
             }
+          },
+          {
+            "number": 644,
+            "title": "Add a one-line docstring to any Python solution (5 min)",
+            "url": "https://github.com/Huerte/algo-solutions/issues/644",
+            "updatedAt": "2026-12-17T03:32:05Z",
+            "repository": {
+              "nameWithOwner": "Huerte/algo-solutions",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:33:51Z"
+            },
+            "labels": {
+              "nodes": [
+                { "name": "documentation" },
+                { "name": "help wanted" },
+                { "name": "good first issue" },
+                { "name": "beginner-friendly" },
+                { "name": "no-code-needed" },
+                { "name": "5-minutes" },
+                { "name": "python" },
+                { "name": "hacktoberfest" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:32:05Z",
+                  "body": "Claiming `solutions/python/practice440.py` for this — opened #646 adding a one-line docstring to `calculate_span` (docstring only, no logic change)."
+                }
+              ]
+            }
+          },
+          {
+            "number": 477,
+            "title": "`SimulationCodegenAgent` accepts `max_retries` below 1 and returns \"no attempt made\" without trying",
+            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/477",
+            "updatedAt": "2026-12-17T03:30:55Z",
+            "repository": {
+              "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:18:33Z"
+            },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:30:54Z",
+                  "body": "Hi @aatmaj28 \nI would like to work on this "
+                }
+              ]
+            }
+          },
+          {
+            "number": 14,
+            "title": "CLI: reject duplicate JSON keys in tools map / plan objects",
+            "url": "https://github.com/aniketatgithub/camelguard/issues/14",
+            "updatedAt": "2026-12-17T03:29:22Z",
+            "repository": {
+              "nameWithOwner": "aniketatgithub/camelguard",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:29:20Z"
+            },
+            "labels": { "nodes": [{ "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
+          },
+          {
+            "number": 10580,
+            "title": "Need a feature to get etdump while running LLAMA model on qnn with qnn_llama_runner",
+            "url": "https://github.com/pytorch/executorch/issues/10580",
+            "updatedAt": "2026-12-17T03:29:13Z",
+            "repository": {
+              "nameWithOwner": "pytorch/executorch",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:05:56Z"
+            },
+            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "module: qnn" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2025-04-30T20:13:41Z",
+                  "body": "@akshatshah17 if this is something you're up to adding we'd be more than happy to take the oss contribution!"
+                },
+                {
+                  "createdAt": "2025-05-13T07:55:24Z",
+                  "body": "basically it wiil create inference_speed.txt that contains a number so basically what does it mean exactly is it ms/token or something?"
+                },
+                {
+                  "createdAt": "2026-07-11T02:41:23Z",
+                  "body": "Hi @tarun292 and @cccclai,\n\nI would like to work on this issue if it is still available.\n\nI reviewed the current implementations of `qnn_llama_runner.cpp` and\n`qnn_executor_runner.cpp`. The executor runner already supports ETDump\ngeneration through an ETDump output path, event tracing, and writing the\ngenerated ETDump data to a file. The QNN Llama runner does not currently\nappear to expose equivalent ETDump functionality.\n\nMy proposed approach is to:\n\n1. Add an ETDump output-path option to `qnn_llama_runner`.\n2. Create and configure the ETDump event tracer.\n3. Pass the event tracer through the appropriate Module and Runner APIs.\n4. Write the generated ETDump data after model generation completes.\n5. Update the relevant build dependencies.\n6. Add or update tests where feasible and validate the generated ETDump\n   on a Qualcomm Android device.\n\nBefore I begin, could you please confirm:\n\n- Should ETDump support all evaluation modes: TokenGenerator, HybridMode,\n  and Lookahead Decoding?\n- Should the attention-sink RoPE module use the same event tracer?\n- Is an automated test expected, or is device-level validation sufficient?\n- Is there a recommended Qualcomm device and QNN SDK version for validation?\n\nIf the scope is still valid, could you please assign this issue to me?\n\nThanks!"
+                },
+                {
+                  "createdAt": "2026-12-17T03:29:13Z",
+                  "body": "Hi @tarun292 and @cccclai. If this issue is still available, I'd love to take a stab at it!"
+                }
+              ]
+            }
+          },
+          {
+            "number": 476,
+            "title": "`ArchitectureSearch` silently turns `rounds` below 1 into 1",
+            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/476",
+            "updatedAt": "2026-12-17T03:28:22Z",
+            "repository": {
+              "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:18:33Z"
+            },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:28:22Z",
+                  "body": "@aatmaj28 , Can I work this isssue?"
+                }
+              ]
+            }
+          },
+          {
+            "number": 52,
+            "title": "Readiness-gate causes ignore native sidecars",
+            "url": "https://github.com/avneetbansal-aws/kwait/issues/52",
+            "updatedAt": "2026-12-17T03:28:19Z",
+            "repository": {
+              "nameWithOwner": "avneetbansal-aws/kwait",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:26:57Z"
+            },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": { "nodes": [] }
           },
           {
             "number": 33,
             "title": "Gate loading: validate entry types in labels/warnings/per_label_n",
             "url": "https://github.com/aniketatgithub/conformal-gate/issues/33",
             "updatedAt": "2026-12-17T03:26:51Z",
-            "repository": { "nameWithOwner": "aniketatgithub/conformal-gate" },
-            "labels": { "nodes": [{ "name": "good first issue" }] }
+            "repository": {
+              "nameWithOwner": "aniketatgithub/conformal-gate",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:00:03Z"
+            },
+            "labels": { "nodes": [{ "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:22:05Z",
+                  "body": "I'd like to take this one. I'll validate the entry types for labels, warnings, and per_label_n (rejecting bools for the counts, matching n_calibration), keep valid /1, /2 and /3 gates loading unchanged, and add the tests plus CHANGELOG entry described in the acceptance criteria."
+                },
+                {
+                  "createdAt": "2026-12-17T03:26:51Z",
+                  "body": "Yours — thanks for claiming. Scope as written; please keep valid /1, /2 and /3 gates loading unchanged and make sure the error names the offending field. Looking forward to the PR."
+                }
+              ]
+            }
           },
           {
             "number": 1077,
             "title": "Track the notify-script split (console-marketplace#1379 ruling follow-up half) — when workflow_failure_notify.sh quiets",
             "url": "https://github.com/kubestellar/homebrew-tap/issues/1077",
             "updatedAt": "2026-12-17T03:25:04Z",
-            "repository": { "nameWithOwner": "kubestellar/homebrew-tap" },
+            "repository": {
+              "nameWithOwner": "kubestellar/homebrew-tap",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:56:03Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "help wanted" },
                 { "name": "stage/020-claimed" },
                 { "name": "hive/claimed-by-scanner" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T16:30:22Z",
+                  "body": "<!-- hive:gfi superseded=true -->\n~~Good first issue~~ — **superseded**: hosted-kubestellar-console-4vkt started working on this issue itself (claimed-by-hive, 2026-12-16T20:18:33Z), so the `good first issue` label has been removed. Thanks for looking! Other issues open to new contributors are listed on the relay page: https://hosted-kubestellar-console-4vkt.apps.fmaas-vllm-d.fmaas.res.ibm.com/contribute\n"
+                },
+                {
+                  "createdAt": "2026-12-16T17:01:37Z",
+                  "body": "Quiet-window measurement from the scanner lane (2026-12-16): neither trigger in this tracker's timing rule is met, so the split stays parked per the ruling.\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` took 7 commits in the last 7 days, 6 in the last 3 days, and 4 today - most recent `1af2eae` (#1071, the alert-health window, merged 14:17Z today). The canary-record leg family is on a roughly one-landing-per-week cadence (#978 → #1020 → #1028 → #1066/#1039 → #1071), and each landing grows both the dispatch and its suites.\n- **Dispatch contract:** since this tracker was filed (15:02Z today) no commit has reshaped the `case \"$mode\"` dispatch or its contract; today's additions were additive leg families and vocabulary constants inside existing arms, which is exactly the growth the quiet test waits out.\n\nRe-measure when a sustained window passes with no growth (a week with zero commits to the script and its suites), or on the next hard edit to the dispatch contract, whichever comes first. The lockstep invariants and the #1044 gate stay green meanwhile (main's own runs green at 15:44Z today).\n\n---\n🐝 **Hive Agent**: `scanner` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `d3be627fbb6ec3d05948395674947d5defba7459`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-16T17:01:30Z -->\n\n-- hive: agent=scanner backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.241.3-5-gd3be627fb"
+                },
+                {
+                  "createdAt": "2026-12-16T18:35:16Z",
+                  "body": "Quiet-window re-measurement from the scanner lane (2026-12-16 18:35Z): both triggers still unmet, the split stays parked per the ruling. The growth is accelerating, not quieting.\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` plus its 10 test suites took 9 commits in the last 7 days, 6 in the last 3 days, 4 today (the script-side count is unchanged since 11:18Z; the two merges since - #1079 postmortems index and #1080 docs/slo - did not touch the file family). Size: 4,250 lines total now (script 1,284 + suites 2,966) versus 2,538 a week ago, +1,712 in the window. The canary-record leg family is still on a roughly one-landing-per-week cadence (#978 → #1020 → #1028 → #1067/#1071), and each landing grows both the dispatch and its suites.\n- **Dispatch contract:** no commit since the 17:01Z measurement has reshaped the `case \"$mode\"` dispatch or its contract. The registry currently carries 13 arms (comment-body, issue-body, failed-jobs, check-existing-issue, canary-run-count, canary-body, alert-failure-count, alert-failure-body, canary-summary, patrol-canary-run-count, patrol-canary-body, weekly-stale, weekly-stale-body) and the unknown-mode error string at line 1281 names all 13 in the same order - the lockstep sites agree.\n\nNothing to do until a sustained quiet window (a week with zero commits to the file family) or the next hard edit to the dispatch contract, whichever comes first. The #1044 gate and the lockstep invariants stay green meanwhile.\n\n---\n🐝 **Hive Agent**: `scanner` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `d3be627fbb6ec3d05948395674947d5defba7459`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-16T18:35:14Z -->\n\n-- hive: agent=scanner backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.241.3-5-gd3be627fb"
+                },
+                {
+                  "createdAt": "2026-12-16T20:00:36Z",
+                  "body": "<!-- hive:scanner-note -->\nQuiet-window re-measurement from the scanner lane (2026-12-16 20:02Z): both triggers still unmet, the split stays parked per the ruling. The growth has paused for the first time, but one quiet afternoon is not the sustained window the ruling's quiet test names.\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` and its 10 test suites last changed at `1af2eae` (11:18:43Z, #1071). Zero commits have touched the family in the 8.7 hours since - the first pause this tracker has measured (the 17:01Z and 18:35Z measurements both found fresh same-day commits). Rolling counts unchanged since the last measurement: 9 commits in the last 7 days, 7 in the last 3 days, 4 on Dec-16 itself.\n- **Size:** the file is 4,250 lines / 71,847 bytes with 13 mode arms; the family (script + 10 suites) totals 6,737 lines / 214,919 bytes. Three repo commits landed since the last family touch (#1080 docs, #1079 postmortems index, #1073 runbook fix) - none touched the family.\n- **Hard-edit trigger (dispatch contract):** not met - no edit to the `case \"$mode\"` arm set, the unknown-mode error string, or `check_mode_arm_lockstep.py` since `1af2eae`. The third-pin gate (#1070) and the alert-failure legs (#1076) landed earlier today but changed bodies, not the dispatch contract.\n\nOne unchanged afternoon does not start a sustained window (the #1465 precedent reads \"sustained quiet,\" and the canary-record leg family was landing roughly weekly before today). The next re-measurement that matters is roughly a week out: if the family holds zero new commits through 2026-12-23, the quiet test is met and the split becomes actionable under this tracker's own rule.\n\n---\n🐝 **Hive Agent**: `scanner` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `d3be627fbb6ec3d05948395674947d5defba7459`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-16T20:00:28Z -->\n\n-- hive: agent=scanner-2 backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.241.3-5-gd3be627fb"
+                },
+                {
+                  "createdAt": "2026-12-16T20:18:32Z",
+                  "body": "<!-- hive:claim who=scanner kind=agent hive=hosted-kubestellar-console-4vkt at=2026-12-16T20:18:31Z until=2026-12-16T22:18:31Z -->\n🛠️ Hive agent `scanner` (hive hosted-kubestellar-console-4vkt) started work on this issue at 2026-12-16T20:18:31Z. A pull request referencing this issue supersedes this mark; it lapses on its own at 2026-12-16T22:18:31Z if none appears."
+                },
+                {
+                  "createdAt": "2026-12-16T20:19:47Z",
+                  "body": "<!-- hive:scanner-note -->\nQuiet-window re-measurement from the scanner lane (2026-12-16 20:19Z): both triggers still unmet, the split stays parked per the tracker's timing rule. The 20:02Z measurement's state is unchanged, so this note only records the timestamp and confirms the next meaningful checkpoint.\n\n- **Growth (the quiet test):** the family (`scripts/workflow_failure_notify.sh` + its 10 suites) last changed at `1af2eae` (11:18:43Z, #1071) - 9 hours quiet, same as the 20:02Z measurement found. The quiet window the ruling names is a sustained week (through 2026-12-23); one afternoon remains short of it.\n- **Hard-edit trigger (dispatch contract):** not met - no commit since `1af2eae` touched the `case \"$mode\"` arm set, the unknown-mode error string, or `check_mode_arm_lockstep.py`.\n- The claim mark I placed at 20:18Z was taken to re-measure, not to start the split; it lapses on its own at 22:18Z and no work is dispatched. The #1044 gate and the lockstep invariants stay green meanwhile.\n\nNext re-measurement that matters: 2026-12-23, or immediately on the next hard edit to the dispatch contract.\n\n-- hive: agent=scanner backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.241.3-5-gd3be627fb"
+                },
+                {
+                  "createdAt": "2026-12-16T23:57:41Z",
+                  "body": "<!-- hive:scanner-note -->\nQuiet-window re-measurement (2026-12-16 23:58Z): both triggers still unmet, the split stays parked per the tracker's timing rule. The quiet window is now half a day long - the longest yet - but still short of the sustained week.\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` and its suites last changed at `1af2eae` (11:18:43Z, #1071). Zero main-side commits have touched the family in the 12.7 hours since; three repo commits landed since (#1079 postmortems index, #1080 docs, #1083 the #1082 fix - none touched the family). Rolling counts: 9 commits in the last 7 days, 6 in the last 3 days, 4 on Dec-16 itself.\n- **In the pipeline, not landed:** the architect lane's prepared branches for #1084 (the `file-alarm` mode, +345 lines across the script and a new 25-assertion suite) and #1085 (the `_reflow_safe` consolidation, 7 files) are pushed but unmerged; if either merges, the family grows again and the quiet window restarts from that landing.\n- **Hard-edit trigger (dispatch contract):** not met on main - no commit since `1af2eae` touched the `case \"$mode\"` arm set, the unknown-mode error string, or `check_mode_arm_lockstep.py`. The #1084 branch would add a 14th arm when it lands, which is exactly the \"next hard edit to the dispatch contract\" trigger the ruling names - at that point the split becomes actionable, not before.\n\nThe #1044 gate and the lockstep invariants stay green. Next checkpoint: whichever comes first of a sustained quiet week (2026-12-23 if nothing lands), the #1084-mode merge (a hard dispatch-contract edit), or the next same-day growth.\n\n---\n🐝 **Hive Agent**: `scanner` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `544ecd88c31f8f277c5ec5bc0624aef8d2b10cda`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-16T23:57:37Z -->\n\n-- hive: agent=scanner-3 backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.247.0-8-g544ecd88c"
+                },
+                {
+                  "createdAt": "2026-12-17T01:10:48Z",
+                  "body": "<!-- hive:scanner-note -->\nQuiet-window re-measurement (2026-12-17 01:10Z): both triggers still unmet, the split stays parked per the tracker's timing rule. The quiet window is now 13.9 hours - the longest yet - but still short of the sustained week.\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` and its suites last changed on main at `1af2eae` (11:18:43Z, #1071). Zero main-side commits have touched the family since; the four repo commits that landed since (#1079, #1080, #1083, #1088's base) did not touch it. Rolling counts: 8 commits in the last 7 days, 7 in the last 3 days, 4 on Dec-16 itself.\n- **In the pipeline, not landed:** the file-alarm mode (PR #1087, +345 lines, adds a 14th arm) and the `_reflow_safe` consolidation (PR #1088, test-side only) are open and CI-green but unmerged. If #1087 merges, the arm set grows to 14 and the unknown-mode error string changes with it - that is the \"next hard edit to the dispatch contract\" trigger the ruling names, and at that point this tracker's split half becomes actionable, not before.\n- **Hard-edit trigger (dispatch contract):** not met on main - no commit since `1af2eae` touched the `case \"$mode\"` arm set, the unknown-mode error string, or `check_mode_arm_lockstep.py`. Main still carries 13 arms; the error string at line 1371 of the PR #1087 branch names 14 only on that branch.\n\nThe #1044 gate and the lockstep invariants stay green. Next checkpoint: whichever comes first of a sustained quiet week (2026-12-23 if nothing lands), the PR #1087 merge (a hard dispatch-contract edit), or the next same-day growth.\n\n---\n🐝 **Hive Agent**: `scanner` | **Instance:** `hosted-kubestellar-console-4vkt` | **SHA:** `54b478abb77bdb3b558da6d164e8912d61ebc6fd`\n<!-- hive:origin hive=hosted-kubestellar-console-4vkt at=2026-12-17T01:10:44Z -->\n\n-- hive: agent=scanner-2 backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.248.2"
+                },
+                {
+                  "createdAt": "2026-12-17T02:29:38Z",
+                  "body": "<!-- hive:scanner-note -->\nQuiet-window re-measurement (2026-12-17 02:30Z): both triggers still unmet, the split stays parked per the tracker's timing rule. The quiet window is now 15.2 hours - still short of the sustained week (through 2026-12-23).\n\n- **Growth (the quiet test):** `scripts/workflow_failure_notify.sh` last changed on main at `1af2eae` (11:18:43Z Dec-16). Zero main-side commits have touched the script since. The `_reflow_safe` consolidation (PR #1088) merged at 01:24Z tonight but touched none of the notify family's files (its seven files are the doc-drift test scripts and CHANGELOG), so it does not restart the window.\n- **In the pipeline, not landed:** the file-alarm mode (PR #1087, +345 lines, adds a 14th dispatch arm) is still open, CI-green, awaiting review. If it merges, the arm set grows to 14 and the unknown-mode error string changes with it - that is the \"next hard edit to the dispatch contract\" trigger the ruling names, and at that point this tracker's split half becomes actionable, not before.\n- **Hard-edit trigger (dispatch contract):** not met on main - no commit since `1af2eae` touched the `case \"$mode\"` arm set, the unknown-mode error string, or `check_mode_arm_lockstep.py`. Main still carries 13 arms.\n\nThe #1044 gate and the lockstep invariants stay green. Next checkpoint: whichever comes first of a sustained quiet week (2026-12-23 if nothing lands), the PR #1087 merge (a hard dispatch-contract edit), or the next same-day growth.\n\n-- hive: agent=scanner-3 backend=litellm model=rits/zai-org/glm-5-3 claude=2.1.337 hive_version=6.248.2"
+                },
+                {
+                  "createdAt": "2026-12-17T03:25:04Z",
+                  "body": "<!-- hive:claim who=scanner-2 kind=agent hive=hosted-kubestellar-console-4vkt at=2026-12-17T03:25:03Z until=2026-12-17T05:25:03Z -->\n🛠️ Hive agent `scanner-2` (hive hosted-kubestellar-console-4vkt) started work on this issue at 2026-12-17T03:25:03Z. A pull request referencing this issue supersedes this mark; it lapses on its own at 2026-12-17T05:25:03Z if none appears."
+                }
               ]
             }
           },
@@ -425,13 +1094,39 @@
             "title": "RFC: context-bound evidence for candidate remedy relationships",
             "url": "https://github.com/doobidoo/mcp-memory-service/issues/1580",
             "updatedAt": "2026-12-17T03:24:19Z",
-            "repository": { "nameWithOwner": "doobidoo/mcp-memory-service" },
+            "repository": {
+              "nameWithOwner": "doobidoo/mcp-memory-service",
+              "isArchived": false,
+              "pushedAt": "2026-12-16T18:38:02Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "help wanted" },
                 { "name": "feature" },
                 { "name": "rfc" },
                 { "name": "memory-reasoning" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-10-20T17:02:55Z",
+                  "body": "This covers what an RFC here needs: problem, alternatives, compatibility and a bounded first PR. The baseline section matches current main. On the design question: yes, A is the right first step. B stays the later projection if observation volume or provenance queries outgrow an edge document. I checked the persistence claim: `store_association` does write with `INSERT OR REPLACE` (`storage/graph.py:238` and `:247`), so the merge-by-observation-ID writer is a hard requirement, not a nicety.\n\nThree gaps to close in the RFC before a PR:\n\n1. **The write path is not named.** \"Through the existing write boundary\" has nothing to attach to: today the only code that writes edges is consolidation's inference via `store_association`. Both tools the RFC touches, `memory_graph` and `memory_explore`, are annotated `readOnlyHint: True`, and that annotation decides the OAuth scope. Adding a write action to `memory_graph` would move every client that uses it today into write scope, so that is not an option. The RFC needs to say which call records an observation (a new write tool, or a REST endpoint) and what it validates at the boundary: the edge must exist, the ordered hashes must match it, the vocabulary must be known.\n\n2. **The producer is not named.** With automatic evidence creation out of scope, the matcher only ever sees what someone records by hand. Please describe the intended flow concretely: an agent tries a remedy in a sandbox, then records the outcome against the edge, with the call it makes. Without that, the first PR ships a matcher with no data in practice, and the acceptance run would be the only time it ever sees an observation.\n\n3. **Backend scope.** Edges are persisted by two implementations: `storage/graph.py` (sqlite-vec, and the local side of hybrid) and `storage/milvus_graph.py`. Either the first PR implements the merging writer for both, or Milvus explicitly reports applicability as unknown and rejects the write with a clear error. Say which.\n\nEverything else stands as written, including the required cases and the no-improvement control. Next step is yours: amend the RFC with the write call, the producer flow and the backend scope, then the first PR as described in section 4.\n"
+                },
+                {
+                  "createdAt": "2026-11-08T07:42:12Z",
+                  "body": "@Dedale-Project are you still working on this? It has been quiet here since 2026-10-30. If you need more time, a short note is enough and the clock resets. Without an answer in 2 days I'll remove the assignment so someone else can pick it up.\n"
+                },
+                {
+                  "createdAt": "2026-12-10T06:49:58Z",
+                  "body": "@Dedale-Project I've removed the assignment, as announced on 8 November. The RFC itself stands, and so does [my answer of 20 October](https://github.com/doobidoo/mcp-memory-service/issues/1580#issuecomment-6296496196): option A is the first step, B stays the later projection.\n\nIf you want to continue, a short note here is enough and it is yours again. Otherwise the first PR as scoped in the RFC is open for someone else. This one is not on automatic claims: comment here with your plan and wait for the assignment.\n"
+                },
+                {
+                  "createdAt": "2026-12-17T03:24:19Z",
+                  "body": "@doobidoo I'd like to take the first PR here. The three gaps, against main at 53a5293c:\n\n1. **Write path.** A new action on `memory_graph`, `record_evidence`. You ruled that out on 20 October because a write action would move every client of the tool into write scope. That has changed: the tool is annotated `readOnlyHint: False` (`tools/registry.py:1001`), scope is decided per action (`server_impl.py:1681`), and `extract_entities` already needs write. The new action goes outside `GRAPH_READ_ACTIONS` and gets the same gate, so read actions still work on a read token and the call grants nothing new. REST only reads the graph (two analytics routes), so the write belongs in the tool.\n\n   The call takes `remedy_hash` and `error_hash`, and is refused unless a `fixes` edge exists in that order, source → target as stored. The reversed pair is refused too; it is a different claim. It also refuses an outcome outside the five values, a fact outside the vocabulary, and an ID that exists with different content. The same ID with the same content writes nothing, and the call says so.\n\n2. **Producer.** An agent hits \"database is locked\" and has the error memory's hash from `memory_search`. It calls `memory_explore` with `context`: that hash and the facts it can see, the extended result code and the phase of its own transaction. The remedies come back marked `matches`, `mismatches` or `unknown`. It tries one in a sandbox, then calls `record_evidence` with the outcome, the conditions it checked and a reference to the log. Nothing is recorded before that call, so the matcher has no data until someone makes it. The acceptance run in the PR will be the first evidence it sees.\n\n3. **Backend scope.** sqlite-vec gets the writer. Milvus refuses the call with a clear error and reads as `unknown`, because its `store_association` is an upsert by edge id (`milvus_graph.py:629`) with no transaction behind it, and refusing a conflicting ID needs one.\n\nIn the PR, `GraphStorage.record_evidence` is one `UPDATE` of the metadata column under the existing lock. The namespace is `metadata.applicability_v1`, keyed by the caller's ID. `store_association` carries a stored `applicability_v1` into what it writes, so re-inference keeps it. Its eight callers do not change; the cost is one indexed read per edge write. The matcher is a pure function, and the vocabulary starts with two facts from the RFC's SQLite case, `sqlite.extended_code` and `sqlite.transaction_phase`.\n\nTwo things are my own choice; say if you want either the other way. I named the action `record_evidence` rather than `record_observation`, since an observation is a memory type in the ontology and \"an observation on a `fixes` edge\" reads two ways. For the view, with `context`, each `top_chunks` entry that is a remedy of the named error gets an `applicability` field, and the list is ordered matches, unknown, mismatches. No candidate is added or removed, and without the argument nothing changes. If the remedies of the named error should join the view whatever retrieval returned, I would do that instead; the RFC leaves it open.\n\nThe RFC also predates #1887: typed edges are off by default, so a default store has no `fixes` edge to attach evidence to. The fixture seeds its own and the PR leaves the switch alone.\n\nFor tests, the matcher goes against its truth table and the storage cases run on a real sqlite-vec file. There is also a read-scoped caller refused on the new action, `memory_explore` unchanged without the argument, and red on `main`, green on the branch. The RFC's SQLite schedules get run for real as the sandbox attempt. I'll wait for the assignment.\n"
+                }
               ]
             }
           },
@@ -440,36 +1135,108 @@
             "title": "docs(chaos): demonstrate deterministic rate-limit retries and jitter offline",
             "url": "https://github.com/Hoaiduc195/rhinotape/issues/290",
             "updatedAt": "2026-12-17T03:24:07Z",
-            "repository": { "nameWithOwner": "Hoaiduc195/rhinotape" },
-            "labels": { "nodes": [{ "name": "documentation" }, { "name": "help wanted" }] }
+            "repository": {
+              "nameWithOwner": "Hoaiduc195/rhinotape",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:17:06Z"
+            },
+            "labels": { "nodes": [{ "name": "documentation" }, { "name": "help wanted" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:24:07Z",
+                  "body": "I'd like to take this one. I'll add an offline example under examples/ that replays a 429 followed by success from a synthetic cassette, captures the Retry-After wait without sleeping, shows seeded jitter and how to reset the sequence, link it from the README, and add an offline smoke test asserting the status sequence, retry delay, and reproducibility with fresh hooks."
+                }
+              ]
+            }
           },
           {
             "number": 138,
             "title": "Add required affinity terms removal rule",
             "url": "https://github.com/aniketatgithub/oncall-skills/issues/138",
             "updatedAt": "2026-12-17T03:23:41Z",
-            "repository": { "nameWithOwner": "aniketatgithub/oncall-skills" },
-            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "change-safety" }] }
+            "repository": {
+              "nameWithOwner": "aniketatgithub/oncall-skills",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T02:59:36Z"
+            },
+            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "change-safety" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-17T03:23:40Z",
+                  "body": "I'd like to take this one. I'll add the affinity-required-terms-removed rule (medium) for nodeAffinity/podAntiAffinity when required terms disappear while the affinity key remains, keep the safe controls clean, and add the unit tests plus risk-rules.md entry described in the acceptance criteria."
+                }
+              ]
+            }
           },
           {
             "number": 152,
             "title": "Exporter complains about multiple root bones in a Rigify armature, even if these bones are not included",
             "url": "https://github.com/DarklightGames/io_scene_psk_psa/issues/152",
             "updatedAt": "2026-12-17T03:23:23Z",
-            "repository": { "nameWithOwner": "DarklightGames/io_scene_psk_psa" },
-            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "good first issue" }] }
+            "repository": {
+              "nameWithOwner": "DarklightGames/io_scene_psk_psa",
+              "isArchived": false,
+              "pushedAt": "2026-12-15T06:27:45Z"
+            },
+            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "good first issue" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-07-16T17:48:21Z",
+                  "body": "This is technically expected behavior because the add-on is walking up the hierarchy and including the parent chain of bones for each bone that's included in the export. This was a simplifying implementation decision that worked for the rig hierarchies I was using it for, but breaks when using Rigify.\n\nA true fix would be to effectively re-parent the bones to the nearest bone in the hierarchy that's included in the export.\n\nI am not actively maintaining this add-on anymore (see [here](https://github.com/DarklightGames/io_scene_psk_psa#important-notice)), so I will not be able to work on this, but this would be a good first issue for a new maintainer."
+                },
+                {
+                  "createdAt": "2026-12-15T06:42:59Z",
+                  "body": "@Artifechs I'm finally getting around to this. Do you have an example file I can use as a testbed for getting a fix ready for this? Doesn't have to be crazy; just your rig and a mesh is all I need."
+                },
+                {
+                  "createdAt": "2026-12-17T03:22:33Z",
+                  "body": "@cmbasnett Yeah sure, [here](https://gitgud.io/artifechs/dxg-lib-src/-/raw/main/Models/Humans.blend?ref_type=heads&inline=false) it is. Thanks for revisiting this issue. It's got a fair few meshes in there, but you can just focus on, say, GM_Trench, for instance."
+                }
+              ]
+            }
           },
           {
             "number": 2364,
             "title": "SQLite FTS misses Russian inflections in plain text queries",
             "url": "https://github.com/basicmachines-co/basic-memory/issues/2364",
             "updatedAt": "2026-12-17T03:20:52Z",
-            "repository": { "nameWithOwner": "basicmachines-co/basic-memory" },
+            "repository": {
+              "nameWithOwner": "basicmachines-co/basic-memory",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:33:43Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "help wanted" },
                 { "name": "needs investigation" },
                 { "name": "blocked" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-15T15:28:48Z",
+                  "body": "Why does «машинами» miss «машина»? With the `unicode61` tokenizer, the query becomes the prefix `машинами*`, and a prefix can only match words that are *longer* than the query, never the shorter base form. Query-side stem expansion fixes the common case. I tested it against a small Russian set, though, and it has two failure modes worth covering in the regression test. A Snowball-stemmed column in the index avoids both.\n\nScript below (SQLite 3.46.1, the same `tokenize='unicode61 tokenchars 0x2F'` that `search_index` uses, `snowballstemmer` 3.2.1). It compares today's behavior, query-side expansion (what you describe), an extra stemmed column, and both together:\n\n```python\n# pip install snowballstemmer   (tested: Python 3.13, SQLite 3.46.1, snowballstemmer 3.2.1)\nimport re, sqlite3, snowballstemmer\n\nstem = snowballstemmer.stemmer(\"russian\").stemWord\nwords = lambda s: re.findall(r\"\\w+\", s.lower())\n\ndocs = {\n    1: \"В архиве сохранена машина.\",\n    2: \"Архитектура системы описана в README.\",\n    3: \"Ёлка стоит в углу.\",\n    4: \"Кот спит на диване.\",\n    5: \"Который час?\",\n    6: \"Через два дня релиз.\",\n}\nqueries = {  # query -> rows that should match\n    \"машинами\": {1}, \"архивы\": {1}, \"архив\": {1}, \"сохранены\": {1},\n    \"елки\": {3}, \"кота\": {4}, \"день\": {6},\n}\n\ndb = sqlite3.connect(\":memory:\")\n# body: what Basic Memory indexes today. stems: one extra column with Snowball stems.\ndb.execute(\"CREATE VIRTUAL TABLE t USING fts5(body, stems, tokenize='unicode61 tokenchars 0x2F')\")\nfor rowid, text in docs.items():\n    db.execute(\"INSERT INTO t(rowid, body, stems) VALUES (?, ?, ?)\",\n               (rowid, text, \" \".join(stem(w) for w in words(text))))\n\ndef run(match):\n    return {r for (r,) in db.execute(\"SELECT rowid FROM t WHERE t MATCH ?\", (match,))}\n\nstrategies = {\n    \"A today: body:q*\":                lambda q: f'body:\"{q}\"*',\n    \"B query stem: body:q* OR body:s*\": lambda q: f'body:\"{q}\"* OR body:\"{stem(q)}\"*',\n    \"C stem column: stems:s\":           lambda q: f'stems:\"{stem(q)}\"',\n    \"D both: body:q* OR stems:s\":       lambda q: f'body:\"{q}\"* OR stems:\"{stem(q)}\"',\n}\nfor name, build in strategies.items():\n    hit = wrong = 0\n    misses = []\n    for q, want in queries.items():\n        got = run(build(q))\n        hit += bool(got & want)\n        wrong += len(got - want)\n        if not got & want:\n            misses.append(q)\n    print(f\"{name:36} found {hit}/{len(queries)}  wrong rows {wrong}  missed {misses}\")\n```\n\n```text\nA today: body:q*                     found 1/7  wrong rows 0  missed ['машинами', 'архивы', 'сохранены', 'елки', 'кота', 'день']\nB query stem: body:q* OR body:s*     found 5/7  wrong rows 2  missed ['елки', 'день']\nC stem column: stems:s               found 5/7  wrong rows 0  missed ['архив', 'день']\nD both: body:q* OR stems:s           found 6/7  wrong rows 0  missed ['день']\n```\n\nWhat the misses and wrong rows are:\n\n- **Short stems over-match with query-side expansion.** Snowball reduces «архив» to `арх`, so `арх*` also matches «Архитектура», and «кота» → `кот*` matches «Который». A minimum stem length helps, but it can't tell `кот` from `котор`.\n- **ё vs е.** `unicode61` folds case for Cyrillic («МАШИНА» matches «машина»), but it doesn't fold ё to е, so «елки» never matches «Ёлка» in the body column, stemmed or not. Snowball outputs е, so the stems column handles it for free.\n- **The stemmer isn't consistent between a word and its inflections.** «архив» → `арх`, but «архиве» → `архив`. That's why the stems column alone (C) misses «архив», and why keeping the original prefix term as an OR branch (D) matters.\n- **Stem alternations are out of reach for any stemmer:** «день» → `ден`, «дня» → `дня`. That would need a lemmatizer (pymorphy-style) or synonyms. I'd leave it out of scope and list it in the test as a known miss.\n\nIf you take the optional implementation, D is the one I'd ship. Stem only Cyrillic tokens into the extra column (Snowball's Russian stemmer doesn't belong on English or code tokens). Keep the surface-form prefix branch so quoted phrases and the existing behavior don't change, and skip stemming for quoted terms and explicit operators, as your local patch already does. It does need a reindex, because existing rows have no stems. For the regression test, the seven queries above cover the four cases: plain inflection, short-stem over-match, ё/е, and the alternation that's expected to miss."
+                },
+                {
+                  "createdAt": "2026-12-16T21:05:31Z",
+                  "body": "Thanks for the report and the comparison cases. We’re investigating this by testing the Russian examples with SQLite text search, semantic search and hybrid search using our current multilingual model. We’ll check both missed matches and unrelated results, including the short stems and ё/е cases.\n\nWe’ll evaluate text-only search separately, since users without embeddings still encounter the original limitation. We haven’t decided on stemming or an index change yet."
+                },
+                {
+                  "createdAt": "2026-12-17T03:04:17Z",
+                  "body": "@j2h4u, yes, we'd welcome a PR for opt-in stemming in SQLite text search. Thanks for offering to work on it, and thanks @kapilan-spec for the comparison cases.\n\nWe reproduced the miss on Core. On the six-note fixture, plain text search found the intended note for only one of the seven single-word queries. Multilingual embeddings helped on some queries, but lowering the similarity threshold also surfaced unrelated notes. We'd like to keep this focused on text search.\n\nHere's the scope we'd review:\n\n- Start with Russian and make the language an explicit opt-in. Keep existing behavior unchanged by default and leave embedding settings alone.\n- Preserve quoted phrases and explicit search operators. Keep language-specific logic isolated so another language can be added later.\n- Exercise the real SQLite search path. Include the original `машинами` → `машина` case, the ё/е examples, and negative controls such as `кота` matching `Кот` without pulling in `Который`. Show the results with the option on and off, including any known misses.\n- Document how to enable it and any dependency, indexing or rebuild costs.\n\nA draft PR is welcome. If the design needs an index format change, please outline the tradeoffs here first so we can agree on the approach before you invest in a migration. Our [contributing guide](https://github.com/basicmachines-co/basic-memory/blob/main/CONTRIBUTING.md) covers commit sign-off and the CLA."
+                }
               ]
             }
           },
@@ -478,12 +1245,40 @@
             "title": "Add standards mapping: Business-Logic",
             "url": "https://github.com/OWASP/OWASP-Hunting/issues/369",
             "updatedAt": "2026-12-17T03:20:44Z",
-            "repository": { "nameWithOwner": "OWASP/OWASP-Hunting" },
+            "repository": {
+              "nameWithOwner": "OWASP/OWASP-Hunting",
+              "isArchived": false,
+              "pushedAt": "2026-12-16T14:36:06Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "documentation" },
                 { "name": "good first issue" },
                 { "name": "mcp" }
+              ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                { "createdAt": "2026-12-15T12:52:35Z", "body": "/take-pr" },
+                {
+                  "createdAt": "2026-12-15T12:52:46Z",
+                  "body": "@shichen521 is now assigned to this issue."
+                },
+                {
+                  "createdAt": "2026-12-15T12:52:57Z",
+                  "body": "This README on main has no `## References` section (headings: ## Description, ## Common Issues, ## Common Attack Vectors, ## Testing Approach, ## Remediation, ## Payloads, ## Additional Payloads ). The issue says not to add a new section, so the mapping cannot be added as specified. Unassigning with `/unassign-me` to leave this for maintainers; happy to finish once a References section exists or the instructions change."
+                },
+                { "createdAt": "2026-12-15T12:52:58Z", "body": "/unassign-me" },
+                {
+                  "createdAt": "2026-12-15T12:53:16Z",
+                  "body": "@shichen521 has been unassigned from this issue."
+                },
+                {
+                  "createdAt": "2026-12-17T03:20:44Z",
+                  "body": "I checked `Business-Logic/README.md` on `main` and noticed it doesn't currently have a `## References` section.\n\nSince the issue asks us not to add a new section, could you clarify whether we should add a `## References` section or place the OWASP mapping under an existing section?\n\nHappy to work on this once clarified!"
+                }
               ]
             }
           },
@@ -492,58 +1287,90 @@
             "title": "Feature request: `import claude-code` for Claude Code session transcripts",
             "url": "https://github.com/basicmachines-co/basic-memory/issues/1527",
             "updatedAt": "2026-12-17T03:20:37Z",
-            "repository": { "nameWithOwner": "basicmachines-co/basic-memory" },
-            "labels": { "nodes": [{ "name": "help wanted" }, { "name": "blocked" }] }
+            "repository": {
+              "nameWithOwner": "basicmachines-co/basic-memory",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:33:43Z"
+            },
+            "labels": { "nodes": [{ "name": "help wanted" }, { "name": "blocked" }] },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-10-04T14:19:59Z",
+                  "body": "@rockad I’m building GFT Map and studying what people need after preserving their conversations. Your read-back limit example makes the downstream task important.\n\nWhat was the last question you tried to answer from an imported session, and did the search snippet plus note give you enough context? What, if anything, did you still have to recover manually? A non-sensitive description is enough; no transcript needed.\n"
+                },
+                {
+                  "createdAt": "2026-10-04T16:58:03Z",
+                  "body": "Hi @CoralLips 👋\n\nHere is a practical example from real usage:\n\n**1. The question tried to be answered:**  \nLooking up past benchmark notes and decision rationale when comparing LLM memory engines (Basic Memory vs. `mcp-memory-service` vs. Graphiti)—specifically why `mcp-memory-service` was disqualified (silent edit discards) and why Graphiti was rejected (cost and silent hangs).\n\n**2. Did the search snippet + note give enough context?**  \n- **With unsliced, raw transcripts (>60k chars):** The `search_notes` snippet correctly identified the session and heading, but running `read_note` failed outright because the note payload exceeded the MCP client's tool-result character budget (refused at ~62k chars). \n- **With sliced & filtered notes (tool noise removed, split by turns/`###` headings):** The `search_notes` snippet pinpointed the exact `###` section, and a single `read_note` call returned 100% of the required decision context comfortably under the client budget limit.\n\n**3. What had to be recovered manually?**  \nWhen hitting the payload limit on raw transcripts, we had to drop to terminal tools (`rg`, `cat`, or a JSONL parser) directly on disk to read the turns surrounding the search snippet. Session slicing completely eliminated that manual step."
+                },
+                {
+                  "createdAt": "2026-10-04T17:09:40Z",
+                  "body": "Thanks, @rockad. For this benchmark-decision lookup, slicing and filtering made the existing search + note workflow sufficient and removed the manual terminal step. That is a useful case where the current approach already meets the need. I appreciate the concrete before/after.\n"
+                },
+                {
+                  "createdAt": "2026-12-17T00:53:21Z",
+                  "body": "Hey @rockad, thanks for the detailed write-up and for offering to contribute. We'd be happy to review a PR for this!\n\nI think `bm import claude-code` makes sense as a separate importer alongside our existing Claude export importer.\n\nHere’s what we’d like to see in the first version.\n\n- **Explicit imports.** Let users specify the source file or directory and destination project. No automatic discovery or background hooks.\n- **Conversation only.** Import human and assistant messages. Exclude tool calls, tool results, thinking blocks, system messages, and subagents.\n- **Idempotent imports.** Avoid duplicating replayed turns across resumed sessions or repeated imports. Keep independent sessions with the same title distinct.\n- **Consistent output.** Follow the existing conversation note format and reuse existing importer infrastructure where practical.\n- **Large sessions.** Our `bm_read` tool now supports line ranges and token budgets, so we can avoid introducing custom note splitting initially.\n- **Testing.** Include synthetic fixtures covering the edge cases you've identified. Please don't include real transcripts.\n\nWe already have some transcript extraction logic in [`src/basic_memory/cli/commands/hook.py`](https://github.com/basicmachines-co/basic-memory/blob/main/src/basic_memory/cli/commands/hook.py) that may be useful.\n\nPlease follow our [contribution guidelines](https://github.com/basicmachines-co/basic-memory/blob/main/CONTRIBUTING.md), including DCO and CLA requirements.\n\nHappy to discuss the design before you get too far into it."
+                }
+              ]
+            }
           },
           {
             "number": 425,
             "title": "Feature (design first): containerised and cluster-scale simulation",
             "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/425",
             "updatedAt": "2026-12-17T03:20:31Z",
-            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
+            "repository": {
+              "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist",
+              "isArchived": false,
+              "pushedAt": "2026-12-17T03:18:33Z"
+            },
             "labels": {
               "nodes": [
                 { "name": "enhancement" },
                 { "name": "help wanted" },
                 { "name": "simulation" }
               ]
+            },
+            "assignees": { "totalCount": 0 },
+            "closingPullRequests": { "nodes": [] },
+            "recentActivity": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T09:29:05Z",
+                  "body": "Hi @aatmaj28  can i work on this please "
+                },
+                {
+                  "createdAt": "2026-12-16T15:45:23Z",
+                  "body": "Thanks @shlokgour and @Rajratna-D. #425 builds on #422's seeds and #424's pinned image, so it waits until their first milestones land. shlokgour's design (posted on #423) is noted, but they're on #424 first. @Rajratna-D, if you're interested once you're free, please post a design comment that answers the questions above.\n"
+                },
+                {
+                  "createdAt": "2026-12-16T16:03:44Z",
+                  "body": "Hi @aatmaj28, Thankyou for this \nI am working on it and i will send you the response, please give me some time "
+                },
+                {
+                  "createdAt": "2026-12-16T16:26:51Z",
+                  "body": "Hi @aatmaj28, here is a design proposal for **#425** .\n\n### Starting Milestone & PR Plan\n- **Start with Milestone 1:** Implement the `deeplense-docker` simulation backend using mocked subprocess tests so the container execution path and return contract are established cleanly first.\n- **Follow-up PRs:**\n  - **Milestone 2:** Add `DLENS_SEED` and `DLENS_INDEX` environment injection (using the shared deterministic seeding scheme from **#422**) and optional `N x H x W` stack output support.\n  - **Milestone 3:** Add optional container image support (`Apptainer` / `Singularity`) and per-task seeds derived from `SLURM_ARRAY_TASK_ID` in Slurm scripts (aligned with **#422**, keeping dry-run as default).\n  - **Milestone 4:** Cluster validation and write-up if a Slurm + Apptainer/Singularity environment is available.\n\n### Target Files\n- `src/dlens/tools/_sim_backends.py`\n- `src/dlens/tools/_sandbox.py`\n- `src/dlens/agents/_simulation_codegen.py`\n- `src/dlens/tools/_slurm.py`\n- Shared seed derivation helper/module introduced in **#422** (if extracted)\n- Corresponding test modules under `tests/`\n\n### Backward-Compatible Defaults\n- `deeplense-docker` is an explicit backend option; `auto` and existing `DeepLensBackend` behavior stay unchanged.\n- `DLENS_SEED` and `DLENS_INDEX` are passed only when requested; when omitted, existing unseeded/default behavior is preserved.\n- Output validation keeps requiring a 2-D array by default unless stack mode is explicitly enabled.\n- New `SlurmJobConfig` fields default to `None`, and Slurm scripts remain dry-run only with no automatic job submission.\n- Frozen release tags and committed files in `docs/` remain untouched.\n\n### Design Answers\n1. **Trusted generator script I/O & isolation:** Use a fixed, version-controlled generator script shipped inside the repository/image rather than LLM-generated code. Pass explicit parameters/flags and environment variables (`DLENS_SEED`, `DLENS_INDEX`, and output path) while retaining existing sandbox isolation/security constraints, and return the resulting image array(s) plus run metadata.\n2. **Safe stack read-back (`_sandbox.py`):** Validate output paths inside the run/work directory first, reject symlinks or path traversal outside the allowed boundary, enforce byte size caps before/during loading (`allow_pickle=False` unless strictly required and safely bounded), and check array dimensions, shape, dtype, and finiteness (`NaN`/`Inf`).\n3. **Seed alignment with #422:** Reuse the exact deterministic seed derivation rule from **#422** to map `(base_seed, sample_index)` and `(base_seed, SLURM_ARRAY_TASK_ID)` into child seeds without collisions across Slurm array jobs or batched `N x H x W` stack runs. Include parity tests verifying that identical base seeds and indices produce identical outputs across in-process, `deeplense-docker`, and Slurm array configurations.\n\n### Environment / Tooling Needed\n- **Docker** for containerised simulation runs and local verification (alongside unit tests with mocked subprocesses).\n- **Slurm with Apptainer or Singularity** for live cluster execution in Milestone 4.\n\nI'd be happy to take this up and start with Milestone 1. Please let me know if this approach looks good or if you'd like me to make any changes before getting started. I'd appreciate the opportunity to work on this!"
+                },
+                {
+                  "createdAt": "2026-12-16T16:27:01Z",
+                  "body": "Hi @aatmaj28, thanks for keeping me in mind for #425. I have Docker Desktop running locally now and checked through `_sim_backends.py`, `_sandbox.py`, `_simulation_codegen.py`, `_slurm.py`, and `sandbox/Dockerfile`. Here is my design proposal for Milestones 1 to 3 once #408 wraps up and #422 M1 and #424 M1 land.\n\n### Scope and starting milestone\n\nI would like to take Milestones 1 to 3 (one PR per milestone), starting with Milestone 1 for the `deeplense-docker` backend after #422's seed signature and #424's pinned image are merged. Since I do not have access to a Slurm cluster with Apptainer or Singularity, I would leave Milestone 4 to someone with cluster access.\n\n### 1. Generator script, trust boundary, and container execution (Milestone 1)\n\n`DockerSandbox.run(code)` writes caller code to `/work/prog.py` and runs it. `DeepLensDockerBackend` should stay separate and never accept or execute caller or LLM-supplied Python.\n\nInstead, I will add a fixed script, `sandbox/render_deeplense.py`, and copy it into the image in `sandbox/Dockerfile` (for example `/opt/dlens/render_deeplense.py`, owned by root and read-only to the `sandbox` user; local runs can also mount it `:ro` outside `/work`). That keeps `/work` limited to data (`config.json` and `output.npy`), with the code fixed by the pinned `#424` image.\n\nOn the host, `DeepLensDockerBackend.generate()` takes a Pydantic-validated `SimConfig` (which already enforces `extra=\"forbid\"`, `allow_inf_nan=False`, `z_source > z_halo`, and `axion_mass` for vortices) plus the optional `seed` from `#422`. It serializes only those vetted config fields to `/work/config.json` and passes `DLENS_INPUT=/work/config.json` and `DLENS_OUTPUT=/work/output.npy` as explicit `-e` flags in the `subprocess.run` argument list, with no shell interpolation.\n\nInside the Python 3.10 + `lenstronomy==1.9.2` + `pyHalo` container, `sandbox/render_deeplense.py` mirrors `DeepLensBackend.generate()` in `src/dlens/tools/_sim_backends.py`:\n- Set substructure with `make_no_sub()`, `make_old_cdm()`, or `make_vortex(vortex_mass)`.\n- For `Model_I` (150x150), call `make_source_light()` then `simple_sim()`.\n- For `Model_II` (64x64), call `set_instrument(\"Euclid\")`, `make_source_light_mag()`, then `simple_sim_2()`.\n- For `Model_III` (64x64), configure `HST(band=\"WFC3_F160W\", psf_type=\"GAUSSIAN\").kwargs_single_band()` directly (because `set_instrument(\"hst\")` is a no-op upstream), then `make_source_light_mag()` and `simple_sim_2()`.\n\nThe script collects the `N = config.num_images` arrays via `np.stack` into a `(N, H, W)` array and writes it atomically (`np.save` to `/work/.output.tmp.npy`, then `os.replace` to `/work/output.npy`) so a timeout or OOM never leaves a partial file behind.\n\nTo avoid duplicating subprocess and isolation code, I will extract an internal container-runner helper inside `src/dlens/tools/_sandbox.py` so `DeepLensDockerBackend` shares `_docker_job_root()`, `_job_dir()`, `--rm --network=none`, `#424`'s configurable image and resource limits, and the existing error mapping (`FileNotFoundError`, `TimeoutExpired`, exit code 124 for timeouts, exit code 137 for OOM). `DeepLensDockerBackend` registers under `deeplense-docker` in `get_backend()`, unpacks the `(N, H, W)` stack into `[arr[i] for i in range(N)]` so `execute_simulation()` works without edits, and accepts a configurable `timeout` for multi-image batches that run longer than 120s.\n\n### 2. Safe stack read-back under the 64 MiB cap and no-symlink rules (Milestones 1 and 2)\n\nBoth `DeepLensDockerBackend` and `DockerSandbox` continue reading `/work/output.npy` exclusively through `_read_output()` and `_output_over_limit()` in `src/dlens/tools/_sandbox.py`:\n1. `os.lstat` checks `stat.S_ISREG` to reject symlinks, directories, and special files.\n2. `os.open` passes `O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_BINARY` to block symlink races and FIFO hangs.\n3. `os.fstat(fd)` rechecks `S_ISREG` and `st_size <= _MAX_OUTPUT_BYTES` (64 MiB).\n4. `fh.read(_MAX_OUTPUT_BYTES + 1)` bounds the in-memory read even if the file grows mid-read, and `_job_dir()` cleans up `/work` right after.\n\nOn the host, the bytes are decoded with `np.load(io.BytesIO(result.output), allow_pickle=False)` without reopening any path on disk. The stack validator rejects non-`ndarray` objects (closing `.npz` archives if opened), checks `arr.dtype.kind in (\"i\", \"u\", \"f\")` before `np.isfinite`, verifies `arr.ndim == 3` and exact `(N, H, W)` dimensions when expected, and checks `np.all(np.isfinite(arr))` plus per-slice non-triviality (`arr[i].max() > arr[i].min()`).\n\nI will keep `_MAX_OUTPUT_BYTES` at 64 MiB. At `float64`, a full `Model_I` batch (`100 x 150 x 150`) is 18.0 MB (~17.2 MiB) and a `Model_II`/`Model_III` batch (`100 x 64 x 64`) is 3.28 MB (~3.1 MiB), so normal `SimConfig` batches fit well under the limit. Before starting a container (or when validating a requested stack shape), if `N * H * W * itemsize` exceeds `_MAX_OUTPUT_BYTES` (above ~372 `150x150` `float64` images, or large `numPix` stacks), the backend raises a `ValueError` telling the caller to use smaller batches instead of spawning a container that will hit `_output_over_limit()`.\n\nFor Milestone 2 in `src/dlens/agents/_simulation_codegen.py`, `validate_output(result, expected_shape=...)` keeps requiring `arr.ndim == 2` (`checks[\"is_2d\"]`) by default. I will add opt-in stack validation (`allow_stack: bool = False`, `expected_count: int | None = None`) sharing the dtype, finiteness, and non-triviality checks so 2-D codegen behavior stays unchanged.\n\n### 3. Aligning seeds with #422 across backends, sandbox, and Slurm (Milestones 1 to 3)\n\nI will follow `#422`'s approved design: derive a 32-bit `uint32` seed per image via `numpy.random.SeedSequence([base_seed, index])`, seed NumPy before rendering, and restore `np.random.get_state()` in a `finally` block. Once `#422` M1 merges, I will import or share its seed helper so the in-process and container paths use the same implementation.\n\n- Milestone 1 (`DeepLensDockerBackend`): pass `seed` in `config.json` only when set. `render_deeplense.py` seeds image `i` in `0..N-1` from `(base_seed, i)` so slice `i` of a batch matches regenerating image `i` alone with `index=i`. When `seed` is `None`, no RNG seeding happens.\n- Milestone 2 (`DockerSandbox.run` and `LocalSandbox.run`): add optional `seed: int | None = None` and `index: int | None = None` keyword arguments (along with the stack flags). Both reject booleans and negative integers. When omitted, `DLENS_SEED` and `DLENS_INDEX` stay unset (`LocalSandbox` keeps its strict `allowed_env` list and `DockerSandbox` keeps its exact `docker run` arguments).\n- Milestone 3 (`src/dlens/tools/_slurm.py`): add optional fields to `SlurmJobConfig`, all defaulting to `None` or empty: `container_image: Optional[str] = None`, `container_runtime: Optional[Literal[\"apptainer\", \"singularity\"]] = None` (defaulting to `\"apptainer\"` when an image is configured), `container_binds: list[str] = Field(default_factory=list)`, and `seed: Optional[int] = Field(default=None, ge=0)`. Validators will reject empty strings, newlines, and control characters in `container_image` and `container_binds` so `#SBATCH` or extra shell lines cannot be injected.\n  - When `seed` is set on an array job (`array_size > 1`), `render_sbatch()` exports `DLENS_SEED=<seed>` and `DLENS_INDEX=\"${SLURM_ARRAY_TASK_ID}\"` next to `DLENS_OUTPUT=\"${output_dir}/image_${SLURM_ARRAY_TASK_ID}.npy\"`. Single jobs with a seed export `DLENS_SEED=<seed>` and `DLENS_INDEX=0`.\n  - When `container_image` is set, `render_sbatch()` runs `<runtime> exec [--bind ...] <image> python <program>` instead of `python <program>`.\n  - With all new fields at their defaults, `render_sbatch()` emits the same script as today, `check_sbatch()` still passes, and `_slurm.py` keeps no submission entry point.\n\nSharing the `SeedSequence` rule does not automatically guarantee bitwise-identical pixels between a Python 3.12 host and the container's Python 3.10 + `numpy<2` + `scipy<1.14` + `astropy<6` + `lenstronomy==1.9.2` stack, since BLAS and library internals differ. After `#422` M1 and `#424` M1 land, I will run fixed-seed renders on both and verify whether they match under `np.array_equal` or document the measured difference and pinned-container scope.\n\n### 4. Planned PRs and files\n\n1. Milestone 1 (`deeplense-docker`): `sandbox/render_deeplense.py`, `sandbox/Dockerfile`, `src/dlens/tools/_sandbox.py`, `src/dlens/tools/_sim_backends.py`, and mocked-`subprocess` tests in `tests/test_sim_backends.py` and `tests/test_sandbox.py` covering command flags, config serialization, stack unpacking, malformed/non-finite/oversized/symlink failures, timeouts, and OOMs, plus a local Docker smoke run.\n2. Milestone 2 (seeded programs and stack output): `src/dlens/tools/_sandbox.py`, `src/dlens/agents/_simulation_codegen.py`, `tests/test_sandbox.py`, and `tests/test_simulation_codegen.py`.\n3. Milestone 3 (Slurm containers and array seeds): `src/dlens/tools/_slurm.py` and `tests/test_slurm.py`, staying dry-run only.\n\n### Default behavior, dependencies, and environment\n\n`get_backend(\"auto\")` remains `deeplense` then `mock`, `DLENS_SEED` and `DLENS_INDEX` stay unset by default, `validate_output()` keeps requiring 2-D arrays by default, new `SlurmJobConfig` fields default to `None` with dry-run scripts only, and committed files in `docs/` stay unchanged. No new Python dependencies are needed (`pydantic`, `numpy`, and stdlib only).\n\nAll unit tests in Milestones 1 to 3 run offline using mocked `subprocess`, `LocalSandbox`, and `check_sbatch`. I have Docker Desktop (29.10.2 with WSL 2) installed locally on Windows 11, so I can build `sandbox/Dockerfile` and verify real DeepLenseSim renders and seed checks for Milestones 1 and 2, though I do not have access to a Slurm cluster with Apptainer or Singularity for Milestone 4."
+                },
+                {
+                  "createdAt": "2026-12-16T16:29:05Z",
+                  "body": "@MonishwarCf Thankyou but i am working on this \nYou can take #457 "
+                },
+                {
+                  "createdAt": "2026-12-17T03:20:31Z",
+                  "body": "Thanks @MonishwarCf and @Rajratna-D for the two designs. #425 builds on #422's seeds (#465) and #424's pinned image (#472), so it waits until those land; we'll choose between the designs then. To clear up one thing: #457 is reserved, so it isn't available.\n"
+                }
+              ]
             }
-          },
-          {
-            "number": 7,
-            "title": "Optional exact tokenizers for open-weight model families",
-            "url": "https://github.com/metraflaxtech-png/repoweight/issues/7",
-            "updatedAt": "2026-12-17T03:20:30Z",
-            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
-            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
-          },
-          {
-            "number": 6,
-            "title": "MCP server mode: let agents ask what to read under a token budget",
-            "url": "https://github.com/metraflaxtech-png/repoweight/issues/6",
-            "updatedAt": "2026-12-17T03:20:25Z",
-            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
-            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
-          },
-          {
-            "number": 5,
-            "title": "repoweight diff: how many tokens does a branch or PR add?",
-            "url": "https://github.com/metraflaxtech-png/repoweight/issues/5",
-            "updatedAt": "2026-12-17T03:20:20Z",
-            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
-            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
-          },
-          {
-            "number": 4,
-            "title": "Treemap: keyboard navigation and accessibility",
-            "url": "https://github.com/metraflaxtech-png/repoweight/issues/4",
-            "updatedAt": "2026-12-17T03:20:15Z",
-            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
-            "labels": { "nodes": [{ "name": "accessibility" }, { "name": "good first issue" }] }
           }
         ]
       },
-      "rateLimit": { "cost": 1 }
+      "rateLimit": { "cost": 2 }
     }
   }
 }

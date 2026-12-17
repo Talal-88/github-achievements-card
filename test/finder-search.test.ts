@@ -9,6 +9,7 @@ import {
 } from '../src/github/queries.js';
 import { fakeFetch, jsonResponse } from './helpers/fetch.js';
 import { fixtureResponse, loadFixture } from './helpers/fixtures.js';
+import { issueNode } from './helpers/issues.js';
 
 function clientAnswering(...responses: Response[]) {
   const github = fakeFetch(...responses);
@@ -17,14 +18,7 @@ function clientAnswering(...responses: Response[]) {
 
 /** An issue in octo/repo updated at the given time. */
 function issue(number: number, updatedAt: string): IssueNode {
-  return {
-    number,
-    title: `Issue ${number}`,
-    url: `https://github.com/octo/repo/issues/${number}`,
-    updatedAt,
-    repository: { nameWithOwner: 'octo/repo' },
-    labels: { nodes: [{ name: 'good first issue' }] },
-  };
+  return issueNode(number, { updatedAt });
 }
 
 describe('the issue search query', () => {

@@ -17,6 +17,22 @@ is:issue is:open label:"good first issue","help wanted" language:"<language>"
 no:assignee -linked:pr archived:false -user:<you> sort:updated-desc
 ```
 
-That is open issues with either label, that nobody is assigned to and no pull request is linked to, in repositories that are not archived and are not yours. It reads the 20 most recently updated issues for each language, and lists an issue found in two languages once. The searches for all languages go in one request, which cost 1 point for two languages, measured on 2026-12-17.
+That is open issues with either label, that nobody is assigned to and no pull request is linked to, in repositories that are not archived and are not yours. It reads the 20 most recently updated issues for each language, and lists an issue found in two languages once. The searches for all languages go in one request, together with what the checks below need. It cost 2 points for two languages, measured on 2026-12-17 with `npm run record-fixtures`.
 
 Language names can only use letters, digits, spaces and the signs `+ # . ' -`, so a name cannot change the search.
+
+## Is it still free?
+
+The search can't see everything, and its index can lag behind, so the finder checks each issue it finds and leaves it out when:
+
+| Check        | Leaves out an issue when                                                                     |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| Assigned     | someone is assigned to it                                                                    |
+| Pull request | an open pull request will close it, or an open pull request mentioned it in the last 30 days |
+| Archived     | its repository is archived                                                                   |
+| Inactive     | its repository had no push in the last 90 days                                               |
+| Claimed      | a comment from the last 14 days claims it                                                    |
+
+It reads the latest 20 comments and mentions of each issue. A claim is a phrase such as "I'd like to work on this", "Can I take this?", "Please assign this to me", "I'm on it" or `/assign`. The full list is in [`src/finder/claims.ts`](../src/finder/claims.ts), and the time limits are in [`src/finder/filters.ts`](../src/finder/filters.ts).
+
+The phrases lean toward finding a claim. A comment that only asks "Is anyone working on this?" counts too, so an issue that may be free can be left out. The other way round, the finder would suggest issues someone is already doing, which wastes more of a newcomer's time.

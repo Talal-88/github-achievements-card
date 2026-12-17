@@ -232,6 +232,9 @@ export function languagesVariables(login: string): LanguagesVariables {
 /** How many open issues each language's search reads. */
 export const ISSUES_PER_LANGUAGE = 20;
 
+/** How many of an issue's latest comments and mentions the finder reads. */
+export const TIMELINE_SAMPLE = 20;
+
 /** The labels the finder looks for. An issue with either one matches. */
 export const ISSUE_LABELS = ['good first issue', 'help wanted'] as const;
 
@@ -254,10 +257,36 @@ export function issueSearchQuery(languageCount: number): string {
           updatedAt
           repository {
             nameWithOwner
+            isArchived
+            pushedAt
           }
           labels(first: 10) {
             nodes {
               name
+            }
+          }
+          assignees(first: 1) {
+            totalCount
+          }
+          closingPullRequests: closedByPullRequestsReferences(first: 5, includeClosedPrs: false) {
+            nodes {
+              state
+            }
+          }
+          recentActivity: timelineItems(last: ${TIMELINE_SAMPLE}, itemTypes: [ISSUE_COMMENT, CROSS_REFERENCED_EVENT]) {
+            nodes {
+              ... on IssueComment {
+                createdAt
+                body
+              }
+              ... on CrossReferencedEvent {
+                createdAt
+                source {
+                  ... on PullRequest {
+                    state
+                  }
+                }
+              }
             }
           }
         }
@@ -273,14 +302,31 @@ export function issueSearchQuery(languageCount: number): string {
 `;
 }
 
-/** An open issue that a search found. */
+/**
+ * A comment, or a mention from another issue or pull request. Other kinds of timeline items come
+ * back as empty objects.
+ */
+export interface TimelineNode {
+  createdAt?: string;
+  /** Set for a comment. */
+  body?: string;
+  /** Set for a mention. Its state is set when the mention came from a pull request. */
+  source?: { state?: 'OPEN' | 'CLOSED' | 'MERGED' };
+}
+
+/** An open issue that a search found, with what the finder checks to see if it is still free. */
 export interface IssueNode {
   number: number;
   title: string;
   url: string;
   updatedAt: string;
-  repository: { nameWithOwner: string };
+  repository: { nameWithOwner: string; isArchived: boolean; pushedAt: string | null };
   labels: { nodes: { name: string }[] };
+  assignees: { totalCount: number };
+  /** Open pull requests that will close the issue when merged. */
+  closingPullRequests: { nodes: { state: 'OPEN' | 'CLOSED' | 'MERGED' }[] };
+  /** The latest comments and mentions, oldest first. */
+  recentActivity: { nodes: TimelineNode[] };
 }
 
 /** One search result for each language, as search0, search1 and so on, and the cost. */
