@@ -1,0 +1,549 @@
+{
+  "recordedAt": "2026-12-17",
+  "variables": {
+    "search0": "is:issue is:open label:\"good first issue\",\"help wanted\" language:\"TypeScript\" no:assignee -linked:pr archived:false -user:Talal-88 sort:updated-desc",
+    "search1": "is:issue is:open label:\"good first issue\",\"help wanted\" language:\"Python\" no:assignee -linked:pr archived:false -user:Talal-88 sort:updated-desc"
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "search0": {
+        "nodes": [
+          {
+            "number": 165,
+            "title": "[Feature] Smart Dependency and Package Manager",
+            "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/165",
+            "updatedAt": "2026-12-17T03:30:45Z",
+            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "feature-request" },
+                { "name": "runtime" },
+                { "name": "developer-tools" },
+                { "name": "security" },
+                { "name": "priority: high" },
+                { "name": "difficulty: intermediate" }
+              ]
+            }
+          },
+          {
+            "number": 340,
+            "title": "Troubleshooting guide",
+            "url": "https://github.com/Yormee-103/PayLoop/issues/340",
+            "updatedAt": "2026-12-17T03:29:59Z",
+            "repository": { "nameWithOwner": "Yormee-103/PayLoop" },
+            "labels": {
+              "nodes": [
+                { "name": "documentation" },
+                { "name": "help wanted" },
+                { "name": "dx" },
+                { "name": "difficulty: intermediate" },
+                { "name": "Stellar Wave" }
+              ]
+            }
+          },
+          {
+            "number": 565,
+            "title": "Stop Dependabot reporting the dependency-scanner test fixture as vulnerable",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/565",
+            "updatedAt": "2026-12-17T03:29:58Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "security" },
+                { "name": "ops" },
+                { "name": "Stellar Wave" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 527,
+            "title": "Count trusted proxy hops instead of trusting the first X-Forwarded-For entry (follow-up to #27)",
+            "url": "https://github.com/prism-explorer/prism/issues/527",
+            "updatedAt": "2026-12-17T03:29:46Z",
+            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "area:frontend" },
+                { "name": "area:security" },
+                { "name": "Stellar Wave" }
+              ]
+            }
+          },
+          {
+            "number": 535,
+            "title": "Stop Dependabot bundling major updates with minor ones, and ignore non-LTS Node images",
+            "url": "https://github.com/prism-explorer/prism/issues/535",
+            "updatedAt": "2026-12-17T03:29:40Z",
+            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "good first issue" },
+                { "name": "area:ci" },
+                { "name": "Stellar Wave" }
+              ]
+            }
+          },
+          {
+            "number": 533,
+            "title": "Add a skip-to-content link",
+            "url": "https://github.com/prism-explorer/prism/issues/533",
+            "updatedAt": "2026-12-17T03:29:34Z",
+            "repository": { "nameWithOwner": "prism-explorer/prism" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "good first issue" },
+                { "name": "area:frontend" },
+                { "name": "Stellar Wave" }
+              ]
+            }
+          },
+          {
+            "number": 214,
+            "title": "[Intermediate] CI — Report missing WOCS scoring labels before maintainer review",
+            "url": "https://github.com/ali0786mehdi/OpenFlow/issues/214",
+            "updatedAt": "2026-12-17T03:26:45Z",
+            "repository": { "nameWithOwner": "ali0786mehdi/OpenFlow" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "intermediate" },
+                { "name": "wocs" },
+                { "name": "level 2" }
+              ]
+            }
+          },
+          {
+            "number": 535,
+            "title": "Docs site navigation, search, and versioning",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/535",
+            "updatedAt": "2026-12-17T03:26:44Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "security" },
+                { "name": "docs" },
+                { "name": "phase-22" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 164,
+            "title": "[Feature] Integrated Website Quality Auditor for SEO, Accessibility, and Performance",
+            "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/164",
+            "updatedAt": "2026-12-17T03:26:24Z",
+            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "feature-request" },
+                { "name": "developer-tools" },
+                { "name": "performance" },
+                { "name": "testing" },
+                { "name": "accessibility" },
+                { "name": "priority: high" },
+                { "name": "difficulty: advanced" }
+              ]
+            }
+          },
+          {
+            "number": 549,
+            "title": "[Assets & Trustlines] Liquidity Pool Share Drift Auditor",
+            "url": "https://github.com/RevenantLabs/RevyHub/issues/549",
+            "updatedAt": "2026-12-17T03:25:37Z",
+            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "difficulty:advanced" },
+                { "name": "area:stellar" },
+                { "name": "Stellar Wave" },
+                { "name": "wave:11" }
+              ]
+            }
+          },
+          {
+            "number": 550,
+            "title": "[Payments] Order Book Depth Impact Analyzer",
+            "url": "https://github.com/RevenantLabs/RevyHub/issues/550",
+            "updatedAt": "2026-12-17T03:25:20Z",
+            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "difficulty:advanced" },
+                { "name": "area:stellar" },
+                { "name": "Stellar Wave" },
+                { "name": "wave:11" }
+              ]
+            }
+          },
+          {
+            "number": 557,
+            "title": "[Stellar Standards (SEPs)] SEP-24 Lifecycle Log Auditor",
+            "url": "https://github.com/RevenantLabs/RevyHub/issues/557",
+            "updatedAt": "2026-12-17T03:25:05Z",
+            "repository": { "nameWithOwner": "RevenantLabs/RevyHub" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "difficulty:advanced" },
+                { "name": "area:stellar" },
+                { "name": "Stellar Wave" },
+                { "name": "wave:11" }
+              ]
+            }
+          },
+          {
+            "number": 377,
+            "title": "SDK webhook signature verification helper",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/377",
+            "updatedAt": "2026-12-17T03:24:29Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "phase-17" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 196,
+            "title": "Error formatting & information-leakage prevention",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/196",
+            "updatedAt": "2026-12-17T03:23:30Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "api" },
+                { "name": "phase-13" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 194,
+            "title": "Per-principal rate limiting on the GraphQL endpoint",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/194",
+            "updatedAt": "2026-12-17T03:23:24Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "security" },
+                { "name": "api" },
+                { "name": "phase-13" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 192,
+            "title": "Query depth limiting",
+            "url": "https://github.com/Kyvera-Labs/verixa/issues/192",
+            "updatedAt": "2026-12-17T03:23:19Z",
+            "repository": { "nameWithOwner": "Kyvera-Labs/verixa" },
+            "labels": {
+              "nodes": [
+                { "name": "good first issue" },
+                { "name": "api" },
+                { "name": "phase-13" },
+                { "name": "complexity: trivial" }
+              ]
+            }
+          },
+          {
+            "number": 163,
+            "title": "[Feature] Automated Visual Regression Testing",
+            "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/163",
+            "updatedAt": "2026-12-17T03:22:04Z",
+            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "feature-request" },
+                { "name": "frontend" },
+                { "name": "developer-tools" },
+                { "name": "testing" },
+                { "name": "priority: medium" },
+                { "name": "difficulty: advanced" }
+              ]
+            }
+          },
+          {
+            "number": 25990,
+            "title": "GitOps Track 2 Phase 2 slice 2: ConsoleConfiguration read API and frontend stock-default merge",
+            "url": "https://github.com/kubestellar/console/issues/25990",
+            "updatedAt": "2026-12-17T03:19:29Z",
+            "repository": { "nameWithOwner": "kubestellar/console" },
+            "labels": {
+              "nodes": [
+                { "name": "help wanted" },
+                { "name": "hive/claimed-by-scanner" },
+                { "name": "stage/020-claimed" }
+              ]
+            }
+          },
+          {
+            "number": 162,
+            "title": "[Feature] Multi-Device Responsive Live Preview",
+            "url": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA/issues/162",
+            "updatedAt": "2026-12-17T03:16:56Z",
+            "repository": { "nameWithOwner": "girishlade111/GB-CODER-PUBLIC-ALPHA" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "feature-request" },
+                { "name": "editor" },
+                { "name": "frontend" },
+                { "name": "testing" },
+                { "name": "priority: high" },
+                { "name": "difficulty: intermediate" }
+              ]
+            }
+          },
+          {
+            "number": 1518,
+            "title": "[Backend][Locations] Apply location pagination before loading the full directory",
+            "url": "https://github.com/Cylo-Traders/Agrocylo-Global/issues/1518",
+            "updatedAt": "2026-12-17T03:16:17Z",
+            "repository": { "nameWithOwner": "Cylo-Traders/Agrocylo-Global" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "Stellar Wave" },
+                { "name": "Backend" }
+              ]
+            }
+          }
+        ]
+      },
+      "search1": {
+        "nodes": [
+          {
+            "number": 477,
+            "title": "`SimulationCodegenAgent` accepts `max_retries` below 1 and returns \"no attempt made\" without trying",
+            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/477",
+            "updatedAt": "2026-12-17T03:30:55Z",
+            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
+          },
+          {
+            "number": 14,
+            "title": "CLI: reject duplicate JSON keys in tools map / plan objects",
+            "url": "https://github.com/aniketatgithub/camelguard/issues/14",
+            "updatedAt": "2026-12-17T03:29:22Z",
+            "repository": { "nameWithOwner": "aniketatgithub/camelguard" },
+            "labels": { "nodes": [{ "name": "good first issue" }] }
+          },
+          {
+            "number": 10580,
+            "title": "Need a feature to get etdump while running LLAMA model on qnn with qnn_llama_runner",
+            "url": "https://github.com/pytorch/executorch/issues/10580",
+            "updatedAt": "2026-12-17T03:29:13Z",
+            "repository": { "nameWithOwner": "pytorch/executorch" },
+            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "module: qnn" }] }
+          },
+          {
+            "number": 476,
+            "title": "`ArchitectureSearch` silently turns `rounds` below 1 into 1",
+            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/476",
+            "updatedAt": "2026-12-17T03:28:22Z",
+            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
+          },
+          {
+            "number": 52,
+            "title": "Readiness-gate causes ignore native sidecars",
+            "url": "https://github.com/avneetbansal-aws/kwait/issues/52",
+            "updatedAt": "2026-12-17T03:28:19Z",
+            "repository": { "nameWithOwner": "avneetbansal-aws/kwait" },
+            "labels": { "nodes": [{ "name": "bug" }, { "name": "good first issue" }] }
+          },
+          {
+            "number": 1084,
+            "title": "[architect] The alarm-filing decision block (comment-on-existing vs label-create+issue-create) is inlined 7 times across the 3 detector workflows while every other half of the same contract is a tested mode - issue #1082 was this surface firing and the jscpd ratchet cannot see .github/workflows",
+            "url": "https://github.com/kubestellar/homebrew-tap/issues/1084",
+            "updatedAt": "2026-12-17T03:28:08Z",
+            "repository": { "nameWithOwner": "kubestellar/homebrew-tap" },
+            "labels": {
+              "nodes": [
+                { "name": "help wanted" },
+                { "name": "architecture" },
+                { "name": "tech-debt" },
+                { "name": "agent/architect" },
+                { "name": "stage/010-actionable" },
+                { "name": "hive/claimed-by-scanner" },
+                { "name": "hive/partially-addressed" }
+              ]
+            }
+          },
+          {
+            "number": 33,
+            "title": "Gate loading: validate entry types in labels/warnings/per_label_n",
+            "url": "https://github.com/aniketatgithub/conformal-gate/issues/33",
+            "updatedAt": "2026-12-17T03:26:51Z",
+            "repository": { "nameWithOwner": "aniketatgithub/conformal-gate" },
+            "labels": { "nodes": [{ "name": "good first issue" }] }
+          },
+          {
+            "number": 1077,
+            "title": "Track the notify-script split (console-marketplace#1379 ruling follow-up half) — when workflow_failure_notify.sh quiets",
+            "url": "https://github.com/kubestellar/homebrew-tap/issues/1077",
+            "updatedAt": "2026-12-17T03:25:04Z",
+            "repository": { "nameWithOwner": "kubestellar/homebrew-tap" },
+            "labels": {
+              "nodes": [
+                { "name": "help wanted" },
+                { "name": "stage/020-claimed" },
+                { "name": "hive/claimed-by-scanner" }
+              ]
+            }
+          },
+          {
+            "number": 1580,
+            "title": "RFC: context-bound evidence for candidate remedy relationships",
+            "url": "https://github.com/doobidoo/mcp-memory-service/issues/1580",
+            "updatedAt": "2026-12-17T03:24:19Z",
+            "repository": { "nameWithOwner": "doobidoo/mcp-memory-service" },
+            "labels": {
+              "nodes": [
+                { "name": "help wanted" },
+                { "name": "feature" },
+                { "name": "rfc" },
+                { "name": "memory-reasoning" }
+              ]
+            }
+          },
+          {
+            "number": 290,
+            "title": "docs(chaos): demonstrate deterministic rate-limit retries and jitter offline",
+            "url": "https://github.com/Hoaiduc195/rhinotape/issues/290",
+            "updatedAt": "2026-12-17T03:24:07Z",
+            "repository": { "nameWithOwner": "Hoaiduc195/rhinotape" },
+            "labels": { "nodes": [{ "name": "documentation" }, { "name": "help wanted" }] }
+          },
+          {
+            "number": 138,
+            "title": "Add required affinity terms removal rule",
+            "url": "https://github.com/aniketatgithub/oncall-skills/issues/138",
+            "updatedAt": "2026-12-17T03:23:41Z",
+            "repository": { "nameWithOwner": "aniketatgithub/oncall-skills" },
+            "labels": { "nodes": [{ "name": "good first issue" }, { "name": "change-safety" }] }
+          },
+          {
+            "number": 152,
+            "title": "Exporter complains about multiple root bones in a Rigify armature, even if these bones are not included",
+            "url": "https://github.com/DarklightGames/io_scene_psk_psa/issues/152",
+            "updatedAt": "2026-12-17T03:23:23Z",
+            "repository": { "nameWithOwner": "DarklightGames/io_scene_psk_psa" },
+            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "good first issue" }] }
+          },
+          {
+            "number": 2364,
+            "title": "SQLite FTS misses Russian inflections in plain text queries",
+            "url": "https://github.com/basicmachines-co/basic-memory/issues/2364",
+            "updatedAt": "2026-12-17T03:20:52Z",
+            "repository": { "nameWithOwner": "basicmachines-co/basic-memory" },
+            "labels": {
+              "nodes": [
+                { "name": "help wanted" },
+                { "name": "needs investigation" },
+                { "name": "blocked" }
+              ]
+            }
+          },
+          {
+            "number": 369,
+            "title": "Add standards mapping: Business-Logic",
+            "url": "https://github.com/OWASP/OWASP-Hunting/issues/369",
+            "updatedAt": "2026-12-17T03:20:44Z",
+            "repository": { "nameWithOwner": "OWASP/OWASP-Hunting" },
+            "labels": {
+              "nodes": [
+                { "name": "documentation" },
+                { "name": "good first issue" },
+                { "name": "mcp" }
+              ]
+            }
+          },
+          {
+            "number": 1527,
+            "title": "Feature request: `import claude-code` for Claude Code session transcripts",
+            "url": "https://github.com/basicmachines-co/basic-memory/issues/1527",
+            "updatedAt": "2026-12-17T03:20:37Z",
+            "repository": { "nameWithOwner": "basicmachines-co/basic-memory" },
+            "labels": { "nodes": [{ "name": "help wanted" }, { "name": "blocked" }] }
+          },
+          {
+            "number": 425,
+            "title": "Feature (design first): containerised and cluster-scale simulation",
+            "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/425",
+            "updatedAt": "2026-12-17T03:20:31Z",
+            "repository": { "nameWithOwner": "ML4SCI/DeepLense-AI-Scientist" },
+            "labels": {
+              "nodes": [
+                { "name": "enhancement" },
+                { "name": "help wanted" },
+                { "name": "simulation" }
+              ]
+            }
+          },
+          {
+            "number": 7,
+            "title": "Optional exact tokenizers for open-weight model families",
+            "url": "https://github.com/metraflaxtech-png/repoweight/issues/7",
+            "updatedAt": "2026-12-17T03:20:30Z",
+            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
+            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
+          },
+          {
+            "number": 6,
+            "title": "MCP server mode: let agents ask what to read under a token budget",
+            "url": "https://github.com/metraflaxtech-png/repoweight/issues/6",
+            "updatedAt": "2026-12-17T03:20:25Z",
+            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
+            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
+          },
+          {
+            "number": 5,
+            "title": "repoweight diff: how many tokens does a branch or PR add?",
+            "url": "https://github.com/metraflaxtech-png/repoweight/issues/5",
+            "updatedAt": "2026-12-17T03:20:20Z",
+            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
+            "labels": { "nodes": [{ "name": "enhancement" }, { "name": "help wanted" }] }
+          },
+          {
+            "number": 4,
+            "title": "Treemap: keyboard navigation and accessibility",
+            "url": "https://github.com/metraflaxtech-png/repoweight/issues/4",
+            "updatedAt": "2026-12-17T03:20:15Z",
+            "repository": { "nameWithOwner": "metraflaxtech-png/repoweight" },
+            "labels": { "nodes": [{ "name": "accessibility" }, { "name": "good first issue" }] }
+          }
+        ]
+      },
+      "rateLimit": { "cost": 1 }
+    }
+  }
+}

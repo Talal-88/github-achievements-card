@@ -1,4 +1,4 @@
-import { assertValidLogin } from '../lib/validate.js';
+import { assertValidLogin, isValidLanguage } from '../lib/validate.js';
 
 /*
  * The GraphQL queries the app sends to GitHub, and the shape of the data they return.
@@ -227,4 +227,94 @@ export type LanguagesVariables = { login: string };
 export function languagesVariables(login: string): LanguagesVariables {
   assertValidLogin(login);
   return { login };
+}
+
+/** How many open issues each language's search reads. */
+export const ISSUES_PER_LANGUAGE = 20;
+
+/** The labels the finder looks for. An issue with either one matches. */
+export const ISSUE_LABELS = ['good first issue', 'help wanted'] as const;
+
+/**
+ * One search for each language, in one request: open issues with either label that nobody is
+ * assigned to, with no linked pull request, in repositories that are not archived, the most
+ * recently updated first.
+ */
+export function issueSearchQuery(languageCount: number): string {
+  const indexes = Array.from({ length: languageCount }, (_, index) => index);
+  const variables = indexes.map((index) => `$search${index}: String!`).join(', ');
+  const searches = indexes.map((index) => {
+    return `
+    search${index}: search(type: ISSUE, query: $search${index}, first: ${ISSUES_PER_LANGUAGE}) {
+      nodes {
+        ... on Issue {
+          number
+          title
+          url
+          updatedAt
+          repository {
+            nameWithOwner
+          }
+          labels(first: 10) {
+            nodes {
+              name
+            }
+          }
+        }
+      }
+    }`;
+  });
+  return `
+  query IssueSearch(${variables}) {${searches.join('')}
+    rateLimit {
+      cost
+    }
+  }
+`;
+}
+
+/** An open issue that a search found. */
+export interface IssueNode {
+  number: number;
+  title: string;
+  url: string;
+  updatedAt: string;
+  repository: { nameWithOwner: string };
+  labels: { nodes: { name: string }[] };
+}
+
+/** One search result for each language, as search0, search1 and so on, and the cost. */
+export interface IssueSearchData {
+  // Partial because a search result that is not an issue comes back as an empty object.
+  [search: `search${number}`]: { nodes: Partial<IssueNode>[] } | undefined;
+  rateLimit: { cost: number } | null;
+}
+
+/**
+ * The variables for issueSearchQuery: one search for each language. The user's own repositories
+ * are left out, since the finder is for contributing to other projects. Throws a TypeError for a
+ * login or a language that could change the search.
+ */
+export function issueSearchVariables(
+  login: string,
+  languages: readonly string[],
+): Record<string, string> {
+  assertValidLogin(login);
+  const labels = ISSUE_LABELS.map((label) => `"${label}"`).join(',');
+  return Object.fromEntries(
+    languages.map((language, index) => {
+      if (!isValidLanguage(language)) {
+        throw new TypeError(`"${language}" is not a valid language name.`);
+      }
+      const search = [
+        'is:issue is:open',
+        `label:${labels}`,
+        `language:"${language}"`,
+        'no:assignee -linked:pr archived:false',
+        `-user:${login}`,
+        'sort:updated-desc',
+      ].join(' ');
+      return [`search${index}`, search];
+    }),
+  );
 }

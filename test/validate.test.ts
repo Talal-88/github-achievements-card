@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertValidLogin, isValidLogin } from '../src/lib/validate.js';
+import { assertValidLogin, isValidLanguage, isValidLogin } from '../src/lib/validate.js';
 
 describe('isValidLogin', () => {
   it.each(['Talal-88', 'octocat', 'a', 'A1', 'x'.repeat(39), 'double--hyphen', 'trailing-'])(
@@ -30,4 +30,20 @@ describe('assertValidLogin', () => {
     expect(() => assertValidLogin('octocat')).not.toThrow();
     expect(() => assertValidLogin('octocat is:private')).toThrow(TypeError);
   });
+});
+
+describe('isValidLanguage', () => {
+  it.each(['TypeScript', 'C++', 'C#', 'Jupyter Notebook', "Ren'Py", 'Objective-C'])(
+    'accepts %s',
+    (language) => {
+      expect(isValidLanguage(language)).toBe(true);
+    },
+  );
+
+  it.each(['', ' Go', 'Go"', 'Go\\', 'Go language:Rust', 'a'.repeat(41)])(
+    'refuses "%s"',
+    (language) => {
+      expect(isValidLanguage(language)).toBe(false);
+    },
+  );
 });
