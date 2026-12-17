@@ -2,6 +2,50 @@
 
 The finder lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet. It uses GitHub's GraphQL API and public data only.
 
+## The API
+
+```text
+https://github-achievements-card.vercel.app/api/issues?user=octocat
+```
+
+| Option  | Values                                                        | Default              |
+| ------- | ------------------------------------------------------------- | -------------------- |
+| `user`  | a GitHub username                                             | required             |
+| `lang`  | up to 3 languages separated by commas, such as `lang=Go,Rust` | your top 3 languages |
+| `limit` | 1 to 30                                                       | 10                   |
+
+It answers with JSON. The issues are the most recently updated first:
+
+```json
+{
+  "user": "octocat",
+  "languages": ["TypeScript", "Python"],
+  "issues": [
+    {
+      "repo": "owner/name",
+      "number": 42,
+      "title": "Add a test for the parser",
+      "url": "https://github.com/owner/name/issues/42",
+      "labels": ["good first issue"],
+      "updatedAt": "2026-12-16T09:30:00Z"
+    }
+  ]
+}
+```
+
+An error has a code and a message:
+
+| Status | Code               | When                                                                                     |
+| ------ | ------------------ | ---------------------------------------------------------------------------------------- |
+| 400    | `invalid_username` | `user` is missing or is not a GitHub username                                            |
+| 400    | `invalid_language` | `lang` names more than 3 languages, or a name with other signs                           |
+| 400    | `invalid_limit`    | `limit` is not a whole number from 1 to 30                                               |
+| 404    | `user_not_found`   | no GitHub user has that name                                                             |
+| 429    | `rate_limited`     | GitHub's rate limit was reached. `Retry-After` says when to try again, when GitHub said. |
+| 502    | `upstream_error`   | GitHub could not be reached                                                              |
+
+A list stays fresh on Vercel's CDN for 1 hour, and for 3 hours after that the CDN still serves it while it gets a new one. Browsers check again every time, because issues get claimed quickly. Each uncached answer takes two requests to GitHub: one for your languages, which also checks that you exist, and one for the searches.
+
 ## Your languages
 
 The finder adds up the bytes of each language across your own public repositories that are not forks, using the 100 you pushed to most recently. It searches your 3 largest languages. One request gets them all, and it cost 1 point, measured on 2026-12-17 with `npm run record-fixtures`.
