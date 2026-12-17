@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { badgeProgress, type BadgeCounts } from '../src/badges/compute.js';
-import { renderCard, renderErrorCard, type CardData } from '../src/render/card.js';
+import { cardData, renderCard, renderErrorCard } from '../src/render/card.js';
 import { THEMES } from '../src/render/themes.js';
 import { assertWellFormedXml } from './helpers/xml.js';
 
-/** One badge at Bronze, one not earned yet, one at the highest tier and one estimate. */
+/**
+ * One badge at Bronze, one not earned yet, one at the highest tier and one estimate. Quickdraw was
+ * likely earned, the other one-time badges were not found.
+ */
 const counts: BadgeCounts = {
   login: 'octocat',
   mergedPullRequests: 58,
@@ -14,7 +17,14 @@ const counts: BadgeCounts = {
   coAuthoredPullRequests: 3,
   likelyEarned: { quickdraw: true, yolo: false, 'public-sponsor': false },
 };
-const card: CardData = { login: counts.login, badges: badgeProgress(counts) };
+const card = cardData(counts);
+
+/** The line color of every badge icon, in order. */
+function iconColors(svg: string): (string | undefined)[] {
+  return [...svg.matchAll(/<g transform="[^"]+" fill="none" stroke="(#\w+)"/g)].map(
+    ([, color]) => color,
+  );
+}
 
 /** The width and color of every progress bar rectangle, track and fill, in order. */
 function bars(svg: string): [number, string | undefined][] {
@@ -55,7 +65,8 @@ describe('renderCard', () => {
       '<desc id="card-desc">Pull Shark: Bronze, 58 merged pull requests, 70 more for Silver. ' +
         'Starstruck: Not earned yet, 1 star, 15 more to earn it. ' +
         'Galaxy Brain: Gold, 40 accepted answers, the highest tier. ' +
-        'Pair Extraordinaire: Earned, ~3 co-authored merged pull requests, 7 more for Bronze.</desc>',
+        'Pair Extraordinaire: Earned, ~3 co-authored merged pull requests, 7 more for Bronze. ' +
+        'Quickdraw: Likely earned. YOLO: Not found. Public Sponsor: Not found.</desc>',
     );
   });
 
@@ -84,7 +95,11 @@ describe('renderCard', () => {
   it('leaves the bar empty for a count of zero', () => {
     const none = badgeProgress({ ...counts, mergedPullRequests: 0, acceptedAnswers: 0 });
 
-    const svg = renderCard({ login: 'octocat', badges: [none[0], none[2]].filter((row) => !!row) });
+    const svg = renderCard({
+      login: 'octocat',
+      badges: [none[0], none[2]].filter((row) => !!row),
+      onceBadges: [],
+    });
 
     expect(bars(svg)).toEqual([
       [392, THEMES.light.track],
@@ -100,9 +115,32 @@ describe('renderCard', () => {
   });
 
   it('grows with the number of badges', () => {
-    const svg = renderCard({ ...card, badges: card.badges.slice(0, 1) });
+    const oneRow = renderCard({ ...card, badges: card.badges.slice(0, 1) });
+    const oneRowOnly = renderCard({ ...card, badges: card.badges.slice(0, 1), onceBadges: [] });
 
-    expect(svg).toContain('width="480" height="140" viewBox="0 0 480 140"');
+    expect(oneRow).toContain('width="480" height="200" viewBox="0 0 480 200"');
+    expect(oneRowOnly).toContain('width="480" height="140" viewBox="0 0 480 140"');
+  });
+
+  it('shows each one-time badge as likely earned or not found', () => {
+    const svg = renderCard(card);
+    const { barDone, icon } = THEMES.light;
+
+    expect(svg).toContain('<text class="name" x="64" y="354">Quickdraw</text>');
+    expect(svg).toContain('<text class="tier" x="64" y="370">Likely earned</text>');
+    expect(svg).toContain('<text class="name" x="208" y="354">YOLO</text>');
+    expect(svg).toContain('<text class="tier pending" x="208" y="370">Not found</text>');
+    expect(svg).toContain('<text class="name" x="352" y="354">Public Sponsor</text>');
+    expect(svg).toContain('<text class="tier pending" x="352" y="370">Not found</text>');
+    expect(iconColors(svg)).toEqual([icon, icon, icon, icon, barDone, icon, icon]);
+  });
+
+  it('leaves out the one-time badges when there are none to show', () => {
+    const svg = renderCard({ ...card, onceBadges: [] });
+
+    expect(svg).not.toContain('<line');
+    expect(svg).not.toContain('Quickdraw');
+    expect(svg).toContain('width="480" height="332" viewBox="0 0 480 332"');
   });
 });
 

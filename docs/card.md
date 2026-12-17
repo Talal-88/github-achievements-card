@@ -1,6 +1,6 @@
 # The card
 
-`GET /api/card` answers with an SVG image of a user's progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire.
+`GET /api/card` answers with an SVG image of a user's progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, and of whether they likely earned Quickdraw, YOLO and Public Sponsor.
 
 ```text
 https://github-achievements-card.vercel.app/api/card?user=octocat&theme=dark
@@ -15,7 +15,9 @@ The [README](../README.md) has a snippet for your profile that shows the card in
 
 ## What it shows
 
-Each badge gets a row with the tier reached, a bar toward the next tier, and the count with what the next tier needs, such as "58 merged pull requests, 70 more for Silver". "Earned" means the plain badge, the tier before Bronze. A count that starts with `~` is an estimate. [badges.md](badges.md) explains how each count is made and how exact it is.
+Each badge gets a row with the tier reached, a bar toward the next tier, and the count with what the next tier needs, such as "58 merged pull requests, 70 more for Silver". "Earned" means the plain badge, the tier before Bronze. A count that starts with `~` is an estimate.
+
+Below the rows, Quickdraw, YOLO and Public Sponsor each say "Likely earned" or "Not found", and the icon of a likely earned badge is colored. [badges.md](badges.md) explains how each count is made and how exact it is.
 
 The SVG has `role="img"`, a title and a description that repeats every row, so screen readers can read the whole card. The icons were drawn for this project and are not GitHub's badge artwork.
 

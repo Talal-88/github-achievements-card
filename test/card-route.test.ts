@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { badgeProgress, fetchBadgeCounts } from '../src/badges/compute.js';
+import { fetchBadgeCounts } from '../src/badges/compute.js';
 import { createGitHubClient, type GitHubClient } from '../src/github/client.js';
 import app from '../src/index.js';
 import { ERROR_CACHE } from '../src/lib/cache.js';
-import { renderCard, renderErrorCard } from '../src/render/card.js';
+import { cardData, renderCard, renderErrorCard } from '../src/render/card.js';
 import { THEMES, type Theme } from '../src/render/themes.js';
 import { card } from '../src/routes/card.js';
 import { fakeFetch, jsonResponse, type FakeFetch } from './helpers/fetch.js';
@@ -33,7 +33,7 @@ async function recordedCard(theme: Theme): Promise<string> {
   const github = fakeFetch(fixtureResponse('badge-counts'));
   const client = createGitHubClient({ token: TOKEN, fetch: github.fetch });
   const counts = await fetchBadgeCounts(client, recordedLogin);
-  return renderCard({ login: counts.login, badges: badgeProgress(counts) }, theme);
+  return renderCard(cardData(counts), theme);
 }
 
 async function expectErrorCard(res: Response, message: string, theme: Theme = THEMES.light) {

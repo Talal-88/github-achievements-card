@@ -10,7 +10,7 @@ export interface Theme {
   track: string;
   /** The filled part of a progress bar. */
   bar: string;
-  /** The bar of a badge at its highest tier. */
+  /** The bar of a badge at its highest tier, and the icon of a one-time badge likely earned. */
   barDone: string;
   /** The circle behind each badge icon. */
   iconBackground: string;
