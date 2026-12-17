@@ -174,3 +174,57 @@ export function badgeCountsVariables(login: string): BadgeCountsVariables {
     mergedWithoutReview: `is:pr is:merged review:none ${latestOfUser}`,
   };
 }
+
+/** How many of the user's repositories the language count reads, most recently pushed first. */
+export const LANGUAGE_REPOSITORY_SAMPLE = 100;
+
+/**
+ * The languages of the user's own public repositories that are not forks, with how many bytes of
+ * each a repository has. It costs 1 point.
+ */
+export const LANGUAGES_QUERY = `
+  query Languages($login: String!) {
+    user(login: $login) {
+      login
+      repositories(
+        first: ${LANGUAGE_REPOSITORY_SAMPLE}
+        ownerAffiliations: [OWNER]
+        isFork: false
+        privacy: PUBLIC
+        orderBy: { field: PUSHED_AT, direction: DESC }
+      ) {
+        nodes {
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+    rateLimit {
+      cost
+    }
+  }
+`;
+
+/** A repository's languages, with how many bytes of each it has. */
+export interface RepositoryLanguages {
+  languages: { edges: { size: number; node: { name: string } }[] };
+}
+
+export interface LanguagesData {
+  user: { login: string; repositories: { nodes: RepositoryLanguages[] } } | null;
+  rateLimit: { cost: number } | null;
+}
+
+export type LanguagesVariables = { login: string };
+
+/** The variables for LANGUAGES_QUERY. Anything that is not a GitHub username is refused. */
+export function languagesVariables(login: string): LanguagesVariables {
+  assertValidLogin(login);
+  return { login };
+}

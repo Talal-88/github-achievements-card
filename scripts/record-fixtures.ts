@@ -11,7 +11,12 @@ import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { createGitHubClient } from '../src/github/client.js';
 import { GitHubError } from '../src/github/errors.js';
-import { BADGE_COUNTS_QUERY, badgeCountsVariables } from '../src/github/queries.js';
+import {
+  BADGE_COUNTS_QUERY,
+  badgeCountsVariables,
+  LANGUAGES_QUERY,
+  languagesVariables,
+} from '../src/github/queries.js';
 import { isValidLogin } from '../src/lib/validate.js';
 
 /** A login that no account has, for the not-found case. */
@@ -44,6 +49,7 @@ const recordings: Recording[] = [
     query: BADGE_COUNTS_QUERY,
     variables: badgeCountsVariables(UNKNOWN_LOGIN),
   },
+  { name: 'languages', query: LANGUAGES_QUERY, variables: languagesVariables(login) },
 ];
 
 await mkdir(FIXTURES_DIR, { recursive: true });
