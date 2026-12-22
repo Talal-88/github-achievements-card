@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+Each issue the finder lists now says how its repository answers pull requests from people outside the project.
+
+### Added
+
+- A grade for each issue's repository: `good`, `slow`, `unlikely` or `unknown`, with the reply rate, the median time to a first reply and the merge rate. They come from the repository's 30 latest pull requests opened at least a week ago, without bots. `docs/scoring.md` explains the rules.
+- `all=true` on `/api/issues`, to list issues from `unlikely` repositories too.
+
+### Changed
+
+- `/api/issues` lists issues from the best graded repositories first, hides `unlikely` ones and says how many in `hidden`. It grades at most 10 repositories in an answer, so a list can be shorter than `limit`.
+- Grades are kept in memory for a day and a user's languages for 6 hours.
+
 ## [0.4.0] - 2026-12-17
 
 The card shows every badge, and a first version of the issue finder answers as JSON.
@@ -64,7 +78,9 @@ Phase 1: project setup. The app runs on Vercel with a health check, and CI check
 - Contributing guide, bug and feature issue templates, and a pull request template.
 - Deployment on Vercel, with the live health check at https://github-achievements-card.vercel.app/health.
 
-[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Talal-88/github-achievements-card/releases/tag/v0.1.0

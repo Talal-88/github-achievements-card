@@ -1,0 +1,1163 @@
+{
+  "recordedAt": "2026-12-22",
+  "variables": {
+    "repo0": "repo:sindresorhus/ky is:pr created:<2026-12-15 sort:created-desc",
+    "repo1": "repo:pallets/flask is:pr created:<2026-12-15 sort:created-desc"
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "repo0": {
+        "nodes": [
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-28T19:40:33Z",
+            "state": "MERGED",
+            "mergedAt": "2026-09-05T23:23:00Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-27T23:01:56Z",
+            "state": "MERGED",
+            "mergedAt": "2026-08-28T03:13:25Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-08-28T03:12:54Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-26T12:31:40Z",
+            "state": "MERGED",
+            "mergedAt": "2026-08-26T18:19:52Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-08-26T18:19:36Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "COLLABORATOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-15T08:52:02Z",
+            "state": "MERGED",
+            "mergedAt": "2026-08-25T19:23:13Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-07-06T22:16:13Z",
+            "state": "MERGED",
+            "mergedAt": "2026-07-06T22:20:39Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-07-05T23:25:39Z",
+            "state": "MERGED",
+            "mergedAt": "2026-07-06T12:26:14Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-06-26T07:10:04Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-06-26T11:41:25Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-06-26T13:09:24Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-06-22T07:45:13Z",
+            "state": "MERGED",
+            "mergedAt": "2026-06-22T11:24:25Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-06-20T11:50:06Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-06-21T23:23:00Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-06-18T17:35:27Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-06-18T17:35:33Z",
+                  "author": { "__typename": "Bot" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-06-19T21:06:04Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-06-10T20:24:28Z",
+            "state": "MERGED",
+            "mergedAt": "2026-07-06T13:00:20Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-06-11T14:14:30Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-06-12T19:00:53Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-04-16T07:23:20Z",
+            "state": "MERGED",
+            "mergedAt": "2026-04-21T08:03:28Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-04-12T22:42:50Z",
+            "state": "MERGED",
+            "mergedAt": "2026-04-14T12:21:05Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-04-14T10:10:15Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-04-13T08:53:10Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-04-14T07:07:56Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-04-14T07:08:11Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-04-14T10:11:22Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-04-01T20:45:41Z",
+            "state": "MERGED",
+            "mergedAt": "2026-04-02T14:38:03Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-04-02T13:25:28Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-04-02T13:52:28Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-04-02T14:37:04Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-31T13:01:42Z",
+            "state": "MERGED",
+            "mergedAt": "2026-04-04T13:05:18Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-04-02T18:14:22Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-04-04T09:12:14Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-04-04T10:54:47Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-30T21:12:27Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-31T10:37:41Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-03-31T06:23:43Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-31T07:10:26Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-03-31T09:27:49Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-30T15:43:10Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-30T15:57:09Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-30T15:57:20Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "CONTRIBUTOR",
+                  "createdAt": "2026-03-31T00:10:50Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-26T06:46:25Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-26T14:19:02Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-26T06:49:50Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-26T14:18:51Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-25T20:59:10Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-26T17:13:35Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-25T21:01:35Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-26T01:28:15Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-26T08:09:22Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-26T12:47:40Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-26T16:52:00Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-26T16:52:18Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-25T19:08:32Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-26T02:58:51Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-26T02:58:22Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-25T15:06:29Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-25T16:40:36Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-25T16:40:18Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T16:02:49Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-25T11:03:58Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-25T15:01:21Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T18:35:38Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-25T19:16:07Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-25T08:23:14Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T14:39:59Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-03-25T14:44:25Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-26T14:39:37Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-03-25T08:31:39Z",
+                  "author": { "__typename": "Bot" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-24T21:46:18Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-25T10:20:39Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T06:31:27Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-25T10:20:33Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T06:29:04Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-24T19:24:57Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-25T06:37:15Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-25T06:34:09Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-03T14:04:15Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-03T14:08:19Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-03T08:06:18Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-03T10:23:24Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "CONTRIBUTOR",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-03-02T09:02:06Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-02T10:06:15Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-02T10:06:04Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-02-27T14:10:30Z",
+            "state": "MERGED",
+            "mergedAt": "2026-02-27T14:21:48Z",
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-03-13T08:53:22Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "OWNER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-02-24T04:15:56Z",
+            "state": "MERGED",
+            "mergedAt": "2026-03-03T10:12:57Z",
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-02T03:48:53Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-03-03T08:32:25Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-03T22:59:07Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-03-22T15:35:32Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "COLLABORATOR",
+                  "createdAt": "2026-03-22T16:57:53Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-03-22T17:02:28Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "OWNER",
+                  "createdAt": "2026-02-24T04:16:37Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "repo1": {
+        "nodes": [
+          {
+            "authorAssociation": "MEMBER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-10-30T15:04:26Z",
+            "state": "MERGED",
+            "mergedAt": "2026-10-30T15:05:21Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "MEMBER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-10-07T13:48:01Z",
+            "state": "MERGED",
+            "mergedAt": "2026-10-07T13:56:06Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-13T00:08:36Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-13T00:27:54Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-11T23:25:42Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-11T14:53:09Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-11T14:56:40Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-11T04:14:20Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-11T04:48:35Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-10T19:01:14Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-10T19:59:07Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-10T12:17:19Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-10T13:00:27Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-08T16:28:25Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": { "nodes": [] },
+            "reviews": {
+              "nodes": [
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-09-08T16:28:32Z",
+                  "author": { "__typename": "Bot" }
+                }
+              ]
+            }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-07T01:36:14Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-07T02:11:54Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-05T11:00:37Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-05T12:07:43Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-05T05:36:37Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-05T05:51:46Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-09-01T12:53:30Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-09-01T13:01:36Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-31T13:27:52Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-31T15:28:36Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-31T15:29:43Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-29T05:28:21Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-29T13:00:41Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-28T15:13:58Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-28T17:14:03Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-24T13:12:02Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-24T14:04:14Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-08-24T23:38:46Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-25T01:59:12Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-08-25T02:01:39Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-25T02:03:27Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-25T02:04:12Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-19T04:29:26Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-16T17:19:26Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-16T18:20:03Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-16T18:35:54Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "MEMBER",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-11T20:17:29Z",
+            "state": "MERGED",
+            "mergedAt": "2026-08-11T20:19:14Z",
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-11T09:26:58Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-11T09:32:51Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-16T18:36:14Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-10T15:21:07Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-10T15:28:36Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-10T14:58:46Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-10T15:07:17Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-10T13:27:25Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-10T16:49:32Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-09T20:48:49Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-09T21:04:31Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-09T09:43:54Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": { "nodes": [] },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-02T15:46:34Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-02T16:18:03Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-02T13:49:25Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-02T13:52:38Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-01T12:01:38Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "NONE",
+                  "createdAt": "2026-08-01T12:04:54Z",
+                  "author": { "__typename": "User" }
+                },
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-01T13:45:07Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          },
+          {
+            "authorAssociation": "NONE",
+            "author": { "__typename": "User" },
+            "createdAt": "2026-08-01T08:05:05Z",
+            "state": "CLOSED",
+            "mergedAt": null,
+            "comments": {
+              "nodes": [
+                {
+                  "authorAssociation": "MEMBER",
+                  "createdAt": "2026-08-01T10:16:01Z",
+                  "author": { "__typename": "User" }
+                }
+              ]
+            },
+            "reviews": { "nodes": [] }
+          }
+        ]
+      },
+      "rateLimit": { "cost": 1 }
+    }
+  }
+}

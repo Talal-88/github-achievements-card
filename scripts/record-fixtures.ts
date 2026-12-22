@@ -18,6 +18,8 @@ import {
   issueSearchVariables,
   LANGUAGES_QUERY,
   languagesVariables,
+  scoreQuery,
+  scoreVariables,
 } from '../src/github/queries.js';
 import { isValidLogin } from '../src/lib/validate.js';
 
@@ -25,6 +27,8 @@ import { isValidLogin } from '../src/lib/validate.js';
 const UNKNOWN_LOGIN = 'no-such-user-for-fixtures';
 /** The languages the issue search fixture searches. */
 const ISSUE_SEARCH_LANGUAGES = ['TypeScript', 'Python'];
+/** The repositories the score fixture reads: one that merges often, one that rarely does. */
+const SCORE_REPOSITORIES = ['sindresorhus/ky', 'pallets/flask'];
 const FIXTURES_DIR = new URL('../test/fixtures/', import.meta.url);
 
 interface Recording {
@@ -59,6 +63,11 @@ const recordings: Recording[] = [
     name: 'issue-search',
     query: issueSearchQuery(ISSUE_SEARCH_LANGUAGES.length),
     variables: issueSearchVariables(login, ISSUE_SEARCH_LANGUAGES),
+  },
+  {
+    name: 'score',
+    query: scoreQuery(SCORE_REPOSITORIES.length),
+    variables: scoreVariables(SCORE_REPOSITORIES, Date.now()),
   },
 ];
 

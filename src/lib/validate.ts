@@ -30,3 +30,11 @@ const LANGUAGE_PATTERN = /^[a-z\d][a-z\d+#.' -]{0,39}$/i;
 export function isValidLanguage(value: string): boolean {
   return LANGUAGE_PATTERN.test(value);
 }
+
+/** A repository as owner/name, with the characters GitHub allows in each part. */
+const REPOSITORY_PATTERN = /^[a-z\d][a-z\d-]{0,38}\/[a-z\d._-]{1,100}$/i;
+
+/** Whether a string can be a repository as owner/name. */
+export function isValidRepository(value: string): boolean {
+  return REPOSITORY_PATTERN.test(value);
+}
