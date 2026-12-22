@@ -99,6 +99,6 @@ The search can't see everything, and its index can lag behind, so the finder che
 | Inactive     | its repository had no push in the last 90 days                                               |
 | Claimed      | a comment from the last 14 days claims it                                                    |
 
-It reads the latest 20 comments and mentions of each issue. A claim is a phrase such as "I'd like to work on this", "Can I take this?", "Please assign this to me", "I'm on it" or `/assign`. The full list is in [`src/finder/claims.ts`](../src/finder/claims.ts), and the time limits are in [`src/finder/filters.ts`](../src/finder/filters.ts).
+It reads the latest 20 comments and mentions of each issue. A claim is a phrase such as "I'd like to work on this", "Can I take this?", "Please assign this to me", "I'm on it", `/assign`, or a contributor program's note that someone "has applied to work on this issue". The full list is in [`src/finder/claims.ts`](../src/finder/claims.ts), and the time limits are in [`src/finder/filters.ts`](../src/finder/filters.ts).
 
 The phrases lean toward finding a claim. A comment that only asks "Is anyone working on this?" counts too, so an issue that may be free can be left out. The other way round, the finder would suggest issues someone is already doing, which wastes more of a newcomer's time.

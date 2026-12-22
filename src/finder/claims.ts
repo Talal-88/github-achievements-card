@@ -16,6 +16,9 @@ export const CLAIM_PATTERNS: readonly RegExp[] = [
   /\b(?:I['’]m|I am) (?:on it|working on (?:it|this))\b/i,
   /\bworking on (?:it|this)\b/i,
   /^\s*\/assign\b/im,
+  // Contributor programs post this when someone applies for an issue, such as
+  // "@user has applied to work on this issue as part of the ... Program".
+  /\b(?:has |have )?applied to work on (?:this|it)\b/i,
 ];
 
 /** Whether a comment claims the issue it is on. */
