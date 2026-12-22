@@ -2,6 +2,14 @@
 
 The finder lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet. It uses GitHub's GraphQL API and public data only.
 
+## The page
+
+```text
+https://github-achievements-card.vercel.app/u/octocat
+```
+
+The page lists up to 30 free issues for a user, with each repository's grade in words and in color. A form changes the languages and can include repositories that are unlikely to merge. It takes the same `lang` and `all` options as the API, runs no scripts, and works in light and dark mode. Errors get a page with the same status codes as the API.
+
 ## The API
 
 ```text
