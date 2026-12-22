@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
+The app has pages now: a start page that makes the README snippet, and a page for the issue finder.
+
+### Added
+
+- A start page at `/` that shows your card in both themes and makes a snippet for your profile README with the site's own address.
+- A finder page at `/u/<user>` that lists up to 30 free issues with each repository's grade, and a form for other languages.
+- `hide` on `/api/card`, such as `hide=quickdraw,yolo`, to leave badges out.
+- Pages for unknown addresses and unexpected errors, for browsers. Other clients still get JSON.
+- `docs/self-hosting.md` and a Deploy with Vercel button, for running a copy with your own token.
+
+### Changed
+
+- The README snippet links the card to your finder page instead of this repository.
+- Every answer except the card sends a Content-Security-Policy and other security headers. The pages run no scripts.
+
 ## [0.5.0] - 2026-12-22
 
 Each issue the finder lists now says how its repository answers pull requests from people outside the project.
@@ -78,7 +95,8 @@ Phase 1: project setup. The app runs on Vercel with a health check, and CI check
 - Contributing guide, bug and feature issue templates, and a pull request template.
 - Deployment on Vercel, with the live health check at https://github-achievements-card.vercel.app/health.
 
-[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.2.0...v0.3.0

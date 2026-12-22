@@ -38,3 +38,12 @@ export const ERROR_CACHE: CachePolicy = {
   browser: 'public, max-age=0, must-revalidate',
   cdn: 'max-age=300',
 };
+
+/**
+ * A page that needs nothing from GitHub, such as the start page. Browsers keep it for an hour and
+ * the CDN for a day. A new deployment clears the CDN, so it never outlives the version it shows.
+ */
+export const PAGE_CACHE: CachePolicy = {
+  browser: 'public, max-age=3600',
+  cdn: 'max-age=86400',
+};

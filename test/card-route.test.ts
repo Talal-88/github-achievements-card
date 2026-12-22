@@ -71,6 +71,27 @@ describe('GET /api/card', () => {
     expect(github.calls).toHaveLength(1);
   });
 
+  it('leaves out the badges named in hide, case and repeats ignored', async () => {
+    const { app } = cardApp(fixtureResponse('badge-counts'));
+    const github = fakeFetch(fixtureResponse('badge-counts'));
+    const counts = await fetchBadgeCounts(
+      createGitHubClient({ token: TOKEN, fetch: github.fetch }),
+      recordedLogin,
+    );
+
+    const res = await app.request(
+      `/api/card?user=${recordedLogin}&hide=QuickDraw,%20yolo,,yolo,starstruck`,
+    );
+
+    const svg = await res.text();
+    expect(svg).toBe(renderCard(cardData(counts, ['quickdraw', 'yolo', 'starstruck'])));
+    expect(svg).not.toContain('Quickdraw');
+    expect(svg).not.toContain('YOLO');
+    expect(svg).not.toContain('Starstruck');
+    expect(svg).toContain('Public Sponsor');
+    expect(svg).toContain('Pull Shark');
+  });
+
   it('draws the dark card for theme=dark', async () => {
     const { app } = cardApp(fixtureResponse('badge-counts'));
 
@@ -121,6 +142,19 @@ describe('GET /api/card', () => {
     const res = await app.request(`/api/card${query}`);
 
     await expectErrorCard(res, message);
+    expect(github.calls).toHaveLength(0);
+  });
+
+  it.each([
+    ['hide=quickdraw,stars', '"stars" is not a badge the card can hide.'],
+    [
+      'hide=pull-shark,starstruck,galaxy-brain,pair-extraordinaire,quickdraw,yolo,public-sponsor',
+      'hide leaves no badges to show.',
+    ],
+  ])('answers %s with an error card, without asking GitHub', async (query, message) => {
+    const { app, github } = cardApp();
+
+    await expectErrorCard(await app.request(`/api/card?user=octocat&${query}`), message);
     expect(github.calls).toHaveLength(0);
   });
 

@@ -5,15 +5,11 @@ import { MAX_SCORED_REPOSITORIES } from '../src/finder/find.js';
 import type { Grade, RepositoryScore } from '../src/finder/score.js';
 import { toFoundIssue, type FoundIssue } from '../src/finder/search.js';
 import { createGitHubClient } from '../src/github/client.js';
-import type {
-  IssueNode,
-  IssueSearchData,
-  LanguagesData,
-  PullRequestNode,
-} from '../src/github/queries.js';
+import type { IssueNode, IssueSearchData, LanguagesData } from '../src/github/queries.js';
 import app from '../src/index.js';
 import { issues } from '../src/routes/issues.js';
 import { fakeFetch, jsonResponse, type FakeFetch } from './helpers/fetch.js';
+import { finderFetch } from './helpers/finder.js';
 import { fixtureResponse, loadFixture } from './helpers/fixtures.js';
 
 const search = loadFixture('issue-search');
@@ -56,62 +52,13 @@ const gradedRepositories = [
   ...new Set(recordedFreeIssues().map(({ repository }) => repository.nameWithOwner)),
 ].slice(0, MAX_SCORED_REPOSITORIES);
 
-/** Five outside pull requests that give a repository this grade. */
-function sampleFor(grade: Grade): Partial<PullRequestNode>[] {
-  const opened = Date.parse('2026-11-01T00:00:00Z');
-  const pullRequest = (replyHours: number | null, merged: boolean): PullRequestNode => ({
-    authorAssociation: 'NONE',
-    author: { __typename: 'User' },
-    createdAt: new Date(opened).toISOString(),
-    state: merged ? 'MERGED' : 'CLOSED',
-    mergedAt:
-      merged && replyHours !== null ? new Date(opened + replyHours * 3600000).toISOString() : null,
-    comments: { nodes: [] },
-    reviews: { nodes: [] },
-  });
-  const five = (replyHours: number | null, merged: boolean) =>
-    Array.from({ length: 5 }, () => pullRequest(replyHours, merged));
-  switch (grade) {
-    case 'good':
-      return five(1, true);
-    case 'slow':
-      return five(100, true);
-    case 'unlikely':
-      return five(null, false);
-    case 'unknown':
-      return [];
-  }
-}
-
 /**
  * The route with a fake GitHub that answers each query the finder sends: the recorded languages
  * and search, and made-up pull requests that give each repository the grade asked for, `good`
  * when none is.
  */
 function finderApp(grades: Record<string, Grade> = {}) {
-  const queries: { name: string; variables: Record<string, string> }[] = [];
-  const fetchFn: typeof fetch = (_, init) => {
-    const body = typeof init?.body === 'string' ? init.body : '{}';
-    const { query, variables } = JSON.parse(body) as {
-      query: string;
-      variables: Record<string, string>;
-    };
-    const name = /query (\w+)/.exec(query)?.[1] ?? '';
-    queries.push({ name, variables });
-    if (name === 'Languages') {
-      return Promise.resolve(fixtureResponse('languages'));
-    }
-    if (name === 'IssueSearch') {
-      return Promise.resolve(fixtureResponse('issue-search'));
-    }
-    const data = Object.fromEntries(
-      Object.entries(variables).map(([key, value]) => {
-        const repository = /^repo:(\S+)/.exec(value)?.[1] ?? '';
-        return [key, { nodes: sampleFor(grades[repository] ?? 'good') }];
-      }),
-    );
-    return Promise.resolve(jsonResponse({ data: { ...data, rateLimit: { cost: 1 } } }));
-  };
+  const { fetch: fetchFn, queries } = finderFetch(grades);
   const client = createGitHubClient({ token: 'test-token', fetch: fetchFn });
   const route = new Hono().route(
     '/',

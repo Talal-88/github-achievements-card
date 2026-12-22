@@ -6,12 +6,15 @@
 https://github-achievements-card.vercel.app/api/card?user=octocat&theme=dark
 ```
 
-| Parameter | Values                       | Default |
-| --------- | ---------------------------- | ------- |
-| `user`    | A GitHub username. Required. |         |
-| `theme`   | `light` or `dark`            | `light` |
+| Parameter | Values                                                             | Default |
+| --------- | ------------------------------------------------------------------ | ------- |
+| `user`    | A GitHub username. Required.                                       |         |
+| `theme`   | `light` or `dark`                                                  | `light` |
+| `hide`    | Badges to leave out, separated by commas, such as `quickdraw,yolo` | none    |
 
-The [README](../README.md) has a snippet for your profile that shows the card in the reader's GitHub theme.
+The badge names for `hide` are `pull-shark`, `starstruck`, `galaxy-brain`, `pair-extraordinaire`, `quickdraw`, `yolo` and `public-sponsor`. The card gets shorter for each one left out.
+
+The [start page](https://github-achievements-card.vercel.app) shows your card and makes a snippet for your profile README. The snippet shows the card in the reader's GitHub theme and links it to your list of free issues at `/u/<you>`. The [README](../README.md) has the same snippet to fill in by hand.
 
 ## What it shows
 
@@ -41,6 +44,8 @@ The card always answers with an image, so a README never shows a broken one. Whe
 | No `user`                                                  | Add ?user= and a GitHub username to the address.         |
 | Not a valid GitHub username                                | "bad name" is not a valid GitHub username.               |
 | A theme other than `light` or `dark`                       | The theme must be light or dark.                         |
+| A name in `hide` that is not a badge                       | "stars" is not a badge the card can hide.                |
+| `hide` names every badge                                   | hide leaves no badges to show.                           |
 | No user with that name                                     | No GitHub user is called octocat-404.                    |
 | The rate limit is used up                                  | GitHub's rate limit was reached. Please try again later. |
 | GitHub fails, or the server's token is missing or rejected | GitHub could not be reached. Please try again later.     |
