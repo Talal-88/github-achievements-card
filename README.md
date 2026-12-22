@@ -55,13 +55,17 @@ Then open http://localhost:3000/api/card?user=octocat to see a card. To print th
 npm run badges -- octocat
 ```
 
-To list free issues in your languages, open http://localhost:3000/api/issues?user=octocat.
+The start page is at http://localhost:3000, and free issues for a user are at http://localhost:3000/u/octocat.
 
 [docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out.
 
-## Deployment
+## Run your own copy
 
-The app runs on [Vercel](https://vercel.com) and deploys every push to `main`. Pull requests get their own preview deployment. The app reads its token from the `GITHUB_TOKEN` environment variable. The live health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalal-88%2Fgithub-achievements-card&env=GITHUB_TOKEN&envDescription=A%20read-only%20fine-grained%20GitHub%20token%20with%20public%20repository%20access.&envLink=https%3A%2F%2Fgithub.com%2FTalal-88%2Fgithub-achievements-card%2Fblob%2Fmain%2Fdocs%2Fself-hosting.md&project-name=github-achievements-card&repository-name=github-achievements-card)
+
+Your own copy on Vercel's free plan gets its own GitHub rate limit. It needs one read-only token, and [docs/self-hosting.md](docs/self-hosting.md) walks through it.
+
+The shared site deploys every push to `main`, and pull requests get their own preview deployment. Its health check is at [github-achievements-card.vercel.app/health](https://github-achievements-card.vercel.app/health).
 
 ## Contributing
 
