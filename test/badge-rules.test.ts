@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { ONCE_BADGES, RULES_SOURCE, TIERED_BADGES, TIER_NAMES } from '../src/badges/rules.js';
+import {
+  BADGE_IDS,
+  isBadgeId,
+  ONCE_BADGES,
+  RULES_SOURCE,
+  TIERED_BADGES,
+  TIER_NAMES,
+} from '../src/badges/rules.js';
 
 describe('badge rules', () => {
+  it('lists every badge once, tiered ones first', () => {
+    expect(BADGE_IDS).toEqual([...Object.keys(TIERED_BADGES), ...Object.keys(ONCE_BADGES)]);
+    expect(BADGE_IDS.every(isBadgeId)).toBe(true);
+    expect(isBadgeId('toString')).toBe(false);
+    expect(isBadgeId('Pull-Shark')).toBe(false);
+  });
+
   it.each(Object.entries(TIERED_BADGES))('%s has four tiers that keep growing', (id, badge) => {
     expect(badge.id).toBe(id);
     expect(badge.tiers).toHaveLength(TIER_NAMES.length);

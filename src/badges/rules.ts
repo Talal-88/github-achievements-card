@@ -13,6 +13,23 @@ export type TierName = (typeof TIER_NAMES)[number];
 
 export type TieredBadgeId = 'pull-shark' | 'starstruck' | 'galaxy-brain' | 'pair-extraordinaire';
 export type OnceBadgeId = 'quickdraw' | 'yolo' | 'public-sponsor';
+export type BadgeId = TieredBadgeId | OnceBadgeId;
+
+/** Every badge the card can show, in the order it shows them. */
+export const BADGE_IDS: readonly BadgeId[] = [
+  'pull-shark',
+  'starstruck',
+  'galaxy-brain',
+  'pair-extraordinaire',
+  'quickdraw',
+  'yolo',
+  'public-sponsor',
+];
+
+/** Whether a string names a badge the card shows. */
+export function isBadgeId(value: string): value is BadgeId {
+  return (BADGE_IDS as readonly string[]).includes(value);
+}
 
 /** A noun for what a badge counts: one form for a count of 1, another for any other count. */
 export interface Unit {

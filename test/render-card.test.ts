@@ -135,6 +135,17 @@ describe('renderCard', () => {
     expect(iconColors(svg)).toEqual([icon, icon, icon, icon, barDone, icon, icon]);
   });
 
+  it('leaves hidden badges out of the card data', () => {
+    const data = cardData(counts, ['starstruck', 'yolo']);
+
+    expect(data.badges.map(({ badge }) => badge.id)).toEqual([
+      'pull-shark',
+      'galaxy-brain',
+      'pair-extraordinaire',
+    ]);
+    expect(data.onceBadges.map(({ badge }) => badge.id)).toEqual(['quickdraw', 'public-sponsor']);
+  });
+
   it('leaves out the one-time badges when there are none to show', () => {
     const svg = renderCard({ ...card, onceBadges: [] });
 

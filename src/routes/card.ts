@@ -1,5 +1,6 @@
 import { Hono, type Context } from 'hono';
 import { fetchBadgeCounts } from '../badges/compute.js';
+import { BADGE_IDS, isBadgeId, type BadgeId } from '../badges/rules.js';
 import type { GitHubClient } from '../github/client.js';
 import { GitHubError } from '../github/errors.js';
 import { CARD_CACHE, ERROR_CACHE, type CachePolicy } from '../lib/cache.js';
@@ -13,7 +14,8 @@ const UNAVAILABLE = 'GitHub could not be reached. Please try again later.';
 const RATE_LIMITED = "GitHub's rate limit was reached. Please try again later.";
 
 /**
- * GET /api/card?user=<login>&theme=light|dark answers with the card as an SVG image.
+ * GET /api/card?user=<login>&theme=light|dark&hide=<badges> answers with the card as an SVG image.
+ * `hide` names badges to leave out, separated by commas, such as `hide=quickdraw,yolo`.
  *
  * Every answer is an image with status 200. When the card cannot show progress, it is an error
  * card that says why, so a README never shows a broken image. Error cards are kept for a short
@@ -40,6 +42,13 @@ export function card(github: () => GitHubClient | null): Hono {
     if (!isValidLogin(user)) {
       return fail(`"${truncate(user, 20)}" is not a valid GitHub username.`);
     }
+    const hide = parseHide(c.req.query('hide') ?? '');
+    if (typeof hide === 'string') {
+      return fail(`"${truncate(hide, 20)}" is not a badge the card can hide.`);
+    }
+    if (hide.length === BADGE_IDS.length) {
+      return fail('hide leaves no badges to show.');
+    }
     try {
       const client = github();
       if (client === null) {
@@ -47,12 +56,28 @@ export function card(github: () => GitHubClient | null): Hono {
         return fail(UNAVAILABLE);
       }
       const counts = await fetchBadgeCounts(client, user);
-      const svg = renderCard(cardData(counts), theme);
+      const svg = renderCard(cardData(counts, hide), theme);
       return image(c, svg, CARD_CACHE);
     } catch (error) {
       return fail(messageFor(error, user));
     }
   });
+}
+
+/**
+ * The badges named in `hide`, without blanks or repeats, case ignored. Returns the first name that
+ * is not a badge instead, so the error card can say which.
+ */
+function parseHide(value: string): BadgeId[] | string {
+  const names = value
+    .split(',')
+    .map((name) => name.trim().toLowerCase())
+    .filter((name) => name !== '');
+  const unknown = names.find((name) => !isBadgeId(name));
+  if (unknown !== undefined) {
+    return unknown;
+  }
+  return [...new Set(names.filter(isBadgeId))];
 }
 
 /** What the error card says about a failure. Failures that need the owner's attention are logged. */

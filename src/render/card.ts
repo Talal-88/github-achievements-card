@@ -6,6 +6,7 @@ import {
   type OnceBadgeStatus,
 } from '../badges/compute.js';
 import { onceLabel, progressDetail, tierLabel } from '../badges/describe.js';
+import type { BadgeId } from '../badges/rules.js';
 import { BADGE_ICONS, type IconId } from './icons.js';
 import { THEMES, type Theme } from './themes.js';
 import { escapeXml, truncate } from './xml.js';
@@ -38,12 +39,13 @@ const FONTS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helve
 const MAX_MESSAGE_LENGTH = 64;
 const ERROR_TITLE = 'Could not show achievement progress';
 
-/** The card for a user's counts: every tiered badge, then every one-time badge. */
-export function cardData(counts: BadgeCounts): CardData {
+/** The card for a user's counts: the tiered badges, then the one-time badges, without `hide`. */
+export function cardData(counts: BadgeCounts, hide: readonly BadgeId[] = []): CardData {
+  const shown = ({ badge }: { badge: { id: BadgeId } }) => !hide.includes(badge.id);
   return {
     login: counts.login,
-    badges: badgeProgress(counts),
-    onceBadges: onceBadgeStatus(counts),
+    badges: badgeProgress(counts).filter(shown),
+    onceBadges: onceBadgeStatus(counts).filter(shown),
   };
 }
 
