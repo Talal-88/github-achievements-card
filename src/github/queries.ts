@@ -1,4 +1,4 @@
-import { assertValidLogin, isValidLanguage } from '../lib/validate.js';
+import { assertValidLogin, isValidLanguage, isValidRepository } from '../lib/validate.js';
 
 /*
  * The GraphQL queries the app sends to GitHub, and the shape of the data they return.
@@ -361,6 +361,119 @@ export function issueSearchVariables(
         'sort:updated-desc',
       ].join(' ');
       return [`search${index}`, search];
+    }),
+  );
+}
+
+/** How many pull requests the score reads from each repository. */
+export const SCORE_SAMPLE = 30;
+
+/**
+ * The score reads pull requests opened at least this many days ago. Newer ones have not had a
+ * fair chance of a reply yet.
+ */
+export const SCORE_MIN_AGE_DAYS = 7;
+
+/**
+ * How many repositories one score request reads. More than this in one request can go past
+ * GitHub's resource limits, which ten did in a trial on 2026-12-22.
+ */
+export const REPOSITORIES_PER_SCORE_QUERY = 5;
+
+/**
+ * One search for each repository, in one request: its latest pull requests opened before a
+ * date, with who opened them, how they ended, and the first comments and reviews.
+ */
+export function scoreQuery(repositoryCount: number): string {
+  const indexes = Array.from({ length: repositoryCount }, (_, index) => index);
+  const variables = indexes.map((index) => `$repo${index}: String!`).join(', ');
+  const searches = indexes.map((index) => {
+    return `
+    repo${index}: search(type: ISSUE, query: $repo${index}, first: ${SCORE_SAMPLE}) {
+      nodes {
+        ... on PullRequest {
+          authorAssociation
+          author {
+            __typename
+          }
+          createdAt
+          state
+          mergedAt
+          comments(first: 10) {
+            nodes {
+              ...Reply
+            }
+          }
+          reviews(first: 5) {
+            nodes {
+              ...Reply
+            }
+          }
+        }
+      }
+    }`;
+  });
+  return `
+  query Score(${variables}) {${searches.join('')}
+    rateLimit {
+      cost
+    }
+  }
+
+  fragment Reply on Comment {
+    authorAssociation
+    createdAt
+    author {
+      __typename
+    }
+  }
+`;
+}
+
+/** A comment or a review on a pull request. */
+export interface ReplyNode {
+  authorAssociation: string;
+  createdAt: string;
+  /** Null when the account was deleted. */
+  author: { __typename: string } | null;
+}
+
+/** A pull request the score reads. */
+export interface PullRequestNode {
+  authorAssociation: string;
+  author: { __typename: string } | null;
+  createdAt: string;
+  state: 'OPEN' | 'CLOSED' | 'MERGED';
+  mergedAt: string | null;
+  comments: { nodes: ReplyNode[] };
+  reviews: { nodes: ReplyNode[] };
+}
+
+/** One search result for each repository, as repo0, repo1 and so on, and the cost. */
+export interface ScoreData {
+  // Partial because a search result that is not a pull request comes back as an empty object.
+  [search: `repo${number}`]: { nodes: Partial<PullRequestNode>[] } | undefined;
+  rateLimit: { cost: number } | null;
+}
+
+/**
+ * The variables for scoreQuery: one search for each repository, for pull requests opened at least
+ * SCORE_MIN_AGE_DAYS before `now`, the newest first. Throws a TypeError for anything that is not
+ * a repository as owner/name.
+ */
+export function scoreVariables(
+  repositories: readonly string[],
+  now: number,
+): Record<string, string> {
+  const before = new Date(now - SCORE_MIN_AGE_DAYS * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  return Object.fromEntries(
+    repositories.map((repository, index) => {
+      if (!isValidRepository(repository)) {
+        throw new TypeError(`"${repository}" is not a repository as owner/name.`);
+      }
+      return [`repo${index}`, `repo:${repository} is:pr created:<${before} sort:created-desc`];
     }),
   );
 }

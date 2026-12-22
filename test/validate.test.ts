@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { assertValidLogin, isValidLanguage, isValidLogin } from '../src/lib/validate.js';
+import {
+  assertValidLogin,
+  isValidLanguage,
+  isValidLogin,
+  isValidRepository,
+} from '../src/lib/validate.js';
 
 describe('isValidLogin', () => {
   it.each(['Talal-88', 'octocat', 'a', 'A1', 'x'.repeat(39), 'double--hyphen', 'trailing-'])(
@@ -46,4 +51,17 @@ describe('isValidLanguage', () => {
       expect(isValidLanguage(language)).toBe(false);
     },
   );
+});
+
+describe('isValidRepository', () => {
+  it.each(['octocat/hello-world', 'a/b', 'vercel/next.js', 'user-1/repo_name', 'a/.github'])(
+    'accepts %s',
+    (repository) => {
+      expect(isValidRepository(repository)).toBe(true);
+    },
+  );
+
+  it.each(['', 'octocat', 'a/b/c', 'a/b c', 'a/b"', '-a/b', 'a/'])('refuses "%s"', (repository) => {
+    expect(isValidRepository(repository)).toBe(false);
+  });
 });
