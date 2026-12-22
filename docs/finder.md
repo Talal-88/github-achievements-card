@@ -8,13 +8,14 @@ The finder lists open `good first issue` and `help wanted` issues in your langua
 https://github-achievements-card.vercel.app/api/issues?user=octocat
 ```
 
-| Option  | Values                                                        | Default              |
-| ------- | ------------------------------------------------------------- | -------------------- |
-| `user`  | a GitHub username                                             | required             |
-| `lang`  | up to 3 languages separated by commas, such as `lang=Go,Rust` | your top 3 languages |
-| `limit` | 1 to 30                                                       | 10                   |
+| Option  | Values                                                         | Default              |
+| ------- | -------------------------------------------------------------- | -------------------- |
+| `user`  | a GitHub username                                              | required             |
+| `lang`  | up to 3 languages separated by commas, such as `lang=Go,Rust`  | your top 3 languages |
+| `limit` | 1 to 30                                                        | 10                   |
+| `all`   | `true` to also list issues from repositories graded `unlikely` | `false`              |
 
-It answers with JSON. The issues are the most recently updated first:
+It answers with JSON. Each issue has its repository's grade, which [scoring.md](scoring.md) explains. Issues from the best graded repositories come first, and within a grade the most recently updated:
 
 ```json
 {
@@ -27,11 +28,23 @@ It answers with JSON. The issues are the most recently updated first:
       "title": "Add a test for the parser",
       "url": "https://github.com/owner/name/issues/42",
       "labels": ["good first issue"],
-      "updatedAt": "2026-12-16T09:30:00Z"
+      "updatedAt": "2026-12-16T09:30:00Z",
+      "score": {
+        "grade": "good",
+        "sample": 11,
+        "replyRate": 1,
+        "medianReplyHours": 10,
+        "mergeRate": 0.64
+      }
     }
-  ]
+  ],
+  "hidden": 2
 }
 ```
+
+`hidden` says how many issues were left out because their repository is graded `unlikely`. Ask with `all=true` to see them at the end of the list.
+
+Grading costs requests, so the finder grades at most 10 repositories in an answer: the ones with the most recently updated free issues. It lists only issues from those, so an answer can have fewer issues than `limit`.
 
 An error has a code and a message:
 
@@ -40,11 +53,12 @@ An error has a code and a message:
 | 400    | `invalid_username` | `user` is missing or is not a GitHub username                                            |
 | 400    | `invalid_language` | `lang` names more than 3 languages, or a name with other signs                           |
 | 400    | `invalid_limit`    | `limit` is not a whole number from 1 to 30                                               |
+| 400    | `invalid_all`      | `all` is not `true` or `false`                                                           |
 | 404    | `user_not_found`   | no GitHub user has that name                                                             |
 | 429    | `rate_limited`     | GitHub's rate limit was reached. `Retry-After` says when to try again, when GitHub said. |
 | 502    | `upstream_error`   | GitHub could not be reached                                                              |
 
-A list stays fresh on Vercel's CDN for 1 hour, and for 3 hours after that the CDN still serves it while it gets a new one. Browsers check again every time, because issues get claimed quickly. Each uncached answer takes two requests to GitHub: one for your languages, which also checks that you exist, and one for the searches.
+A list stays fresh on Vercel's CDN for 1 hour, and for 3 hours after that the CDN still serves it while it gets a new one. Browsers check again every time, because issues get claimed quickly. Each uncached answer takes up to four requests to GitHub: one for your languages, which also checks that you exist, one for the searches, and one or two for the grades.
 
 ## Your languages
 

@@ -43,3 +43,7 @@ The thresholds are in [`src/finder/score.ts`](../src/finder/score.ts), and tests
 `unlikely` was called "dead" in the first plan. The trial showed why that word is wrong: one well-known repository replied to outside pull requests within an hour but merged none of the 27 in its sample. It is very much alive, but a pull request from a newcomer is unlikely to land there.
 
 The grades describe the sample, not the project. A repository with few outside contributors is often `unknown`, and one that mostly gets pull requests from bots can be `unknown` even when it is busy.
+
+## How the finder uses the grades
+
+`/api/issues` lists issues from `good` repositories first, then `slow`, then `unknown`. Issues from `unlikely` repositories are hidden, and the answer says how many with `hidden`. With `all=true` they come last. [finder.md](finder.md) describes the answer.

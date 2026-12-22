@@ -20,7 +20,8 @@ const UNAVAILABLE = 'GitHub could not be reached. Please try again later.';
  * help wanted issues in the user's languages that are still free, as JSON.
  *
  * `lang` is up to 3 languages separated by commas, such as `lang=Go,Rust`. Without it, the
- * user's top 3 languages are searched. `limit` is from 1 to 30, and 10 by default.
+ * user's top 3 languages are searched. `limit` is from 1 to 30, and 10 by default. Issues from
+ * repositories graded `unlikely` are left out, unless `all=true`.
  *
  * `github` returns the client to use, or null when the server has no token. `now` gives the
  * current time, so tests can fix it.
@@ -54,6 +55,10 @@ export function issues(
     if (limit === null) {
       return fail(400, 'invalid_limit', `The limit must be a whole number from 1 to ${MAX_LIMIT}.`);
     }
+    const all = c.req.query('all') ?? 'false';
+    if (all !== 'true' && all !== 'false') {
+      return fail(400, 'invalid_all', 'all must be true or false.');
+    }
 
     const client = github();
     if (client === null) {
@@ -61,7 +66,12 @@ export function issues(
       return fail(502, 'upstream_error', UNAVAILABLE);
     }
     try {
-      const result = await findIssues(client, user, { languages, limit, now: now() });
+      const result = await findIssues(client, user, {
+        languages,
+        limit,
+        includeUnlikely: all === 'true',
+        now: now(),
+      });
       return json(c, result, 200, ISSUES_CACHE);
     } catch (error) {
       if (!(error instanceof GitHubError)) {

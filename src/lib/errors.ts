@@ -7,6 +7,7 @@ export type ErrorCode =
   | 'invalid_username'
   | 'invalid_language'
   | 'invalid_limit'
+  | 'invalid_all'
   | 'user_not_found'
   | 'rate_limited'
   | 'upstream_error';
