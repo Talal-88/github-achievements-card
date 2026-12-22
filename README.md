@@ -9,7 +9,7 @@ See how close you are to your next GitHub achievement, then find a real issue yo
   <img alt="GitHub achievement progress for Talal-88" src="https://github-achievements-card.vercel.app/api/card?user=Talal-88">
 </picture>
 
-> **Status:** the card, the start page and the issue finder work, with a responsiveness grade for each issue.
+> **Status:** version 1.0. The card, the start page and the issue finder work, and [docs/EVALUATION.md](docs/EVALUATION.md) has measured numbers for each.
 
 ## Add the card to your profile
 
