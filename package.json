@@ -26,7 +26,8 @@
     "coverage": "vitest run --coverage",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test",
     "badges": "tsx --env-file-if-exists=.env scripts/badges.ts",
-    "record-fixtures": "tsx --env-file-if-exists=.env scripts/record-fixtures.ts"
+    "record-fixtures": "tsx --env-file-if-exists=.env scripts/record-fixtures.ts",
+    "measure": "tsx --env-file-if-exists=.env scripts/measure.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -57,7 +57,7 @@ npm run badges -- octocat
 
 The start page is at http://localhost:3000, and free issues for a user are at http://localhost:3000/u/octocat.
 
-[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out.
+[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out. [docs/EVALUATION.md](docs/EVALUATION.md) has measured numbers: what a card and a list cost, how fast the live site answers, and how many listed issues were really free.
 
 ## Run your own copy
 
