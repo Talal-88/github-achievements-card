@@ -9,14 +9,14 @@ See how close you are to your next GitHub achievement, then find a real issue yo
   <img alt="GitHub achievement progress for Talal-88" src="https://github-achievements-card.vercel.app/api/card?user=Talal-88">
 </picture>
 
-> **Status:** the card and the issue finder's API work, with a responsiveness grade for each issue. The finder page arrives in the next release.
+> **Status:** the card, the start page and the issue finder work, with a responsiveness grade for each issue.
 
 ## Add the card to your profile
 
-Put this in your profile README and replace `YOUR-USERNAME` in all three places. People who read GitHub in a dark theme see the dark card.
+The [start page](https://github-achievements-card.vercel.app) makes this snippet for you. Or put this in your profile README and replace `YOUR-USERNAME` in all four places. People who read GitHub in a dark theme see the dark card, and the card links to your list of free issues.
 
 ```html
-<a href="https://github.com/Talal-88/github-achievements-card">
+<a href="https://github-achievements-card.vercel.app/u/YOUR-USERNAME">
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
@@ -30,12 +30,12 @@ Put this in your profile README and replace `YOUR-USERNAME` in all three places.
 </a>
 ```
 
-The card links to this project, and you can change or remove the link. It updates every few hours. [docs/card.md](docs/card.md) explains the options, the caching and the error cards.
+You can change or remove the link. The card updates every few hours, and `hide=quickdraw,yolo` leaves badges out. [docs/card.md](docs/card.md) explains the options, the caching and the error cards.
 
 ## Features
 
 - **Achievements progress card:** an SVG card for your profile README. It shows your progress toward Pull Shark, Starstruck, Galaxy Brain and Pair Extraordinaire, and whether you likely earned Quickdraw, YOLO and Public Sponsor.
-- **"Is this issue still free?" finder:** `GET /api/issues?user=<you>` lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet, as JSON. A page for it comes next.
+- **"Is this issue still free?" finder:** a page at `/u/<you>` lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet. `GET /api/issues?user=<you>` gives the same list as JSON.
 - **Repo responsiveness score:** for each issue, how quickly the maintainers reply to outside pull requests and how many they merge, as a grade. Issues from repositories that rarely merge are hidden. [docs/scoring.md](docs/scoring.md) explains the grades.
 
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.

@@ -45,6 +45,8 @@ form { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; m
 .hint { font-weight: 400; color: var(--muted); }
 label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; font-size: 0.875rem; }
 label.check { flex-direction: row; align-items: center; font-weight: 400; }
+fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; }
+legend { font-weight: 600; font-size: 0.875rem; padding: 0 0.25rem; }
 input[type=text] {
   font: inherit; padding: 0.375rem 0.5rem; min-width: 14rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
