@@ -47,3 +47,7 @@ The grades describe the sample, not the project. A repository with few outside c
 ## How the finder uses the grades
 
 `/api/issues` lists issues from `good` repositories first, then `slow`, then `unknown`. Issues from `unlikely` repositories are hidden, and the answer says how many with `hidden`. With `all=true` they come last. [finder.md](finder.md) describes the answer.
+
+Grades change slowly, so each running copy of the app keeps a repository's grade in memory for a day, and a user's languages for 6 hours. The memory is lost when Vercel starts a new copy, so this only saves requests: an answer can always be worked out again.
+
+Grading makes an uncached answer slower. On the dev server on 2026-12-22, a first answer for one user took about 10 seconds: the languages, then the search, then the grades, each waiting for the one before. A second list that needed one new grade took about 5 seconds. Vercel's CDN then serves the same list for an hour without asking GitHub.

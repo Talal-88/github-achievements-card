@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
-import { findIssues } from '../finder/find.js';
+import { createFinderCaches, findIssues, type FinderCaches } from '../finder/find.js';
 import { TOP_LANGUAGE_COUNT } from '../finder/languages.js';
 import type { GitHubClient } from '../github/client.js';
 import { GitHubError } from '../github/errors.js';
@@ -24,11 +24,12 @@ const UNAVAILABLE = 'GitHub could not be reached. Please try again later.';
  * repositories graded `unlikely` are left out, unless `all=true`.
  *
  * `github` returns the client to use, or null when the server has no token. `now` gives the
- * current time, so tests can fix it.
+ * current time, so tests can fix it. `caches` keeps grades and languages between requests.
  */
 export function issues(
   github: () => GitHubClient | null,
   now: () => number = () => Date.now(),
+  caches: FinderCaches = createFinderCaches(),
 ): Hono {
   return new Hono().get('/api/issues', async (c) => {
     const fail = (status: ContentfulStatusCode, code: ErrorCode, message: string): Response => {
@@ -71,6 +72,7 @@ export function issues(
         limit,
         includeUnlikely: all === 'true',
         now: now(),
+        caches,
       });
       return json(c, result, 200, ISSUES_CACHE);
     } catch (error) {

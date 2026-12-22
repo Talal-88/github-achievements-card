@@ -1,6 +1,7 @@
 import type { GitHubClient } from '../github/client.js';
+import { createTtlCache, type TtlCache } from '../lib/memo.js';
 import { freeIssues } from './filters.js';
-import { fetchTopLanguages } from './languages.js';
+import { fetchTopLanguages, type UserLanguages } from './languages.js';
 import { samplePullRequests } from './sample.js';
 import { scoreRepository, type Grade, type RepositoryScore } from './score.js';
 import { searchIssues, toFoundIssue, type FoundIssue } from './search.js';
@@ -10,6 +11,24 @@ import { searchIssues, toFoundIssue, type FoundIssue } from './search.js';
  * request, so ten keep an answer to two requests of grading.
  */
 export const MAX_SCORED_REPOSITORIES = 10;
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/**
+ * What the finder keeps in memory between requests: repository grades for a day, since they
+ * change slowly, and each user's languages for 6 hours.
+ */
+export interface FinderCaches {
+  scores: TtlCache<RepositoryScore>;
+  languages: TtlCache<UserLanguages>;
+}
+
+export function createFinderCaches(): FinderCaches {
+  return {
+    scores: createTtlCache({ ttlMs: 24 * HOUR_MS, maxEntries: 5000 }),
+    languages: createTtlCache({ ttlMs: 6 * HOUR_MS, maxEntries: 5000 }),
+  };
+}
 
 /** The order issues are listed in, by their repository's grade. */
 const GRADE_ORDER: readonly Grade[] = ['good', 'slow', 'unknown', 'unlikely'];
@@ -37,6 +56,8 @@ export interface FinderOptions {
   includeUnlikely: boolean;
   /** The current time in milliseconds since 1970, for the time limits. */
   now: number;
+  /** Grades and languages kept from earlier requests. Without it, nothing is kept. */
+  caches?: FinderCaches;
 }
 
 /**
@@ -45,14 +66,20 @@ export interface FinderOptions {
  * issues from the first MAX_SCORED_REPOSITORIES repositories, in that order, are listed.
  *
  * It takes a request for the user's languages, which also checks that the user exists, one for
- * the searches, and up to two for the grades. Throws like the functions it calls.
+ * the searches, and up to two for the grades. Languages and grades in `caches` are not asked for
+ * again. Throws like the functions it calls.
  */
 export async function findIssues(
   client: GitHubClient,
   login: string,
-  { languages, limit, includeUnlikely, now }: FinderOptions,
+  { languages, limit, includeUnlikely, now, caches = createFinderCaches() }: FinderOptions,
 ): Promise<FinderResult> {
-  const user = await fetchTopLanguages(client, login);
+  const userKey = login.toLowerCase();
+  let user = caches.languages.get(userKey, now);
+  if (user === undefined) {
+    user = await fetchTopLanguages(client, login);
+    caches.languages.set(userKey, user, now);
+  }
   const searched = languages.length > 0 ? [...languages] : user.languages;
   const free = freeIssues(await searchIssues(client, user.login, searched), now);
 
@@ -60,10 +87,19 @@ export async function findIssues(
     0,
     MAX_SCORED_REPOSITORIES,
   );
-  const samples = await samplePullRequests(client, repositories, now);
-  const scores = new Map(
-    [...samples].map(([repository, sample]) => [repository, scoreRepository(sample)]),
-  );
+  const scores = new Map<string, RepositoryScore>();
+  for (const repository of repositories) {
+    const cached = caches.scores.get(repository.toLowerCase(), now);
+    if (cached !== undefined) {
+      scores.set(repository, cached);
+    }
+  }
+  const missing = repositories.filter((repository) => !scores.has(repository));
+  for (const [repository, sample] of await samplePullRequests(client, missing, now)) {
+    const score = scoreRepository(sample);
+    scores.set(repository, score);
+    caches.scores.set(repository.toLowerCase(), score, now);
+  }
 
   const scored = free.flatMap((issue) => {
     const score = scores.get(issue.repository.nameWithOwner);

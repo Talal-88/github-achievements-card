@@ -117,7 +117,7 @@ function finderApp(grades: Record<string, Grade> = {}) {
     '/',
     issues(
       () => client,
-      () => recordedNow,
+      () => clock,
     ),
   );
   return { app: route, queries };
@@ -132,8 +132,12 @@ interface Answer {
   hidden: number;
 }
 
+/** The time finderApp's route sees. Tests that move it are reset after each test. */
+let clock = recordedNow;
+
 afterEach(() => {
   vi.restoreAllMocks();
+  clock = recordedNow;
 });
 
 describe('GET /api/issues', () => {
@@ -193,6 +197,37 @@ describe('GET /api/issues', () => {
     expect(all.hidden).toBe(0);
     expect(body.hidden).toBe(unlikely.length);
     expect(body.issues).toEqual(all.issues.slice(0, all.issues.length - unlikely.length));
+  });
+
+  it('keeps grades for a day and languages for 6 hours between requests', async () => {
+    const { app, queries } = finderApp();
+    const at = (hours: number) => {
+      clock = recordedNow + hours * 60 * 60 * 1000;
+    };
+
+    at(0);
+    await app.request(`/api/issues?${recordedQuery}`);
+    at(5);
+    await app.request(`/api/issues?${recordedQuery}&limit=3`);
+    at(23);
+    await app.request(
+      `/api/issues?user=${login.toUpperCase()}&lang=${recordedLanguages.join(',')}`,
+    );
+    at(24);
+    await app.request(`/api/issues?${recordedQuery}`);
+
+    expect(queries.map(({ name }) => name)).toEqual([
+      'Languages',
+      'IssueSearch',
+      'Score',
+      'Score',
+      'IssueSearch',
+      'Languages',
+      'IssueSearch',
+      'IssueSearch',
+      'Score',
+      'Score',
+    ]);
   });
 
   it('searches the user’s top languages when no lang is given', async () => {
