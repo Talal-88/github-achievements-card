@@ -38,6 +38,8 @@ You can change or remove the link. The card updates every few hours, and `hide=q
 - **"Is this issue still free?" finder:** a page at `/u/<you>` lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet. `GET /api/issues?user=<you>` gives the same list as JSON.
 - **Repo responsiveness score:** for each issue, how quickly the maintainers reply to outside pull requests and how many they merge, as a grade. Issues from repositories that rarely merge are hidden. [docs/scoring.md](docs/scoring.md) explains the grades.
 
+![The finder page, listing free issues with how quickly each repository answers outside pull requests](docs/images/finder-page.jpg)
+
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
 
 ## Run it locally
