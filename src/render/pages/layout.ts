@@ -106,6 +106,7 @@ export function layout({ title, description, body }: PageParts): Html {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>${title}</title>
         <meta name="description" content="${description}" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         ${STYLE_TAG}
       </head>
       <body>
