@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+The first stable release: the card, the start page, the finder and its grades, measured. `docs/EVALUATION.md` has the numbers and how each was measured.
+
+### Added
+
+- `npm run measure`, which times the live site and adds up the GraphQL points a card and a list cost.
+- `docs/EVALUATION.md`: the cost of a card and a list, the speed of the live site, a hand check of 30 listed issues, test coverage and Lighthouse scores.
+- `/robots.txt` and a site icon.
+- Screenshots of the finder and start pages in the docs.
+
+### Fixed
+
+- A comment saying someone "has applied to work on this issue", which contributor programs post, now counts as a claim. A hand check found an issue the finder listed although someone had applied for it.
+
 ## [0.6.0] - 2026-12-22
 
 The app has pages now: a start page that makes the README snippet, and a page for the issue finder.
@@ -95,7 +110,8 @@ Phase 1: project setup. The app runs on Vercel with a health check, and CI check
 - Contributing guide, bug and feature issue templates, and a pull request template.
 - Deployment on Vercel, with the live health check at https://github-achievements-card.vercel.app/health.
 
-[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Talal-88/github-achievements-card/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.6.0...v1.0.0
 [0.6.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Talal-88/github-achievements-card/compare/v0.3.0...v0.4.0

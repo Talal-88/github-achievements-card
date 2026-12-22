@@ -18,6 +18,8 @@ describe('claimsIssue', () => {
     'Still working on it, sorry for the delay',
     '/assign',
     'Thanks!\n/assign @me',
+    '@someone has applied to work on this issue as part of the Wave Program.',
+    'I applied to work on it yesterday',
   ])('finds a claim in "%s"', (text) => {
     expect(claimsIssue(text)).toBe(true);
   });

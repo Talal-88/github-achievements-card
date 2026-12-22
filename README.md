@@ -9,7 +9,7 @@ See how close you are to your next GitHub achievement, then find a real issue yo
   <img alt="GitHub achievement progress for Talal-88" src="https://github-achievements-card.vercel.app/api/card?user=Talal-88">
 </picture>
 
-> **Status:** the card, the start page and the issue finder work, with a responsiveness grade for each issue.
+> **Status:** version 1.0. The card, the start page and the issue finder work, and [docs/EVALUATION.md](docs/EVALUATION.md) has measured numbers for each.
 
 ## Add the card to your profile
 
@@ -38,6 +38,8 @@ You can change or remove the link. The card updates every few hours, and `hide=q
 - **"Is this issue still free?" finder:** a page at `/u/<you>` lists open `good first issue` and `help wanted` issues in your languages that nobody has claimed yet. `GET /api/issues?user=<you>` gives the same list as JSON.
 - **Repo responsiveness score:** for each issue, how quickly the maintainers reply to outside pull requests and how many they merge, as a grade. Issues from repositories that rarely merge are hidden. [docs/scoring.md](docs/scoring.md) explains the grades.
 
+![The finder page, listing free issues with how quickly each repository answers outside pull requests](docs/images/finder-page.jpg)
+
 It only reads public data through GitHub's API. It never opens pull requests, writes comments or stars anything for you.
 
 ## Run it locally
@@ -57,7 +59,7 @@ npm run badges -- octocat
 
 The start page is at http://localhost:3000, and free issues for a user are at http://localhost:3000/u/octocat.
 
-[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out.
+[docs/badges.md](docs/badges.md) explains how each badge is counted and how exact the counts are, and [docs/finder.md](docs/finder.md) explains how the finder searches and what it leaves out. [docs/EVALUATION.md](docs/EVALUATION.md) has measured numbers: what a card and a list cost, how fast the live site answers, and how many listed issues were really free.
 
 ## Run your own copy
 

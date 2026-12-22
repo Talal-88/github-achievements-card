@@ -14,6 +14,8 @@ https://github-achievements-card.vercel.app/api/card?user=octocat&theme=dark
 
 The badge names for `hide` are `pull-shark`, `starstruck`, `galaxy-brain`, `pair-extraordinaire`, `quickdraw`, `yolo` and `public-sponsor`. The card gets shorter for each one left out.
 
+![The start page in dark mode, with the form and the card](images/start-page-dark.jpg)
+
 The [start page](https://github-achievements-card.vercel.app) shows your card and makes a snippet for your profile README. The snippet shows the card in the reader's GitHub theme and links it to your list of free issues at `/u/<you>`. The [README](../README.md) has the same snippet to fill in by hand.
 
 ## What it shows

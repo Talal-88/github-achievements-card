@@ -7,6 +7,7 @@ import { card } from './routes/card.js';
 import { health } from './routes/health.js';
 import { issues } from './routes/issues.js';
 import { pageHeaders, pages } from './routes/pages.js';
+import { staticFiles } from './routes/static.js';
 
 /**
  * The app. Vercel finds this file and serves its default export as a function,
@@ -19,6 +20,7 @@ const app = new Hono();
 app.use('*', except('/api/card', pageHeaders));
 
 app.route('/', health);
+app.route('/', staticFiles);
 const github = clientFromEnv();
 app.route('/', card(github));
 // The API and the pages share grades and languages, so either one fills the cache for the other.
